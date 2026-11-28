@@ -18,7 +18,10 @@
 @import '../../../vendor/diuci-core/styles/tokens.css';
 @import '../../../vendor/diuci-core/styles/chrome.css';
 
-.dc-menu { top: var(--vp-nav-height, 67px); }
+.VPNav,.VPFooter{display:none!important}
+.VPContent{padding-top:0!important}
+.dc-vitepress-tool:nth-child(2){display:none}
+@media (max-width:1080px){.dc-vitepress-tool:nth-child(2){display:grid}}
 
 /* 本站别名：文件里已有的叫法保留，值一律从正本指过来（规范 §1） */
 :root {
@@ -779,8 +782,8 @@ body::after {
 
 /* 正文：诗词本体 —— 宣纸卡 */
 .poem-body {
-  margin: 26px 0;
-  padding: 30px 24px;
+  margin: 18px 0;
+  padding: 22px 20px;
   background: var(--card-grad);
   border: 1px solid var(--line);
   border-radius: var(--dc-radius);
@@ -802,7 +805,7 @@ body::after {
   font-family: var(--font-serif);
   font-size: 1.3rem;
   font-weight: 600;
-  line-height: 2.4;
+  line-height: 2.05;
   letter-spacing: 0.14em;
   color: var(--ink);
 }
@@ -828,8 +831,8 @@ body::after {
 .poem-trans,
 .poem-appr,
 .poem-game {
-  margin: 22px 0;
-  padding: 18px 22px;
+  margin: 16px 0;
+  padding: 16px 18px;
   border-left: 3px solid var(--cinnabar);
   background: var(--surface);
   border-radius: 0 8px 8px 0;
@@ -868,8 +871,8 @@ body::after {
    同一篇内容两种字号，孩子分不清哪一段是正文。现在明写一档：全文 1.15rem，
    比必背正文小一档、比注释大。改字号只改这里，别去改生成器。 */
 .poem-full {
-  margin: 22px 0;
-  padding: 18px 22px;
+  margin: 16px 0;
+  padding: 16px 18px;
   border: 1px solid var(--line);
   border-left: 3px solid var(--celadon);
   border-radius: 0 8px 8px 0;
@@ -985,19 +988,18 @@ body::after {
    下面的字号、行高、内距、栅格与主站 .hero 逐项对齐，不要单独调。 */
 .hero {
   position: relative;
-  padding: 88px 0 72px;
+  padding: 52px 0 44px;
   overflow: hidden;
 }
 
 .hero-grid {
   position: relative;
   z-index: 1;
-  max-width: 1160px;
+  width: min(calc(100% - var(--dc-gutter) * 2), var(--dc-container));
   margin: 0 auto;
-  padding: 0 24px;
   display: grid;
   grid-template-columns: 1.04fr 0.96fr;
-  gap: 52px;
+  gap: 32px;
   align-items: center;
 }
 
@@ -1013,7 +1015,7 @@ body::after {
   border: 1px solid color-mix(in srgb, var(--cinnabar) 26%, transparent);
   padding: 6px 15px;
   border-radius: 999px;
-  margin-bottom: 26px;
+  margin-bottom: 16px;
 }
 .eyebrow .dot {
   width: 6px;
@@ -1030,7 +1032,7 @@ body::after {
 .hero h1 {
   font-family: var(--font-round);
   font-weight: 400;
-  font-size: clamp(44px, 6.4vw, 80px);
+  font-size: clamp(40px, 5.6vw, 68px);
   line-height: 1.1;
   letter-spacing: 0.01em;
   margin: 0 0 8px;
@@ -1059,7 +1061,7 @@ body::after {
   font-size: clamp(19px, 2.3vw, 25px);
   color: var(--ink-soft);
   letter-spacing: 0.04em;
-  margin: 20px 0 26px;
+  margin: 12px 0 18px;
 }
 .hero-sub b {
   color: var(--cinnabar);
@@ -1071,7 +1073,7 @@ body::after {
   line-height: 1.95;
   color: var(--ink-soft);
   max-width: 44ch;
-  margin: 0 0 34px;
+  margin: 0 0 22px;
 }
 .hero-p .hl {
   color: var(--cinnabar);
@@ -1093,7 +1095,8 @@ body::after {
   font-family: var(--font-round);
   font-size: 16.5px;
   text-decoration: none !important;
-  padding: 15px 32px;
+  padding: 11px 24px;
+  min-height: var(--dc-control-h);
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -1132,9 +1135,9 @@ body::after {
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 34px;
-  margin-top: 46px;
-  padding-top: 30px;
+  gap: 26px;
+  margin-top: 28px;
+  padding-top: 18px;
   border-top: 1px dashed var(--line);
 }
 .stat b {
@@ -1285,9 +1288,8 @@ body::after {
 .wrap-alt {
   position: relative;
   z-index: 1;
-  max-width: 1160px;
+  width: min(calc(100% - var(--dc-gutter) * 2), var(--dc-container));
   margin: 0 auto;
-  padding: 0 24px;
 }
 #all {
   margin-top: 12px;
@@ -1298,7 +1300,7 @@ body::after {
    侧栏分类点进来落在这里：面包屑 + 标题 + 该册全部篇目网格。
    视觉沿用首页首屏语言（.hero / .eyebrow / .hero-sub / .grid）。 */
 .vol-hero {
-  padding: 54px 0 40px;
+  padding: 36px 0 28px;
 }
 .vol-hero h1 {
   font-family: var(--font-round);
@@ -1893,11 +1895,11 @@ body::after {
 
   /* 首屏：收紧留白，主标题与卡片更贴近 App 首屏 */
   .hero {
-    padding: 34px 0 30px !important;
+    padding: 28px 0 24px !important;
   }
   .hero-grid,
   .wrap-alt {
-    padding: 0 16px;
+    padding: 0;
   }
   .hero h1 {
     font-size: clamp(31px, 9vw, 42px) !important;

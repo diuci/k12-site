@@ -22,6 +22,7 @@ export default defineConfig({
   lang: 'zh-CN',
   title: '学古诗',
   titleTemplate: ':title | 学古诗',
+  appearance: false,
   description: '小学到高中必背古诗文，按义务教育与高中课程标准收录。原文公有领域，注释译文赏析 CC BY 4.0。',
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: SEAL }],
@@ -125,10 +126,6 @@ export default defineConfig({
       }
     },
     outline: { level: [2, 3], label: '本页目录' },
-    footer: {
-      message: '<a href="https://diuci.com/">丢词夺理 diuci.com</a> · 313 篇古诗文 · 原文公有领域 · 注释 CC BY 4.0 · 代码 MIT · <a href="/legal">版权与免责</a>',
-      copyright: sites.sites.map(site => `<a href="${site.href}">${site.label}</a>`).join(' · ') + ' · <a href="mailto:hi@diuci.com">hi@diuci.com</a>'
-    },
     lastUpdated: {},
     docFooter: { prev: '上一篇', next: '下一篇' }
   }

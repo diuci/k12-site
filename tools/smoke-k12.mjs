@@ -25,7 +25,7 @@ const port = server.address().port
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'] })
 const problems = []
 try {
-  for (const viewport of [{ width: 1180, height: 900 }, { width: 390, height: 844 }, { width: 375, height: 812 }]) {
+  for (const viewport of [{ width: 1180, height: 900 }, { width: 820, height: 900 }, { width: 390, height: 844 }, { width: 375, height: 812 }]) {
     const page = await browser.newPage()
     const errors = []
     const external = []
@@ -53,7 +53,7 @@ try {
     if (!state.total?.includes('313')) problems.push(`${viewport.width}px 首页篇数不是 313`)
     if (errors.length) problems.push(`${viewport.width}px 页面错误：${errors.join(';')}`)
     if (external.length) problems.push(`${viewport.width}px 外部请求：${[...new Set(external)].join(',')}`)
-    if (viewport.width <= 768) {
+    if (viewport.width <= 1080) {
       await page.click('.dc-menu-btn')
       const opened = await page.$eval('.dc-menu', el => !el.hidden)
       if (!opened) problems.push(`${viewport.width}px 菜单无法打开`)
@@ -88,4 +88,4 @@ if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)
 }
-console.log('[k12] 浏览器 smoke 通过：1180 / 390 / 375px 与篇目页')
+console.log('[k12] 浏览器 smoke 通过：1180 / 820 / 390 / 375px 与篇目页')
