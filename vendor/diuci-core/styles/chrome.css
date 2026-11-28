@@ -1,0 +1,218 @@
+/* core/chrome.css —— 七个普通站点的外壳单源。
+ * 顶栏、页脚、七项移动底栏、菜单和站间切换统一由 diuci-core 发布。
+ * 月冕与大作战不使用这套导航外壳。
+ */
+
+/* ── 1. 顶栏 ─────────────────────────────────────────────────────────
+   满宽的条 + 1160 网格的内层两层结构：背景与毛玻璃铺满视口，
+   内容落在 1160 网格、左右 24px——七个站点同一排链接的位置由此对齐。 */
+/* --dc-nav-h：顶栏总高（66px 栏 + 1px 边框；窄屏 56+1）。
+   全屏弹层（汉兜的规则/设置 sheet）拿它做 padding-top，内容不再被顶栏拦腰盖住。 */
+:root{--dc-nav-h:67px}
+@media (max-width:768px){
+  :root{--dc-nav-h:57px}
+}
+.dc-nav{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:var(--nav-bg);
+  border-bottom:1px solid var(--line);
+  transition:background-color .45s ease,border-color .45s ease;
+}
+.dc-nav-in{
+  display:flex;align-items:center;gap:28px;height:66px;
+  max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box;
+}
+/* 牌子：印章 + 两行站名。印章用圆体、渐变、-4° 倾角，与主站 .seal 同一枚。 */
+.dc-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
+.dc-seal{
+  width:40px;height:40px;flex:0 0 40px;border-radius:9px;
+  background:linear-gradient(155deg,var(--cinnabar),var(--cinnabar-deep));
+  color:var(--on-accent);display:grid;place-items:center;
+  font-family:var(--round);font-size:23px;line-height:1;
+  box-shadow:0 3px 10px -2px rgba(200,68,46,.5);
+  transform:rotate(-4deg);
+}
+.dc-brand-tx{display:block;min-width:0}
+.dc-brand-t{display:block;font-family:var(--round);font-size:21px;letter-spacing:.04em;line-height:1.25;white-space:nowrap}
+.dc-brand-s{display:block;font-family:var(--round);font-size:10px;color:var(--ink-faint);letter-spacing:.24em;margin-top:1px}
+/* 乐园那一排：衬线 14.5px、26px 间距、悬停朱砂 + 下划线展开，整组靠右。
+   min-width:0 + 横向滚动兜底：乐园铺不下时滑动，不许溢出顶栏。 */
+.dc-nav-links{display:flex;gap:26px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0}
+.dc-nav-links::-webkit-scrollbar{display:none}
+.dc-nav-links a{
+  color:var(--ink-soft);text-decoration:none;font-size:14.5px;
+  font-family:var(--serif); /* 显式钉衬线：body 是圆体的站（画甲骨/猜谜）不钉就会继承成圆体，六站两族 */
+  position:relative;padding:4px 0;transition:color .22s;white-space:nowrap;
+}
+.dc-nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;width:0;height:2px;
+  background:var(--cinnabar);transition:width .28s cubic-bezier(.4,0,.2,1);
+}
+.dc-nav-links a:hover{color:var(--cinnabar)}
+.dc-nav-links a:hover::after{width:100%}
+/* 当前所在的那一站：朱砂色 + 常驻下划线。分站顶栏同一套标记方式。 */
+.dc-nav-links a.on{color:var(--cinnabar)}
+.dc-nav-links a.on::after{width:100%}
+/* 圆钮：明暗钮一枚，尺寸吃正本令牌（38px，≤768px 令牌自动降 34px）。 */
+.dc-theme-btn{
+  width:var(--btn-round);height:var(--btn-round);flex:0 0 var(--btn-round);border-radius:50%;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--ink);display:grid;place-items:center;padding:0;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s,border-color .25s,color .25s;
+}
+.dc-theme-btn:hover{transform:rotate(18deg) scale(1.08);border-color:var(--cinnabar)}
+.dc-theme-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dc-theme-btn .i-sun{display:block}
+.dc-theme-btn .i-moon{display:none}
+/* 暗色日/月互换：data-theme 与 html.dark 两种根标记都兼容（core/theme 两个都挂） */
+:root[data-theme="dark"] .dc-theme-btn .i-sun,
+html.dark .dc-theme-btn .i-sun{display:none}
+:root[data-theme="dark"] .dc-theme-btn .i-moon,
+html.dark .dc-theme-btn .i-moon{display:block}
+
+/* 菜单钮 + 面板：小屏（≤768px）顶栏右侧一枚圆钮，点开滑出全部七站。
+   桌面 dc-nav-links 七项齐整，菜单钮/面板不出现——同一份 DOM，CSS 分场合。
+   行为契约：点钮开合、点外/Escape 收起。 */
+.dc-menu-btn,.dc-menu{display:none}
+.dc-menu-btn .i-x{display:none}
+.dc-menu-btn[aria-expanded="true"] .i-bars{display:none}
+.dc-menu-btn[aria-expanded="true"] .i-x{display:block}
+@media (max-width:768px){
+  .dc-menu-btn{
+    display:grid;place-items:center;
+    width:var(--btn-round-sm);height:var(--btn-round-sm);flex:0 0 var(--btn-round-sm);
+    border-radius:50%;cursor:pointer;padding:0;
+    background:var(--surface);border:1px solid var(--line);color:var(--ink);
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s,border-color .25s,color .25s;
+  }
+  .dc-menu-btn:hover{border-color:var(--cinnabar)}
+  .dc-menu-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+  .dc-menu{
+    display:block;position:fixed;left:0;right:0;top:56px;z-index:65;
+    background:var(--nav-bg);
+    backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 14px 30px -18px rgba(36,31,26,.4);
+    padding:6px 12px calc(10px + env(safe-area-inset-top,0px));
+  }
+  .dc-menu[hidden]{display:none}
+  .dc-menu-in{
+    max-width:520px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;
+  }
+  .dc-menu a{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 12px;border-radius:10px;
+    font-family:var(--round);font-size:15px;letter-spacing:.04em;
+    color:var(--ink-soft);text-decoration:none;
+    -webkit-tap-highlight-color:transparent;transition:background .2s,color .2s;
+  }
+  .dc-menu a:active{background:var(--surface);transform:scale(.985)}
+  .dc-menu a::before{
+    content:'';width:6px;height:6px;border-radius:50%;
+    background:var(--line);flex:0 0 6px;transition:background .2s;
+  }
+  .dc-menu a.on{color:var(--cinnabar)}
+  .dc-menu a.on::before{background:var(--cinnabar)}
+  @media (prefers-reduced-motion:no-preference){
+    .dc-menu{animation:dc-menu-in .26s cubic-bezier(.2,.7,.3,1) both}
+  }
+}
+@keyframes dc-menu-in{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .dc-menu{animation:none}
+}
+/* 窄屏：App 标题栏化，56px、贴边 16px；乐园让位给底部标签栏 */
+@media (max-width:768px){
+  .dc-nav-links{display:none}
+  .dc-nav-in{height:56px;padding:0 16px;gap:12px}
+  .dc-seal{width:34px;height:34px;flex:0 0 34px;font-size:20px;border-radius:8px}
+  .dc-brand-t{font-size:18px}
+  .dc-brand-s{font-size:9px;letter-spacing:.2em}
+  .dc-theme-btn svg{width:17px;height:17px}
+}
+
+/* ── 2. 页脚（v4：单行精简）──────────────────────────────────────────
+   一行两块：左「牌子 · 必要来源 · 许可」，右「七项站点 + 联系邮箱」。
+   详细台账只在 legal 页里展开——页脚是路标，不是档案柜。 */
+.dc-foot{
+  border-top:1px solid var(--line);margin-top:34px;padding:18px 0;
+  background:var(--surface-3);
+  transition:background-color .45s ease,border-color .45s ease;
+}
+.dc-foot-in{
+  max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box;
+  display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;
+  font-size:13px;color:var(--ink-faint);
+}
+.dc-foot-l{line-height:1.7;min-width:0}
+.dc-foot-l a{color:var(--ink-faint);text-decoration:none}
+.dc-foot-l a:hover{color:var(--cinnabar)}
+.dc-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+.dc-foot nav a{font-size:12.8px;color:var(--ink-soft);text-decoration:none;transition:color .2s}
+.dc-foot nav a:hover{color:var(--cinnabar)}
+/* 窄屏：页脚从「左右两块」收成「上下居中」——类 App 的收尾观感。
+   左块文字长，居中换行比左对齐一坨更整洁；间距与字号同步收紧。 */
+@media (max-width:768px){
+  .dc-foot{padding:14px 0}
+  .dc-foot-in{padding:0 16px;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:12px}
+  .dc-foot-l{line-height:1.8}
+  .dc-foot nav{justify-content:center;gap:3px 14px}
+  .dc-foot nav a{font-size:12px}
+}
+
+/* ── 3. 底部标签栏（≤768px 出现，桌面隐藏）─────────────────────────────
+   58px 高、毛玻璃、圆体 10.5px、朱砂高亮、按下 scale(.9)。
+   注意 top:auto——满宽 fixed 元素会被顶栏的 sticky top:0 拉到页面顶部。 */
+.dc-tabbar{display:none}
+@media (max-width:768px){
+  .dc-tabbar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;
+    height:calc(58px + env(safe-area-inset-bottom,0px));
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    background:var(--nav-bg);
+    backdrop-filter:blur(18px) saturate(1.4);
+    -webkit-backdrop-filter:blur(18px) saturate(1.4);
+    border-top:1px solid var(--line);
+    box-shadow:0 -2px 18px -8px rgba(36,31,26,.28);
+  }
+  .dc-tab{
+    flex:1 1 0;min-width:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    text-decoration:none;color:var(--ink-faint);
+    transition:color .2s,transform .12s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dc-tab:active{transform:scale(.9)}
+  .dc-tab .ic{
+    width:22px;height:22px;fill:none;stroke:currentColor;
+    stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .dc-tab .tx{
+    font-family:var(--round);font-size:10.5px;letter-spacing:.06em;line-height:1;
+  }
+  .dc-tab.on{color:var(--cinnabar)}
+  .dc-tab.on .ic{stroke-width:2}
+  /* 标签栏会盖住内容，尾部留出等高空白 */
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ── 4. 站间切换手感 ────────────────────────────────────────────────
+   跨站顶底栏逐像素一致 → 跳转后顶底不动、只有内容区换，这就是「站内切换」的观感。
+   同站导航走 View Transitions（Chrome 126+；跨子域导航 API 不生效，属预期，
+   跨站那一跳由内容进场动画补一次「页面已换」的实感）。 */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+  .dc-page-in{animation:dc-page-in .38s cubic-bezier(.2,.7,.3,1) both}
+}
+@keyframes dc-page-in{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .dc-page-in{animation:none}
+  .dc-tab:active{transform:none}
+}

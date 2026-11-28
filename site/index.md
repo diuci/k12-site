@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 总览
-description: 小学到高中必背古诗文 253 篇，按学段、主题、体裁筛选。
+description: 小学到高中必背古诗文 313 篇，按学段、主题、体裁筛选。
 sidebar: false
 aside: false
 ---
@@ -9,19 +9,19 @@ aside: false
 <div class="hero">
   <div class="hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span>课标 207 篇 + 教材拓展 46 篇 · 小学到高中</span>
+      <span class="eyebrow"><span class="dot"></span>小学到高中 · 按学段与册次整理</span>
       <h1>读古诗<br>记古诗<span class="accent">也玩古诗</span></h1>
-      <p class="hero-sub">原文、注释、译文、赏析，<b>253 篇一篇都不少</b>。</p>
-      <p class="hero-p">这里的每一篇都对着人教社统编教材来的——逐句拼音、背诵范围、考点标注都清清楚楚。读完背不动了，去<a class="hl" href="https://lian.diuci.com/">连词</a> 把这段课文连出来、排回顺序；或者去<a class="hl" href="https://ink.diuci.com/">大作战</a> 把字涂一地。</p>
+      <p class="hero-sub">原文、注释、译文、赏析，<b>313 篇一篇都不少</b>。</p>
+      <p class="hero-p">这里的每一篇都对着人教社统编教材来的——逐句拼音、背诵范围、考点标注都清清楚楚。读完背不动了，去<a class="hl" href="https://lian.diuci.com/">连词</a> 把这段课文连出来、排回顺序；也可以去<a class="hl" href="https://ciju.diuci.com/">好词好句</a> 找一句此刻能用的话。</p>
       <div class="hero-btns">
         <a class="btn btn-p" href="#all">开始阅读 <span>→</span></a>
         <a class="btn btn-s" href="/print">打印整册</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><b>253</b><span>课文篇目</span></div>
-        <div class="stat"><b>110</b><span>小学</span></div>
-        <div class="stat"><b>71</b><span>初中</span></div>
-        <div class="stat"><b>72</b><span>高中</span></div>
+        <div class="stat"><b>313</b><span>课文篇目</span></div>
+        <div class="stat"><b>109</b><span>小学</span></div>
+        <div class="stat"><b>121</b><span>初中</span></div>
+        <div class="stat"><b>83</b><span>高中</span></div>
       </div>
     </div>
     <div class="hero-art">
@@ -52,7 +52,7 @@ aside: false
 <div class="wrap-alt" id="all">
   <div class="sec-head">
     <span class="sec-k">全 部 篇 目</span>
-    <h2>253 篇，按学段主题筛</h2>
+    <h2>313 篇，按学段主题筛</h2>
     <p class="sec-p">课文用字以人教社统编教材为准。诗文原文属公有领域；注释、译文、赏析与选篇编排采用 CC BY 4.0。</p>
   </div>
 </div>

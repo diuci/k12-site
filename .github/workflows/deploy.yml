@@ -55,13 +55,11 @@ jobs:
       - name: 法律护栏
         run: node tools/check-legal.mjs
 
-      - name: 四站 UI 闸门自检
-        run: node tools/check-ui.mjs --selftest
+      - name: 类型检查
+        run: npm run typecheck
 
-      - name: 四站 UI 闸门
-        # 令牌副本必须与正本字节一致；不得重复定义令牌、不得写死正本色；
-        # 顶栏两枚圆钮、繁简钮文案、说明页只在页脚、侧栏不得自己滚、乐园顺序。
-        run: node tools/check-ui.mjs
+      - name: 核心版本检查
+        run: npm run check:core
 
       - name: 产物体检自检
         # 先证明这条体检抓得住坏样本，再看它说「通过」值不值得信。
@@ -89,8 +87,11 @@ jobs:
         env:
           SITE_BASE: '/'
 
+      - name: SEO 契约检查
+        run: npm run check:seo
+
       - name: 上传 Pages 产物
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site/.vitepress/dist
 

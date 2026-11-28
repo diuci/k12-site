@@ -957,6 +957,20 @@ def render_accuracy_page():
     return '\n'.join(L)
 
 
+def render_home(catalog):
+    template = (Path(__file__).resolve().parent / 'home.template.md').read_text(encoding='utf-8')
+    counts = {stage: sum(1 for item in catalog if item['stage'] == stage) for stage in STAGE_ORDER}
+    values = {
+        'TOTAL': len(catalog),
+        'PRIMARY': counts['小学'],
+        'JUNIOR': counts['初中'],
+        'HIGH': counts['高中'],
+    }
+    for key, value in values.items():
+        template = template.replace('{{' + key + '}}', str(value))
+    return template
+
+
 def render_print(catalog):
     """生成 A4 打印版：全部篇目纯文本，按学段分页。"""
     L = ['---', 'title: 打印版', '---', '']
@@ -1094,6 +1108,8 @@ def main():
             out.write_text(render_volume_page(stage, vol, items), encoding='utf-8')
             vol_pages += 1
 
+    (SITE / 'index.md').write_text(render_home(catalog), encoding='utf-8')
+
     # ---- 目录 json（给首页筛选/搜索用）
     # 必须放site/public/ —— VitePress 会把 public 下的文件原样复制到输出，
     # 而 .vitepress/ 是配置目录，其中的静态文件不会被拷贝（会404）。
@@ -1131,6 +1147,7 @@ def main():
           % (len(catalog),
              '（拼音表 %d 字）' % n_pinyin if n_pinyin else '（无拼音表）'))
     print('[site] 册次列表页：%d 个' % vol_pages)
+    print('[site] 首页：site/index.md（%d 篇，篇数从目录计算）' % len(catalog))
     print('[site] 目录：site/public/catalog.json')
     print('[site] 打印版：site/print.md')
     print('[site] 高考默写范围：site/gaokao.md')
