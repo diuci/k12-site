@@ -28,7 +28,7 @@ const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
 for (const needle of ['313', '109', '121', '83', 'https://ciju.diuci.com/', '>词句</span>']) if (!home.includes(needle)) problems.push(`首页缺少 ${needle}`)
 for (const forbidden of ['253 篇', '>110</span>', '>71</span>', '>72</span>']) if (home.includes(forbidden)) problems.push(`首页仍包含旧数字 ${forbidden}`)
 const tabs = [...home.matchAll(/class="([^"]*)"/g)].filter(match => match[1].split(/\s+/).includes('dc-tab')).length
-if (tabs !== 7) problems.push(`首页移动底栏为 ${tabs} 项`)
+if (tabs !== 8) problems.push(`首页移动底栏为 ${tabs} 项`)
 const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8')
 if (!sitemap.includes('https://k12.diuci.com/')) problems.push('sitemap 缺少首页')
 if (!sitemap.includes('https://k12.diuci.com/poems/')) problems.push('sitemap 缺少篇目页')
