@@ -15,7 +15,8 @@ aside: false
       <p class="hero-p">这里的每一篇都对着人教社统编教材来的——逐句拼音、背诵范围、考点标注都清清楚楚。读完背不动了，去<a class="hl" href="https://lian.diuci.com/">连词</a> 把这段课文连出来、排回顺序；也可以去<a class="hl" href="https://ciju.diuci.com/">好词好句</a> 找一句此刻能用的话。</p>
       <div class="hero-btns">
         <a class="btn btn-p" href="#all">开始阅读 <span>→</span></a>
-        <a class="btn btn-s" href="/print">打印整册</a>
+        <a class="btn btn-s" href="/recite">背诵清单</a>
+        <a class="btn btn-s" href="/print">A4 打印</a>
       </div>
       <div class="hero-stats">
         <div class="stat"><b>313</b><span>课文篇目</span></div>

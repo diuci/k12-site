@@ -8,7 +8,7 @@
     "sync:core": "node ../diuci-core/tools/sync.mjs --target .",
     "prebuild": "python tools/build-site.py",
     "dev": "npm run prebuild && vitepress dev site",
-    "build": "vitepress build site",
+    "build": "vitepress build site && node tools/finalize-404.mjs",
     "preview": "vitepress preview site",
     "check:core": "node tools/check-core.mjs",
     "check:seo": "node tools/check-seo.mjs",

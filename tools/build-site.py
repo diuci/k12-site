@@ -847,114 +847,16 @@ def render_gaokao_page(catalog):
 
 # ---------------------------------------------------------------- 准确性与免责一页
 def render_accuracy_page():
-    """整页说明：核对到什么程度、可能错在哪、错了怎么办。
-    每一个数字都是从内容仓当场读的——这份页面不许有写死的统计。"""
-    c, g = check_counts()
-    total = sum(c.values())
-    ve = g.get('异文条目总数', 0)
-    vs = g.get('异文条目带出处', 0)
-    vc = g.get('异文条目带取舍', 0)
-    vm = g.get('异文条目缺出处', 0)
-    L = []
-    L.append('---')
-    L.append('title: 内容准确性与免责')
-    L.append('description: 学古诗的内容核对到什么程度、可能错在哪、发现错了怎么办')
-    L.append('---')
-    L.append('')
-    L.append('# 内容准确性与免责')
-    L.append('')
-    L.append('> 这一页存在的理由：我们没法保证百分之百没错。'
-             '与其等别人发现，不如自己先把核对到的程度、没核对到的地方、和出错后怎么办写清楚。')
-    L.append('')
-    L.append('## 一句话结论')
-    L.append('')
-    L.append('站内共 **%d** 篇古诗文。**%d 篇的正文逐句对上了独立来源页**，'
-             '**%d 篇大部分对上**（差的那几句页内写了原因），**%d 篇没能在独立来源里对上**（页内也写了原因）。'
-             % (total, c['full'], c['partial'], c['none']))
-    L.append('')
-    L.append('注释、译文、赏析是我们自己写的，不是教材里的，也不是教研结论。')
-    L.append('')
-    L.append('## 我们是怎么核对的')
-    L.append('')
-    L.append('| 要定什么 | 认哪个来源 | 为什么是它 |')
-    L.append('| --- | --- | --- |')
-    L.append('| 收哪些篇 | 教育部《义务教育语文课程标准》《普通高中语文课程标准》 | 考什么我们收什么 |')
-    L.append('| 哪一册第几课、教材用哪个字 | 人民教育出版社公开页面 | 教材是考试依据；我们不是人教社，只是核对 |')
-    L.append('| 古籍原文与异文 | 维基文库（公有领域）+ 中国哲学书电子化计划 | 有可查的页面与结构化校勘夹注 |')
-    L.append('| 原文字句初稿 | chinese-poetry（MIT） | 起点，不是终点：每一句都要另找来源核 |')
-    L.append('')
-    L.append('具体做法：把仓里每一篇按句剥掉标点，拿去来源页里逐句找；'
-             '来源页繁体先过一遍繁简转换表再比；来源页把「一作某」夹注剥出来单独登记成异文。'
-             '**搜到一句话不等于找到了来源**——来源页必须装得下这篇正文才算。')
-    L.append('')
-    L.append('## 当前核对到的程度')
-    L.append('')
-    L.append('| 项目 | 数字 |')
-    L.append('| --- | --- |')
-    L.append('| 收录篇数 | %d |' % total)
-    L.append('| 正文逐句全对上来源页 | %d |' % c['full'])
-    L.append('| 部分对上 | %d |' % c['partial'])
-    L.append('| 一句都对不上 | %d |' % c['none'])
-    L.append('| 搜过、集子没有正文页 | %d |' % c['nopage'])
-    L.append('| 没有核对记录 | %d |' % c['norec'])
-    L.append('| 异文条目 | %d（写了出处 %d / 写了取舍 %d / 没核到出处 %d） |' % (ve, vs, vc, vm))
-    L.append('| 课标要求但仓内缺失 | %d |' % g.get('课标要求但仓内缺失', 0))
-    L.append('| 来源不明 | %d |' % g.get('来源不明', 0))
-    L.append('')
-    L.append('**这一轮数字覆盖的是哪一部分**：上表来自内容仓的核对记录，最后一次全仓重跑是 **%s**。'
-             '核对单位在 2026-10-09 从「每篇的必背名句」扩到了「每篇全文的每一句」（以前长诗只核那几句，'
-             '离骚核的是 4 句、答司马谏议书核的是 6 句，全文另有 26 联、4 段从没进过这道核对）。'
-             '扩围之后的全仓重跑已经跑完：每一篇都有核对记录，没有一篇是「跑挂了」或「没跑」。'
-             '核对时还认「同一个字的另一种写法」（页里写作「未甞」我们写作「未尝」）——'
-             '每一对都过了「两边读音必须相同」那道自检，读音不同的（彊/强）一律不认，留在没对上里。'
-             '没对上的句子逐句列在本页下面。' % src_generated())
-    L.append('')
-    L.append('「没核到出处」的 %d 条异文，页内一律写明「出处：仓内没核到」。'
-             '它们出自我们仓里没有的书（《唐文粹》、《古文观止》评点本、各家别集别本）。'
-             '**把「没核到」写成「有出处」就是编造，我们不做这件事。**' % vm)
-    L.append('')
-    L.append('')
-    L.append('## 没全对上的那几句，逐句写明差在哪')
-    L.append('')
-    L.append('三档口径，不含糊：**A 只差写法**（同一个字的另一种写法）、'
-             '**B 页里写作别的样子**（版本差异）、**C 页里没找到**。')
-    L.append('')
-    L.append(source_check_body())
-    L.append('')
-    L.append('## 可能错在哪四类')
-    L.append('')
-    L.append('1. **用字**。我们按统编教材定用字，但可能抄错、漏校；各地教材本身也有异文。'
-             '已核准但缺第二条独立来源的改动，只登记、不改正文——所以某一篇的正文可能仍是你老师不认的那个字。')
-    L.append('2. **读音**。古诗文里不少字有异读、通假、破音。我们给的读音是教学常用的一种读法，'
-             '**不是唯一正确答案**，考试以老师给的为准。')
-    L.append('3. **注释、译文、赏析**。那是我们写给孩子的白话解释，是我们的理解，不是学术定论也不是教研结论。')
-    L.append('4. **篇目归属与背诵范围**。课标与教材会修订，我们的标注可能滞后；'
-             '教材是版权作品，我们只登记「哪一册第几课」这类事实，不复制教材的注释、译文、赏析、活动设计。')
-    L.append('')
-    L.append('## 不担保（AS IS）')
-    L.append('')
-    L.append('本站按「原样提供」发布。我们**不担保**内容没有错误、没有遗漏、适合你的教材或你的考试。'
-             '**备考请以教材、老师和学校的要求为准，不要把本站当成唯一依据。**'
-             '如果你按本站的内容去考试而出了错，这个责任我们承担不了，也请你别把本站当官方材料。')
-    L.append('')
-    L.append('## 发现错了怎么办')
-    L.append('')
-    L.append('写信到 **hi@diuci.com**，写清是哪一篇、哪一句、你认为应该是什么、依据是什么。'
-             '我们核实后会改，并且把这次更正写进公开提交记录——'
-             '任何人都能看到我们改了什么、为什么改。已登记的已知问题列在内容仓 `data/known-defects.json`。')
-    L.append('')
-    L.append('## 版权口径')
-    L.append('')
-    L.append('原文只收**作者卒年 + 50 年已经届满**的（我国《著作权法》对自然人作品的保护期）。'
-             '这条不是文档里的说法，是脚本在跑的规则：不满足就构建失败。'
-             '注释、译文、赏析是我们原创，用 CC BY 4.0，转载必须署名。详见[版权与免责](/legal)。')
-    L.append('')
-    L.append('---')
-    L.append('')
-    L.append('这一页由 `tools/build-site.py` 从内容仓的台账与核对记录生成，数字不会写死过期。'
-             '内容仓的完整审计见 `docs/audit.md`。')
-    L.append('')
-    return '\n'.join(L)
+    return """---
+title: 内容准确性与免责
+---
+
+<meta http-equiv="refresh" content="0; url=https://diuci.com/legal/#accuracy">
+
+# 准确性说明已统一到主站
+
+全站准确性、AS IS 与二次使用边界集中在 [主站法律中心](https://diuci.com/legal/#accuracy)。
+"""
 
 
 def render_home(catalog):
@@ -971,43 +873,68 @@ def render_home(catalog):
     return template
 
 
-def render_print(catalog):
-    """生成 A4 打印版：全部篇目纯文本，按学段分页。"""
-    L = ['---', 'title: 打印版', '---', '']
-    L.append('# 学古诗 · 丢词夺理 · 打印版')
+def render_recite(catalog):
+    """生成方便浏览的背诵清单，正文仍以篇目页为准。"""
+    L = ['---', 'title: 背诵清单', '---', '']
+    L.append('# 学古诗 · 背诵清单')
     L.append('')
-    L.append('全部 %d 篇，按学段与册次排列。适合打印装订成册。' % len(catalog))
+    L.append('把 %d 篇课内古诗文按学段、册次列齐。点标题进入全文；这一页适合查范围、做计划，不替代原文学习。' % len(catalog))
     L.append('')
-    L.append('> 打印建议用 A4 纸。篇目页与本打印版都已适配打印样式。')
-    L.append('')
-
+    L.append('<div class="recite-toolbar"><a class="recite-print-link" href="/print">打开 A4 打印版 →</a></div>')
     by_stage = {}
     for e in catalog:
         by_stage.setdefault(e['stage'], []).append(e)
-
     for stage in STAGE_ORDER:
         items = by_stage.get(stage)
         if not items:
             continue
-        L.append('<div class="page-break"></div>')
-        L.append('## %s（%d 篇）' % (stage, len(items)))
-        L.append('')
-
+        L.append('<section class="recite-stage">')
+        L.append('  <h2>%s<span>%d 篇</span></h2>' % (esc(stage), len(items)))
         by_vol = {}
         for e in items:
             by_vol.setdefault(e['volume'], []).append(e)
-
         for vol in sorted(by_vol):
-            L.append('### %s' % vol)
-            L.append('')
+            L.append('  <h3>%s</h3>' % esc(vol))
+            L.append('  <div class="recite-grid">')
             for e in sorted(by_vol[vol], key=lambda x: x['title']):
-                L.append('<div class="print-item">')
-                L.append('  <div class="p-title">%s<span class="p-author">%s · %s</span></div>'
-                         % (esc(e['title']), esc(e['author']), esc(e['dynasty'])))
+                L.append('    <a class="recite-item" href="%s">' % esc(e['url']))
+                L.append('      <b>%s</b><span>%s · %s</span>' % (esc(e['title']), esc(e.get('author') or ''), esc(e.get('dynasty') or '')))
                 if e.get('lines'):
-                    L.append('  <div class="p-line">%s</div>' % esc(e['lines']))
-                L.append('</div>')
-                L.append('')
+                    L.append('      <em>%s</em>' % esc(e['lines']))
+                L.append('    </a>')
+            L.append('  </div>')
+        L.append('</section>')
+    return '\n'.join(L) + '\n'
+
+
+def render_print(catalog):
+    """生成真正可直接打印的 A4 背诵版，保留每篇完整必背正文。"""
+    L = ['---', 'title: 背诵打印版', '---', '']
+    L.append('<div class="print-toolbar"><button type="button" onclick="window.print()">打印这一页</button><a href="/recite">返回背诵清单</a></div>')
+    L.append('<div class="print-document">')
+    L.append('  <header class="print-cover"><h1>学古诗 · 背诵打印版</h1><p>共 %d 篇，按学段与册次排列。A4 纸，建议双面打印。</p></header>' % len(catalog))
+    by_stage = {}
+    for e in catalog:
+        by_stage.setdefault(e['stage'], []).append(e)
+    for stage in STAGE_ORDER:
+        items = by_stage.get(stage)
+        if not items:
+            continue
+        L.append('  <section class="print-stage">')
+        L.append('    <h2>%s（%d 篇）</h2>' % (esc(stage), len(items)))
+        by_vol = {}
+        for e in items:
+            by_vol.setdefault(e['volume'], []).append(e)
+        for vol in sorted(by_vol):
+            L.append('    <h3>%s</h3>' % esc(vol))
+            for e in sorted(by_vol[vol], key=lambda x: x['title']):
+                L.append('    <article class="print-poem">')
+                L.append('      <h4>%s<span>%s · %s</span></h4>' % (esc(e['title']), esc(e.get('author') or ''), esc(e.get('dynasty') or '')))
+                for line in e.get('reciteLines') or []:
+                    L.append('      <p>%s</p>' % esc(line))
+                L.append('    </article>')
+        L.append('  </section>')
+    L.append('</div>')
     return '\n'.join(L) + '\n'
 
 
@@ -1073,6 +1000,7 @@ def main():
             'difficulty': fm.get('difficulty'),
             'pairs': fm.get('pairs') or [],
             'lines': None,
+            'reciteLines': [],
             # 干净 URL，不带 .md：VitePress 产物是 .html，
             # 直接把源文件名当 href 会 404。首页卡片与各分类页都读这个字段。
             'url': '/poems/' + '/'.join(
@@ -1082,9 +1010,10 @@ def main():
         main_key = next((k for k in sections
                          if k.startswith('必背') or k == '正文'), None)
         if main_key:
-            first = next((x.strip() for x in sections[main_key].splitlines()
-                          if x.strip()), '')
-            entry['lines'] = re.sub(r'<[^>]+>', '', first)[:40]
+            full_lines = [re.sub(r'<[^>]+>', '', x.strip())
+                          for x in sections[main_key].splitlines() if x.strip()]
+            entry['reciteLines'] = full_lines
+            entry['lines'] = full_lines[0][:40] if full_lines else ''
         catalog.append(entry)
 
         out.write_text(render_page(fm, sections, title_line, entry),
@@ -1118,7 +1047,8 @@ def main():
     (pub / 'catalog.json').write_text(
         json.dumps(catalog, ensure_ascii=False, indent=1), encoding='utf-8')
 
-    # ---- 打印版
+    # ---- 背诵清单与 A4 打印版
+    (SITE / 'recite.md').write_text(render_recite(catalog), encoding='utf-8')
     (SITE / 'print.md').write_text(render_print(catalog), encoding='utf-8')
 
     # ---- 高考默写范围一页
@@ -1149,7 +1079,7 @@ def main():
     print('[site] 册次列表页：%d 个' % vol_pages)
     print('[site] 首页：site/index.md（%d 篇，篇数从目录计算）' % len(catalog))
     print('[site] 目录：site/public/catalog.json')
-    print('[site] 打印版：site/print.md')
+    print('[site] 背诵清单：site/recite.md；打印版：site/print.md')
     print('[site] 高考默写范围：site/gaokao.md')
 
     # ---- 准确性与免责一页（数字当场读，不写死）

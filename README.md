@@ -15,7 +15,7 @@ k12-chinese-poetry          k12-site（本仓）
 └── LICENSE / PROVENANCE    └── .github/workflows/deploy.yml
 ```
 
-`site/poems/`、`site/print.md`、`site/public/catalog.json` 都是
+`site/poems/`、`site/recite.md`、`site/print.md`、`site/public/catalog.json` 都是
 `tools/build-site.py` 在 CI 中生成的产物，不入库。
 
 ## 本地开发
@@ -38,5 +38,5 @@ CONTENT_ROOT=../k12-chinese-poetry SITE_BASE=/ npm run build
 
 ## 许可
 
-站点代码采用 CC BY 4.0。诗文内容版权归原作者所有（公有领域），
+站点代码采用 MIT。诗文内容版权归原作者所有（公有领域），
 注释、译文、赏析的授权见内容仓 `PROVENANCE.md`。

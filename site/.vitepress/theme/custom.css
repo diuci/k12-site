@@ -1513,40 +1513,48 @@ body::after {
   color: var(--on-accent);
 }
 
-/* ---------------------------------------------------------------- 打印版 */
-.page-break {
-  page-break-before: always;
+/* ---------------------------------------------------------------- 背诵清单 */
+.recite-toolbar{display:flex;justify-content:flex-end;margin:0 0 18px}
+.recite-print-link,.print-toolbar button,.print-toolbar a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:var(--dc-control-h);
+  padding:8px 16px;border:1px solid var(--cinnabar);border-radius:var(--dc-control-radius);
+  background:var(--c-primary);color:var(--on-accent);font-family:var(--round);text-decoration:none;cursor:pointer
 }
+.recite-stage{padding:22px 0 8px;border-top:1px dashed var(--line)}
+.recite-stage>h2{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-family:var(--round)}
+.recite-stage>h2 span{font-size:14px;color:var(--ink-faint);font-weight:400}
+.recite-stage>h3{margin:18px 0 10px;font-family:var(--round);font-size:18px;color:var(--cinnabar)}
+.recite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.recite-item{
+  display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:14px;background:var(--surface-hi);color:var(--ink);text-decoration:none;transition:border-color .18s,transform .18s
+}
+.recite-item:hover{border-color:var(--cinnabar);transform:translateY(-2px)}
+.recite-item b{font-family:var(--round);font-size:17px;font-weight:400}
+.recite-item span{font-size:13px;color:var(--ink-faint)}
+.recite-item em{font-family:var(--serif);font-size:14px;color:var(--ink-soft);font-style:normal;line-height:1.7}
 
-.print-item {
-  padding: 9px 0;
-  border-bottom: 1px dotted var(--line);
-}
-.print-item:last-child {
-  border-bottom: none;
-}
-
-.p-title {
-  font-family: var(--font-round);
-  font-size: 1.1rem;
-  color: var(--ink);
-}
-.p-author {
-  margin-left: 10px;
-  font-family: var(--font-serif);
-  font-size: 0.82rem;
-  font-weight: 400;
-  color: var(--ink-faint);
-}
-.p-line {
-  font-family: var(--font-serif);
-  font-size: 0.98rem;
-  color: var(--ink-soft);
-  margin-top: 3px;
-}
+/* ---------------------------------------------------------------- A4 打印版 */
+.print-toolbar{display:flex;gap:10px;justify-content:flex-end;margin:0 0 18px}
+.print-toolbar a{background:var(--surface-hi);color:var(--ink);border-color:var(--line)}
+.print-document{max-width:760px;margin:0 auto;padding:28px;background:var(--surface-hi);border:1px solid var(--line);border-radius:14px}
+.print-cover{padding-bottom:20px;margin-bottom:24px;border-bottom:2px solid var(--ink)}
+.print-cover h1{font-size:28px}
+.print-cover p{color:var(--ink-soft)}
+.print-stage{margin-top:26px}
+.print-stage>h2{padding-bottom:8px;border-bottom:1px solid var(--line);font-family:var(--round)}
+.print-stage>h3{margin:18px 0 10px;font-family:var(--round);color:var(--cinnabar)}
+.print-poem{padding:12px 0;border-bottom:1px dotted var(--line);break-inside:avoid;page-break-inside:avoid}
+.print-poem h4{display:flex;align-items:baseline;gap:10px;font-family:var(--round);font-size:17px;font-weight:400}
+.print-poem h4 span{font-size:12px;color:var(--ink-faint)}
+.print-poem p{margin-top:5px;font-family:var(--serif);font-size:15px;line-height:1.9;color:var(--ink)}
 
 /* ---------------------------------------------------------------- 打印 */
 @media print {
+  @page { size: A4; margin: 14mm; }
+  .dc-nav,
+  .dc-foot,
+  .dc-tabbar,
   .VPSidebar,
   .VPNavBar,
   .VPLocalNav,
@@ -1555,7 +1563,8 @@ body::after {
   .poem-foot,
   .poem-check,
   .VPFooter,
-  .VPDocAside {
+  .VPDocAside,
+  .print-toolbar {
     display: none !important;
   }
 
@@ -1624,6 +1633,26 @@ body::after {
     page-break-after: avoid;
     font-size: 13pt;
   }
+
+  .print-document {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+  }
+  .print-cover { border-bottom-color: #000; }
+  .print-cover h1 { font-size: 20pt !important; }
+  .print-cover p { font-size: 10pt !important; color: #000 !important; }
+  .print-stage { break-before: page; page-break-before: always; margin-top: 0; }
+  .print-stage:first-of-type { break-before: auto; page-break-before: auto; }
+  .print-stage > h2 { font-size: 16pt !important; color: #000 !important; }
+  .print-stage > h3 { font-size: 12pt !important; color: #000 !important; }
+  .print-poem { border-bottom-color: #aaa; }
+  .print-poem h4 { font-size: 12pt !important; color: #000 !important; }
+  .print-poem h4 span { color: #444 !important; }
+  .print-poem p { font-size: 11pt !important; line-height: 1.85 !important; color: #000 !important; }
 
   a {
     text-decoration: none;
@@ -1746,6 +1775,9 @@ body::after {
    ================================================================== */
 
 @media (max-width: 768px) {
+  .recite-grid { grid-template-columns: 1fr; }
+  .print-document { padding: 18px; }
+  .print-poem h4 { align-items: flex-start; flex-direction: column; gap: 3px; }
   /* 页脚移动端紧凑化：与 core/chrome.css 的 @media 768 页脚规则同值镜像
      （上下居中、收紧内边距与字号——chrome 契约 v4） */
   .VPFooter .container {

@@ -68,6 +68,7 @@ export default defineConfig({
         items: [
           { text: '总览', link: '/' },
           { text: '高考默写', link: '/gaokao' },
+          { text: '背诵清单', link: '/recite' },
           { text: '打印版', link: '/print' },
           { text: '家长指南', link: '/guide' }
         ]
@@ -118,13 +119,6 @@ export default defineConfig({
         ]
       }
     ],
-    search: {
-      provider: 'local',
-      options: {
-        detailedView: true,
-        miniSearch: { searchOptions: { fuzzy: 0.2, prefix: true, boost: { title: 4, author: 2, lines: 2 } } }
-      }
-    },
     outline: { level: [2, 3], label: '本页目录' },
     lastUpdated: {},
     docFooter: { prev: '上一篇', next: '下一篇' }

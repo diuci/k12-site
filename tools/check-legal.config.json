@@ -6,7 +6,7 @@
     "site/public/catalog.json"
   ],
   "contactEmail": "hi@diuci.com",
-  "legalLink": "/legal",
+  "legalLink": "https://diuci.com/legal/",
   "phraseScan": [
     "LICENSE",
     "README.md",
