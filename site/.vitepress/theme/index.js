@@ -2,6 +2,7 @@ import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { SiteHeader, SiteFooter, MobileTabBar } from '../../../vendor/diuci-core/components/index.mjs'
 import './custom.css'
+import '../../../vendor/diuci-core/styles/ui.css'
 
 function toolButton(label, path, selector) {
   return h('button', {
