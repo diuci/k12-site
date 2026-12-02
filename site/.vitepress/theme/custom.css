@@ -314,14 +314,28 @@ body::after {
   border-right: 1px solid var(--line) !important;
 }
 
-/* 侧栏不得有自己的滚动条（规范 §7）：VitePress 默认 sticky + max-height + 溢出滚动，
-   等于在页面里开了第二个滚动区。这里改成随页面整体滚，窄屏抽屉行为不动。 */
+/* 桌面侧栏固定在统一顶栏下方，正文整体右移让出它的宽度。
+   不能用 position:static：.Layout 是纵向 flex，侧栏会占一整行把正文顶到千像素以下。
+   滚动条隐藏但保留内部滚动，避免遮挡正文。 */
 @media (min-width: 960px) {
   .VPSidebar {
-    position: static !important;
+    position: fixed !important;
+    top: var(--vp-nav-height) !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: var(--vp-sidebar-width) !important;
+    max-width: var(--vp-sidebar-width) !important;
+    height: auto !important;
     max-height: none !important;
-    overflow: visible !important;
-    padding-top: var(--vp-nav-height) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: none !important;
+    padding-top: 0 !important;
+    background: var(--vp-c-bg) !important;
+    z-index: 10 !important;
+  }
+  .VPContent.has-sidebar {
+    padding-left: var(--vp-sidebar-width) !important;
   }
   .VPSidebar::-webkit-scrollbar {
     display: none !important;
@@ -1518,7 +1532,7 @@ body::after {
 .recite-print-link,.print-toolbar button,.print-toolbar a{
   display:inline-flex;align-items:center;justify-content:center;min-height:var(--dc-control-h);
   padding:8px 16px;border:1px solid var(--cinnabar);border-radius:var(--dc-control-radius);
-  background:var(--c-primary);color:var(--on-accent);font-family:var(--round);text-decoration:none;cursor:pointer
+  background:var(--cinnabar);color:var(--on-accent);font-family:var(--round);font-size:var(--dc-fs-body);text-decoration:none;cursor:pointer
 }
 .recite-stage{padding:22px 0 8px;border-top:1px dashed var(--line)}
 .recite-stage>h2{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-family:var(--round)}

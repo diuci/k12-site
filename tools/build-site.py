@@ -488,7 +488,7 @@ def render_page(fm, sections, title_line, catalog_entry, trow=None, simp_section
             L.append('</div>')
             continue
         L.append('<div class="poem-%s">' % css)
-        L.append('## %s' % u(sec))
+        L.append('<h2>%s</h2>' % u(sec))
         L.append('')
 
         L.append(body_txt)
@@ -502,7 +502,7 @@ def render_page(fm, sections, title_line, catalog_entry, trow=None, simp_section
             continue
         shown.add(sec)
         L.append('<div class="poem-%s">' % css)
-        L.append('## %s' % u(sec))
+        L.append('<h2>%s</h2>' % u(sec))
         L.append('')
         if sec == '异文':
             # 默认口径要写在页面上，不能只在文档里：237 条异文没有「取舍」，不是漏写，
@@ -521,7 +521,7 @@ def render_page(fm, sections, title_line, catalog_entry, trow=None, simp_section
             continue
         shown.add(sec)
         L.append('<div class="poem-note">')
-        L.append('## %s' % u(sec))
+        L.append('<h2>%s</h2>' % u(sec))
         L.append('')
         L.append(body)
         L.append('</div>')
@@ -531,7 +531,7 @@ def render_page(fm, sections, title_line, catalog_entry, trow=None, simp_section
     game = sections.get('玩法数据', '')
     if game and not T:        # 玩法数据是给游戏用的机器数据，不在页面上摆两份
         L.append('<div class="poem-game">')
-        L.append('## 玩法数据')
+        L.append('<h2>玩法数据</h2>')
         L.append('')
         L.append(game)
         L.append('</div>')
@@ -540,7 +540,7 @@ def render_page(fm, sections, title_line, catalog_entry, trow=None, simp_section
     sc = _sc_map().get(sid)
     if sc and sc.get('items'):
         L.append('<div class="poem-sourcecheck">')
-        L.append('## %s' % u('出处核对'))
+        L.append('<h2>%s</h2>' % u('出处核对'))
         L.append('')
         # 来源页与仓内正文不是同一文本的篇目：逐句对不上是「来源页是另一部书」，不是正文没核过。
         # 这一条必须当场写出来，别让读者把「0 句对上」读成「这篇没核过」。
