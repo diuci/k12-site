@@ -66,11 +66,14 @@ aside: false
     <div class="chips" id="f-theme"></div>
     <h3>体裁</h3>
     <div class="chips" id="f-form"></div>
-    <p class="count" id="count"></p>
+    <p class="count" id="count" aria-live="polite"></p>
   </div>
+  <p class="count load-error" id="load-error" v-if="loadError" role="alert">
+    {{ loadError }}<button type="button" class="chip" @click="loadCatalog">重新加载</button>
+  </p>
   <div class="grid" id="grid"></div>
   <p class="count" style="margin-top:20px">
-    提示：按 <kbd>Ctrl</kbd>+<kbd>K</kbd>（macOS <kbd>⌘</kbd>+<kbd>K</kbd>）可全文搜索篇名、作者、诗句。
+    提示：按 <kbd>Ctrl</kbd>+<kbd>K</kbd>（macOS <kbd>⌘</kbd>+<kbd>K</kbd>），或点右上角放大镜，可搜索篇名、作者、诗句。
   </p>
 </div>
 
@@ -84,24 +87,35 @@ const { site } = useData()
 const RECITE = { full: '全文背', section: '背段落', line: '背名句', none: '理解' }
 
 const all = ref([])
+const loadError = ref('')
 const fStage = ref('')
 const fTheme = ref('')
 const fForm = ref('')
 
 const STAGES = ['小学', '初中', '高中']
 
-onMounted(async () => {
-  const res = await fetch(site.value.base + 'catalog.json')
-  all.value = await res.json()
+onMounted(loadCatalog)
 
-  // 筛选器：学段按固定顺序，主题与体裁按出现频次
-  buildChips('f-stage', STAGES, () => fStage.value, v => (fStage.value = v))
-  const themes = countBy(p => p.theme)
-  const forms = countBy(p => [p.form])
-  buildChips('f-theme', themes, () => fTheme.value, v => (fTheme.value = v))
-  buildChips('f-form', forms, () => fForm.value, v => (fForm.value = v))
-  render()
-})
+async function loadCatalog() {
+  loadError.value = ''
+  try {
+    const res = await fetch(site.value.base + 'catalog.json')
+    if (!res.ok) throw new Error('HTTP ' + res.status)
+    const data = await res.json()
+    if (!Array.isArray(data) || data.length === 0) throw new Error('目录为空')
+    all.value = data
+    // 筛选器：学段按固定顺序，主题与体裁按出现频次
+    buildChips('f-stage', 'stage', STAGES)
+    buildChips('f-theme', 'theme', countBy(p => p.theme))
+    buildChips('f-form', 'form', countBy(p => [p.form]))
+    syncChips()
+    render()
+  } catch (e) {
+    all.value = []
+    loadError.value = '目录没加载上（' + ((e && e.message) || '网络错误') + '），点「重新加载」再试一次。'
+    render()
+  }
+}
 
 function countBy(fn) {
   const m = new Map()
@@ -113,23 +127,48 @@ function countBy(fn) {
   return [...m.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k)
 }
 
-function buildChips(id, keys, get, set) {
+function buildChips(id, group, keys) {
   const box = document.getElementById(id)
   if (!box) return
-  const mk = (label, val, on) => {
-    const s = document.createElement('span')
-    s.className = 'chip' + (on ? ' on' : '')
-    s.textContent = label
-    s.onclick = () => {
-      set(val)
-      ;[...box.children].forEach(c => c.classList.remove('on'))
-      if (val) s.classList.add('on')
-      render()
-    }
-    return s
+  box.replaceChildren()
+  const mk = (label, val) => {
+    // 原生 button：Tab 可达、Enter/Space 可切换，不用自己模拟键盘事件
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.className = 'chip'
+    b.dataset.group = group
+    b.dataset.value = val
+    b.textContent = label
+    b.onclick = () => setFilter(group, val)
+    return b
   }
-  box.appendChild(mk('全部', '', false))
-  for (const k of keys) box.appendChild(mk(k, k, false))
+  box.appendChild(mk('全部', ''))
+  for (const k of keys) box.appendChild(mk(k, k))
+}
+
+function setFilter(group, val) {
+  if (group === 'stage') fStage.value = val
+  else if (group === 'theme') fTheme.value = val
+  else fForm.value = val
+  syncChips()
+  render()
+}
+
+function syncChips() {
+  const current = { stage: fStage.value, theme: fTheme.value, form: fForm.value }
+  document.querySelectorAll('.chips .chip').forEach(b => {
+    const on = current[b.dataset.group] === b.dataset.value
+    b.classList.toggle('on', on)
+    b.setAttribute('aria-pressed', String(on))
+  })
+}
+
+function clearFilters() {
+  fStage.value = ''
+  fTheme.value = ''
+  fForm.value = ''
+  syncChips()
+  render()
 }
 
 const shown = computed(() =>
@@ -145,7 +184,11 @@ function render() {
   const grid = document.getElementById('grid')
   const cnt = document.getElementById('count')
   if (!grid) return
-  grid.innerHTML = ''
+  grid.replaceChildren()
+  if (!all.value.length) {
+    if (cnt) cnt.textContent = ''
+    return
+  }
   for (const p of shown.value) {
     const a = document.createElement('a')
     a.className = 'card'
@@ -158,6 +201,19 @@ function render() {
       (p.lines ? `<div class="card-l">${esc(p.lines)}</div>` : '') +
       `<div class="card-g">${esc(p.stage)} ${esc(p.volume || '')}</div>`
     grid.appendChild(a)
+  }
+  if (shown.value.length === 0) {
+    const empty = document.createElement('div')
+    empty.className = 'empty-state'
+    const tip = document.createElement('p')
+    tip.textContent = '没有符合条件的篇目，换个筛选条件试试。'
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'chip'
+    btn.textContent = '清除筛选'
+    btn.onclick = clearFilters
+    empty.append(tip, btn)
+    grid.appendChild(empty)
   }
   if (cnt) {
     cnt.textContent = shown.value.length === all.value.length

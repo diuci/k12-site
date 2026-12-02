@@ -25,13 +25,21 @@ for (const file of pages) {
   if (/https:\/\/(moon|ink)\.diuci\.com\//.test(html)) problems.push(`${rel} 仍包含月冕或大作战`)
 }
 const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
-for (const needle of ['313', '109', '121', '83', 'https://ciju.diuci.com/', '>词句</span>']) if (!home.includes(needle)) problems.push(`首页缺少 ${needle}`)
+// 篇数从目录算，不写死：P0-01 从目录剔除保护期存疑的一篇后，旧数字立刻会红。
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'public', 'catalog.json'), 'utf8'))
+const countOf = stage => catalog.filter(item => item.stage === stage).length
+for (const needle of [
+  String(catalog.length), String(countOf('小学')), String(countOf('初中')), String(countOf('高中')),
+  'https://ciju.diuci.com/', '>词句</span>'
+]) if (!home.includes(needle)) problems.push(`首页缺少 ${needle}`)
 for (const forbidden of ['253 篇', '>110</span>', '>71</span>', '>72</span>']) if (home.includes(forbidden)) problems.push(`首页仍包含旧数字 ${forbidden}`)
 const tabs = [...home.matchAll(/class="([^"]*)"/g)].filter(match => match[1].split(/\s+/).includes('dc-tab')).length
 if (tabs !== 8) problems.push(`首页移动底栏为 ${tabs} 项`)
 const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8')
 if (!sitemap.includes('https://k12.diuci.com/')) problems.push('sitemap 缺少首页')
 if (!sitemap.includes('https://k12.diuci.com/poems/')) problems.push('sitemap 缺少篇目页')
+// 指南声明排除的篇目不能进 sitemap（路径在 xml 里是 URL 编码的）
+if (sitemap.includes(encodeURIComponent('满江红'))) problems.push('sitemap 仍包含指南声明排除的《满江红》')
 const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8')
 if (!robots.includes('Sitemap: https://k12.diuci.com/sitemap.xml')) problems.push('robots 缺少 sitemap')
 if (problems.length) {

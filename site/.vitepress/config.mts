@@ -15,6 +15,13 @@ function routePath(page: string) {
   return '/' + clean
 }
 
+// MiniSearch 默认按空白/标点切词，中文篇名与作者会变成一整个超长 token，
+// 搜「静夜思」「李白」几乎命中不了。这里按「单个汉字 + 拉丁词」切分；
+// VitePress 会把这个函数序列化到客户端，建索引与查询用同一套规则。
+function tokenizeZh(text: string): string[] {
+  return (text.match(/[\u3400-\u9fff]|[a-z0-9]+/gi) || []).map(t => t.toLowerCase())
+}
+
 export default defineConfig({
   base,
   srcExclude: ['trad/**'],
@@ -62,6 +69,23 @@ export default defineConfig({
     logo: { src: SEAL, alt: '学古诗' },
     sidebarMenuLabel: '目录',
     nav,
+    // 首页承诺 Ctrl/⌘+K 可搜篇名、作者、诗句，这里把承诺落实为本地搜索。
+    // 不依赖英文分词：tokenizeZh 让中文逐字入索引，AND 组合避免单字泛命中刷屏。
+    search: {
+      provider: 'local',
+      options: {
+        detailedView: true,
+        miniSearch: {
+          options: { tokenize: tokenizeZh },
+          searchOptions: {
+            fuzzy: 0.1,
+            prefix: true,
+            combineWith: 'AND',
+            boost: { title: 6, titles: 2, text: 1 },
+          },
+        },
+      },
+    },
     sidebar: [
       {
         text: '开始',

@@ -38,6 +38,13 @@ SITE_POEMS = SITE / 'poems'
 # 与单篇页面分开目录，侧栏分类项指向这里。
 SITE_VOL = SITE / 'vol'
 
+# 指南声明不收录的篇目：site/guide.md 明确写了秋瑾《满江红》因保护期未结束
+# 不收录全文。内容仓那篇的 frontmatter 仍标着 license: public-domain，
+# 但我们不在没有证据的情况下替它改许可，也不改内容仓——只在站点构建层剔除：
+# 不生成篇目页，catalog.json / 背诵清单 / 打印版 / 册次页 / sitemap 自然同步。
+# id 取自 poems/初中/九年级下册/满江红.md 的 frontmatter。
+SITE_EXCLUDE_IDS = frozenset({'manjianghong-xiaozhujinghua'})
+
 
 def die(msg):
     print('[site] ERROR: ' + msg, file=sys.stderr)
@@ -960,10 +967,15 @@ def main():
         shutil.rmtree(SITE_POEMS)
 
     catalog = []
+    excluded_found = set()
     for md in sorted(POEMS.rglob('*.md')):
         if md.name == '索引.md':
             continue
         fm, sections, title_line = parse_poem(md)
+        # 指南声明排除的篇目：连页面带目录项一起跳过，后续所有产物都只读 catalog。
+        if fm.get('id') in SITE_EXCLUDE_IDS:
+            excluded_found.add(fm['id'])
+            continue
         rel = md.relative_to(POEMS)
         # 站点路径：保留 学段/册次 层级，但去掉可能含 Windows 保留名的目录
         parts = list(rel.parts[:-1]) + [md.stem + '.md']
@@ -1018,6 +1030,13 @@ def main():
 
         out.write_text(render_page(fm, sections, title_line, entry),
                        encoding='utf-8')
+
+    # 指南说排除，就必须在内容仓真找到那几篇并跳过；哪天 id 改了/内容仓删了，
+    # 这里立刻失败，免得「声明排除」悄悄变成「什么都没做」。
+    missing = SITE_EXCLUDE_IDS - excluded_found
+    if missing:
+        die('指南声明排除的篇目在内容仓没找到（id 变了还是被删了？）：%s'
+            % '、'.join(sorted(missing)))
 
     # ---- 册次列表页：每个 学段/册次 一页，列出该册全部篇目。
     # 侧栏分类项指向这里，避免「点分类直接出一首诗」。
@@ -1076,6 +1095,8 @@ def main():
     print('[site] 生成 %d 个篇目页面%s'
           % (len(catalog),
              '（拼音表 %d 字）' % n_pinyin if n_pinyin else '（无拼音表）'))
+    print('[site] 按指南声明跳过 %d 篇（不进目录/清单/打印版/sitemap）'
+          % len(excluded_found))
     print('[site] 册次列表页：%d 个' % vol_pages)
     print('[site] 首页：site/index.md（%d 篇，篇数从目录计算）' % len(catalog))
     print('[site] 目录：site/public/catalog.json')

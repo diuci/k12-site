@@ -4,7 +4,7 @@ title: 背诵清单
 
 # 学古诗 · 背诵清单
 
-把 313 篇课内古诗文按学段、册次列齐。点标题进入全文；这一页适合查范围、做计划，不替代原文学习。
+把 312 篇课内古诗文按学段、册次列齐。点标题进入全文；这一页适合查范围、做计划，不替代原文学习。
 
 <div class="recite-toolbar"><a class="recite-print-link" href="/print">打开 A4 打印版 →</a></div>
 <section class="recite-stage">
@@ -483,7 +483,7 @@ title: 背诵清单
   </div>
 </section>
 <section class="recite-stage">
-  <h2>初中<span>121 篇</span></h2>
+  <h2>初中<span>120 篇</span></h2>
   <h3>七年级上册</h3>
   <div class="recite-grid">
     <a class="recite-item" href="/poems/初中/七年级上册/《论语》十二章">
@@ -771,10 +771,6 @@ title: 背诵清单
     <a class="recite-item" href="/poems/初中/九年级下册/渔家傲">
       <b>渔家傲</b><span>范仲淹 · 宋</span>
       <em>塞下秋来风景异，衡阳雁去无留意。</em>
-    </a>
-    <a class="recite-item" href="/poems/初中/九年级下册/满江红">
-      <b>满江红</b><span>秋瑾 · 清</span>
-      <em>小住京华，早又是中秋佳节。</em>
     </a>
     <a class="recite-item" href="/poems/初中/九年级下册/白雪歌送武判官归京">
       <b>白雪歌送武判官归京</b><span>岑参 · 唐</span>

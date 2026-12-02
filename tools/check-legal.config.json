@@ -5,6 +5,23 @@
   "corpusFiles": [
     "site/public/catalog.json"
   ],
+  "excludedPoems": [
+    {
+      "id": "manjianghong-xiaozhujinghua",
+      "title": "满江红",
+      "author": "秋瑾",
+      "declarationFile": "site/guide.md",
+      "declarationPhrase": "不收录保护期内的作品全文",
+      "artifacts": [
+        "site/public/catalog.json",
+        "site/index.md",
+        "site/recite.md",
+        "site/print.md",
+        "site/vol/初中/九年级下册.md",
+        "site/.vitepress/dist/sitemap.xml"
+      ]
+    }
+  ],
   "contactEmail": "hi@diuci.com",
   "legalLink": "https://diuci.com/legal/",
   "phraseScan": [

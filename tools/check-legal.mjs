@@ -104,6 +104,39 @@ export function checkPhrasing(files, cfg) {
   return problems
 }
 
+/**
+ * 指南声明「不收录」的篇目，不许以任何形式溜进产物。
+ *
+ * 声明写在 guide.md，产物却由 build-site.py 生成；两边各改各的，迟早对不上。
+ * 这里把声明当契约：声明必须在，篇目的 id / 标题 / URL 编码标题不得出现在
+ * 目录、首页、背诵清单、打印版、册次页和 sitemap，也不能留下篇目页。
+ */
+export function checkExcludedPoems(files, cfg) {
+  const problems = []
+  const texts = new Map(files)
+  for (const item of cfg.excludedPoems || []) {
+    const name = (item.author ? item.author + '《' : '') + (item.title || item.id || '?') + (item.author ? '》' : '')
+    const decl = texts.get(item.declarationFile)
+    if (decl === undefined)
+      problems.push('找不到指南声明文件 ' + item.declarationFile + '，排除篇目没有依据')
+    else if (!decl.includes(item.declarationPhrase))
+      problems.push(item.declarationFile + '：找不到声明「' + item.declarationPhrase + '」，'
+        + name + ' 的排除口径不能只停在配置里')
+    const needles = [item.id, item.title, item.title ? encodeURIComponent(item.title) : ''].filter(Boolean)
+    for (const rel of item.artifacts || []) {
+      const text = texts.get(rel)
+      if (text === undefined) continue
+      if (needles.some(n => text.includes(n)))
+        problems.push(rel + '：仍包含指南声明排除的「' + name + '」——构建层没有把它剔干净')
+    }
+    for (const [rel] of files) {
+      if (item.title && rel.startsWith('site/poems/') && rel.endsWith('/' + item.title + '.md'))
+        problems.push(rel + '：指南声明排除的篇目页不该生成')
+    }
+  }
+  return problems
+}
+
 /** 页面必须留一个能联系我们的入口（侵权通知）。 */
 export function checkContact(texts, cfg) {
   const problems = []
@@ -159,6 +192,12 @@ function readText(rel) {
 
 export function collect(cfg) {
   const files = walk(ROOT).filter(rel => !isChecker(rel)).map(rel => [rel, readText(rel)]).filter(([, t]) => t !== null)
+  // sitemap 在 dist/ 里，walk 会跳过；排除篇目断言要盯它，单独读进来。
+  const sitemapRel = 'site/.vitepress/dist/sitemap.xml'
+  if (fs.existsSync(path.join(ROOT, sitemapRel))) {
+    const text = readText(sitemapRel)
+    if (text !== null) files.push([sitemapRel, text])
+  }
   const licenseText = fs.existsSync(path.join(ROOT, 'LICENSE')) ? readText('LICENSE') : null
   const vendorDirs = []
   for (const dir of (cfg.vendorDirs || [])) {
@@ -187,6 +226,7 @@ export function runAll(cfg, thisYear) {
     ...checkVendor(data.vendorDirs, cfg),
     ...(data.poems.length ? checkCorpus(data.poems, thisYear) : []),
     ...checkPhrasing(data.files, cfg),
+    ...checkExcludedPoems(data.files, cfg),
     ...checkContact(data.files, cfg),
   ]
   return { problems, data }
@@ -241,7 +281,30 @@ function selftest() {
     problems.push('普通文案不该被跳过，却被跳过了')
   if (checkPhrasing([['content/site/x.md', '玩法参考自 古诗连词。']]).length === 0)
     problems.push('内容仓的文案提到禁词应当报错，却放行了')
-  // 10) 全好的样本必须零问题——否则这条检查就是摆设
+  // 10) 指南声明排除篇目：声明缺失、产物漏出、篇目页漏出都要被抓到
+  const excludeCfg = {
+    excludedPoems: [{
+      id: 'manjianghong-xiaozhujinghua', title: '满江红', author: '秋瑾',
+      declarationFile: 'site/guide.md', declarationPhrase: '不收录保护期内的作品全文',
+      artifacts: ['site/public/catalog.json', 'site/.vitepress/dist/sitemap.xml']
+    }]
+  }
+  const cleanGuide = [
+    ['site/guide.md', '我们不收录保护期内的作品全文。'],
+    ['site/public/catalog.json', '[]'],
+    ['site/.vitepress/dist/sitemap.xml', '<urlset/>']
+  ]
+  if (checkExcludedPoems(cleanGuide, excludeCfg).length !== 0)
+    problems.push('排除篇目全都干净时不该报错，却误报')
+  if (checkExcludedPoems([['site/guide.md', '改了口径']], excludeCfg).length === 0)
+    problems.push('指南声明丢了应当报错，却放行了')
+  const badCatalog = cleanGuide.map(([rel, t]) =>
+    rel === 'site/public/catalog.json' ? [rel, '{"id":"manjianghong-xiaozhujinghua"}'] : [rel, t])
+  if (checkExcludedPoems(badCatalog, excludeCfg).length === 0)
+    problems.push('目录里出现排除篇目应当报错，却放行了')
+  if (checkExcludedPoems([...cleanGuide, ['site/poems/初中/九年级下册/满江红.md', '正文']], excludeCfg).length === 0)
+    problems.push('排除篇目页漏出来应当报错，却放行了')
+  // 11) 全好的样本必须零问题——否则这条检查就是摆设
   if (checkLicense(goodLicense, { upstreamCopyrights: [] }).length !== 0)
     problems.push('正常 LICENSE 不该报错，却误报')
 

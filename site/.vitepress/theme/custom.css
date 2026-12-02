@@ -1430,6 +1430,7 @@ body::after {
   padding: 3px 12px;
   font-size: 0.85rem;
   font-family: var(--font-serif);
+  line-height: 1.6;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--vp-c-bg);
@@ -1438,6 +1439,10 @@ body::after {
   transition: all 0.18s;
   user-select: none;
   white-space: nowrap;
+}
+.chip:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 2px;
 }
 .chip:hover {
   border-color: var(--cinnabar);
@@ -1449,6 +1454,21 @@ body::after {
   border-color: var(--cinnabar);
   color: var(--on-accent);
   font-weight: 600;
+}
+.empty-state {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px 0;
+  color: var(--ink-faint);
+  font-family: var(--font-serif);
+}
+.load-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cinnabar);
 }
 
 .count {
@@ -1934,9 +1954,15 @@ body::after {
     font-size: 9px;
     letter-spacing: 0.2em;
   }
-  /* 搜索框在窄屏让位给标题 */
+  /* 窄屏仍保留搜索入口：首页教 ⌘K，手机端不能只靠键盘。
+     沿用上面的圆钮样式，只把直径缩到与顶栏印章一致。 */
   .VPNavBarSearch {
-    display: none;
+    display: flex;
+  }
+  .VPNavBarSearch .DocSearch-Button {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
   }
 
   /* 首屏：收紧留白，主标题与卡片更贴近 App 首屏 */
