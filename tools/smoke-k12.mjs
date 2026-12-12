@@ -50,7 +50,8 @@ try {
     if (state.overflow) problems.push(`${viewport.width}px 横向溢出`)
     if (!state.hasCiju) problems.push(`${viewport.width}px 缺少词句入口`)
     if (state.hasExcluded) problems.push(`${viewport.width}px 仍包含月冕或大作战`)
-    if (!state.total?.includes('313')) problems.push(`${viewport.width}px 首页篇数不是 313`)
+    // 站点口径 312 篇：内容仓 313 篇，构建层剔除 1 篇受限作品（秋瑾《满江红》，见改进计划 P0-01）
+    if (!state.total?.includes('312')) problems.push(`${viewport.width}px 首页篇数不是 312`)
     if (errors.length) problems.push(`${viewport.width}px 页面错误：${errors.join(';')}`)
     if (external.length) problems.push(`${viewport.width}px 外部请求：${[...new Set(external)].join(',')}`)
     if (viewport.width <= 1080) {

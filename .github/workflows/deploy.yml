@@ -28,7 +28,7 @@ jobs:
       - name: 检出内容仓
         uses: actions/checkout@v5
         with:
-          repository: diuci/k12-chinese-poetry
+          repository: diuci/chinese-language-k12
           path: content
 
       - name: 设置 Node

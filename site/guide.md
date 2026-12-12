@@ -112,14 +112,14 @@ title: 家长指南
 **Q: 可以拿来商用吗？**
 诗文原文是公有领域，随便用。我们写的注释、译文、赏析采用
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，
-**使用时署名「来源：k12-chinese-poetry / 丢词夺理」** 即可。
+**使用时署名「来源：chinese-language-k12 / 丢词夺理」** 即可。
 
 ## 给老师的
 
 如果你在用这个库做课堂或复习材料：
 
-- 按[义务教育课标清单](https://github.com/diuci/k12-chinese-poetry/blob/main/docs/syllabus-2022.md)
-  与[高中课标清单](https://github.com/diuci/k12-chinese-poetry/blob/main/docs/syllabus-2017.md)对照进度
+- 按[义务教育课标清单](https://github.com/diuci/chinese-language-k12/blob/main/docs/syllabus-2022.md)
+  与[高中课标清单](https://github.com/diuci/chinese-language-k12/blob/main/docs/syllabus-2017.md)对照进度
 - 篇目标注了**背诵要求**（`全文背` / `背段落` / `背名句`），可用来排复习优先级
 - **主题标签**（思乡、送别、边塞、爱国……）可用来做主题式复习，把同主题的诗放一起读
 - **难度标记** 1–5 可用来做分层作业
