@@ -576,7 +576,7 @@ def render_page(fm, sections, title_line, catalog_entry, trow=None, simp_section
         L.append('')
 
     # ---- 学语文互链：相关修辞卡片 + 本诗进名句索引的句子
-    rel_html = poem_related_html(sid, title, tech_show)
+    rel_html = poem_related_html(sid, title, tech_show, '\n'.join(sections.values()))
     if rel_html:
         L.append(rel_html.rstrip())
         L.append('')
@@ -1391,7 +1391,7 @@ def render_zibian_list(items):
             L.append('      </a>')
         L.append('    </div>')
         L.append('  </section>')
-    L.append('  <p class="count">共 %d 组 · <a href="/">返回总览</a> · <a href="https://jiagu.diuci.com/stories/">去画甲骨读字源故事</a> · <a href="https://handle.diuci.com/">去汉兜猜字</a></p>' % len(items))
+    L.append('  <p class="count">共 %d 组 · <a href="/">返回总览</a> · <a href="https://jiagu.diuci.com/stories/">去画甲骨读字源故事</a> · <a href="https://handle.diuci.com/">去汉兜猜字</a> · <a href="https://ciju.diuci.com/chengyu/">积累馆成语典故</a></p>' % len(items))
     L.append('</div>')
     L.append('')
     return '\n'.join(L) + '\n'
@@ -1440,7 +1440,7 @@ def render_zibian_detail(item, idx, items):
     L.append('')
     L.append('</div>')
     L.append('')
-    L.append('<div class="poem-check"><span class="pc-text">字词辨析 · %s · 延伸：<a href="https://jiagu.diuci.com/stories/">画甲骨字源故事</a> · <a href="https://zimi.diuci.com/book/lamp/">猜灯谜</a> · <a href="https://handle.diuci.com/">汉兜</a></span><a class="pc-link" href="/accuracy">内容说明</a></div>' % esc(cat))
+    L.append('<div class="poem-check"><span class="pc-text">字词辨析 · %s · 延伸：<a href="https://jiagu.diuci.com/stories/">画甲骨字源故事</a> · <a href="https://zimi.diuci.com/book/lamp/">猜灯谜</a> · <a href="https://handle.diuci.com/">汉兜</a> · <a href="https://ciju.diuci.com/chengyu/">积累馆成语</a></span><a class="pc-link" href="/accuracy">内容说明</a></div>' % esc(cat))
     return '\n'.join(L) + '\n'
 
 
@@ -1614,7 +1614,10 @@ aside: false
 """
 
 
-def poem_related_html(sid, title, tech):
+DAILY_CHARS = ('花', '月', '风', '春', '山', '水', '云', '雪', '江', '酒')
+
+
+def poem_related_html(sid, title, tech, poem_text=''):
     cards = []
     for c in _RHET_CARDS:
         ctitle = c.get('title') or ''
@@ -1623,8 +1626,7 @@ def poem_related_html(sid, title, tech):
             cards.append(c)
     quotes = _MJ_BY_POEM.get(sid) or []
     words = _WY_BY_POEM.get(sid) or []
-    if not cards and not quotes and not words:
-        return ''
+    feihua = [c for c in DAILY_CHARS if c in (poem_text or '')][:4]
     L = ['<div class="poem-related">']
     if cards:
         L.append('  <div class="pr-row"><span class="pr-k">相关修辞</span><span class="pr-links">')
@@ -1653,6 +1655,13 @@ def poem_related_html(sid, title, tech):
             L.append('    <a class="pr-link" href="/wenyan/%s">%s<em>%s</em></a>'
                      % (esc(wid), esc(w.get('word')), esc(w.get('category') or '')))
         L.append('  </span></div>')
+    L.append('  <div class="pr-row"><span class="pr-k">飞花令</span><span class="pr-links">')
+    if feihua:
+        for ch in feihua:
+            L.append('    <a class="pr-link" href="https://play.diuci.com/feihua/">飞花令 ·「%s」<em>每日令字默写</em></a>' % esc(ch))
+    else:
+        L.append('    <a class="pr-link" href="https://play.diuci.com/feihua/">飞花令<em>每日令字默写</em></a>')
+    L.append('  </span></div>')
     L.append('</div>')
     return '\n'.join(L) + '\n\n'
 

@@ -23,6 +23,8 @@ for (const file of pages) {
   if (!html.includes('name="twitter:card"')) problems.push(`${rel} 缺少 Twitter card`)
   if (!html.includes('application/ld+json')) problems.push(`${rel} 缺少结构化数据`)
   if (/https:\/\/(moon|ink)\.diuci\.com\//.test(html)) problems.push(`${rel} 仍包含月冕或大作战`)
+  if (rel.startsWith('poems/') && !html.includes('https://play.diuci.com/feihua/')) problems.push(`${rel} 缺少飞花令互链`)
+  if (rel.startsWith('zibian/') && !html.includes('https://ciju.diuci.com/chengyu/')) problems.push(`${rel} 缺少积累馆成语互链`)
 }
 const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
 // 篇数从目录算，不写死：P0-01 从目录剔除保护期存疑的一篇后，旧数字立刻会红。
