@@ -52,14 +52,22 @@ for (const [file, needle] of [
 for (const needle of ['修辞卡片', '名句主题', '声律启蒙', '田字格字帖']) if (!home.includes(needle)) problems.push(`首页缺少新栏目入口：${needle}`)
 // 阶段 3 两栏目与课外名篇：必须真的生成、进 sitemap，首页要有入口
 for (const [file, needle] of [
-  ['wenyan/index.html', '文言词语'], ['grammar/index.html', '语言知识卡']
+  ['wenyan/index.html', '文言词语'], ['grammar/index.html', '语言知识卡'], ['zibian/index.html', '字词辨析']
 ]) {
   const full = path.join(DIST, file)
   if (!fs.existsSync(full)) { problems.push(`缺少栏目页 ${file}`); continue }
   if (!fs.readFileSync(full, 'utf8').includes(needle)) problems.push(`${file} 缺少「${needle}」`)
   if (!sitemap.includes('https://k12.diuci.com/' + file.replace(/index\.html$/, '').replace(/\.html$/, ''))) problems.push(`sitemap 缺少 ${file}`)
 }
-for (const needle of ['文言词语', '语言知识卡']) if (!home.includes(needle)) problems.push(`首页缺少新栏目入口：${needle}`)
+for (const needle of ['文言词语', '语言知识卡', '字词辨析']) if (!home.includes(needle)) problems.push(`首页缺少新栏目入口：${needle}`)
+
+const zbIndex = fs.existsSync(path.join(DIST, 'zibian/index.html')) ? fs.readFileSync(path.join(DIST, 'zibian/index.html'), 'utf8') : ''
+const zbItems = (zbIndex.match(/class="card"/g) || []).length
+if (zbItems < 60) problems.push(`字词辨析列表为 ${zbItems} 组（应为 60）`)
+for (const [file, needle] of [['zibian/xj-01.html', '辨析'], ['zibian/dy-01.html', '记忆口诀'], ['zibian/yc-01.html', '例句']]) {
+  const full = path.join(DIST, file)
+  if (!fs.existsSync(full) || !fs.readFileSync(full, 'utf8').includes(needle)) problems.push(`字词辨析详情页缺失或内容不对：${file}`)
+}
 const wyIndex = fs.existsSync(path.join(DIST, 'wenyan/index.html')) ? fs.readFileSync(path.join(DIST, 'wenyan/index.html'), 'utf8') : ''
 const wyItems = (wyIndex.match(/href="\/wenyan\/wy-/g) || []).length
 if (wyItems !== 100) problems.push(`文言词语列表为 ${wyItems} 条（应为 100）`)

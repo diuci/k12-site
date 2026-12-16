@@ -898,6 +898,7 @@ def render_home(catalog):
         'MINGJU_COUNT': sum(len(v) for v in _MJ_BY_POEM.values()),
         'WENYAN_COUNT': len(_WENYAN),
         'GRAMMAR_COUNT': len(_GRAMMAR),
+        'ZIBIAN_COUNT': len(_ZIBIAN),
     }
     for key, value in values.items():
         template = template.replace('{{' + key + '}}', str(value))
@@ -910,16 +911,19 @@ SHENGLV_JSON = ROOT / 'data' / 'shenglv.json'
 MINGJU_JSON = ROOT / 'data' / 'mingju.json'
 WENYAN_JSON = ROOT / 'data' / 'wenyan.json'
 GRAMMAR_JSON = ROOT / 'data' / 'grammar.json'
+ZIBIAN_JSON = ROOT / 'data' / 'zibian.json'
 SITE_RHETORIC = SITE / 'rhetoric'
 SITE_SHENGLV = SITE / 'shenglv'
 SITE_WENYAN = SITE / 'wenyan'
 SITE_GRAMMAR = SITE / 'grammar'
+SITE_ZIBIAN = SITE / 'zibian'
 
 _RHET_CARDS = []
 _MJ_BY_POEM = {}
 _SHENGLV_N = 0
 _WENYAN = []
 _GRAMMAR = []
+_ZIBIAN = []
 _WY_BY_POEM = {}
 
 GRADE_CN = {'1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六', '7': '七', '8': '八', '9': '九'}
@@ -1351,6 +1355,91 @@ def render_grammar_detail(item, idx, items):
     return '\n'.join(L) + '\n'
 
 
+def render_zibian_list(items):
+    cats = ['形近字', '多音字', '易错字']
+    L = ['---', 'title: 字词辨析',
+         'description: 形近字、多音字、易错字共 %d 组辨析，每组配读音、区别、例句与记忆口诀。' % len(items),
+         '---', '']
+    L.append('<div class="hero vol-hero xue-hero">')
+    L.append('  <div class="wrap-alt">')
+    L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">字词辨析</span></nav>')
+    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 字词 · 形近 · 多音 · 易错</span>')
+    L.append('    <h1>字词辨析</h1>')
+    L.append('    <p class="hero-sub">形近字 <b>%d</b> 组、多音字 <b>%d</b> 组、易错字 <b>%d</b> 组，共 <b>%d</b> 组。先看区别，再读例句，最后背口诀。</p>'
+             % (sum(1 for x in items if x.get('category') == '形近字'), sum(1 for x in items if x.get('category') == '多音字'),
+                sum(1 for x in items if x.get('category') == '易错字'), len(items)))
+    L.append('  </div>')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="wrap-alt xue-list">')
+    for c in cats:
+        rows = [x for x in items if x.get('category') == c]
+        if not rows:
+            continue
+        L.append('  <section class="mj-section" id="%s">' % esc(c))
+        L.append('    <div class="mj-head"><h2>%s<span>%d 组</span></h2></div>' % (esc(c), len(rows)))
+        L.append('    <div class="grid xue-grid">')
+        for it in rows:
+            L.append('      <a class="card" href="/zibian/%s">' % esc(it.get('id')))
+            L.append('        <div class="card-t">%s</div>' % esc(it.get('title')))
+            L.append('        <div class="card-l xue-blurb">%s</div>' % esc(it.get('pinyin') or ''))
+            L.append('        <div class="card-g">%s</div>' % esc(it.get('forms') or ''))
+            L.append('      </a>')
+        L.append('    </div>')
+        L.append('  </section>')
+    L.append('  <p class="count">共 %d 组 · <a href="/">返回总览</a> · <a href="https://jiagu.diuci.com/stories/">去画甲骨读字源故事</a> · <a href="https://handle.diuci.com/">去汉兜猜字</a></p>' % len(items))
+    L.append('</div>')
+    L.append('')
+    return '\n'.join(L) + '\n'
+
+
+def render_zibian_detail(item, idx, items):
+    title = item.get('title') or ''
+    cat = item.get('category') or '字词辨析'
+    desc = '%s（%s）：%s' % (title, item.get('pinyin') or '', (item.get('distinction') or '')[:80])
+    L = ['---', 'title: %s · 字词辨析' % title, 'description: %s' % desc.replace('"', '“'), 'outline: [2, 3]', '---', '']
+    L.append('<div class="hero vol-hero xue-hero xue-hero-sm">')
+    L.append('  <div class="wrap-alt">')
+    L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/zibian/">字词辨析</a><span class="sep">/</span><span class="cur">%s</span></nav>' % esc(title))
+    L.append('    <span class="eyebrow"><span class="dot"></span>字词辨析 · %s · %s</span>' % (esc(cat), esc(item.get('pinyin') or '')))
+    L.append('    <h1>%s</h1>' % esc(title))
+    L.append('    <p class="hero-sub">%s</p>' % esc(item.get('distinction') or ''))
+    L.append('  </div>')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="wrap-alt xue-article">')
+    L.append('')
+    L.append('## 辨析')
+    L.append('')
+    L.append(item.get('distinction') or '')
+    L.append('')
+    if item.get('examples'):
+        L.append('## 例句')
+        L.append('')
+        for e in item.get('examples') or []:
+            L.append('- %s' % e)
+        L.append('')
+    if item.get('tip'):
+        L.append('## 记忆口诀')
+        L.append('')
+        L.append('> %s' % item.get('tip'))
+        L.append('')
+    L.append('<div class="xue-pager">')
+    L.append('  <a class="pager-link" href="/zibian/">← 返回字词辨析</a>')
+    if idx > 0:
+        prev = items[idx - 1]
+        L.append('  <a class="pager-link" href="/zibian/%s">上一组：%s</a>' % (esc(prev.get('id')), esc(prev.get('title'))))
+    if idx + 1 < len(items):
+        nxt = items[idx + 1]
+        L.append('  <a class="pager-link" href="/zibian/%s">下一组：%s</a>' % (esc(nxt.get('id')), esc(nxt.get('title'))))
+    L.append('</div>')
+    L.append('')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="poem-check"><span class="pc-text">字词辨析 · %s · 延伸：<a href="https://jiagu.diuci.com/stories/">画甲骨字源故事</a> · <a href="https://zimi.diuci.com/book/lamp/">猜灯谜</a> · <a href="https://handle.diuci.com/">汉兜</a></span><a class="pc-link" href="/accuracy">内容说明</a></div>' % esc(cat))
+    return '\n'.join(L) + '\n'
+
+
 def render_mingju_page(model, poem_total):
     entries = model.get('entries') or []
     themes = model.get('themes') or []
@@ -1543,7 +1632,7 @@ def main():
     n_pinyin = load_pinyin()
     for need, name in ((RHETORIC_JSON, 'data/rhetoric.json'), (SHENGLV_JSON, 'data/shenglv.json'),
                        (MINGJU_JSON, 'data/mingju.json'), (WENYAN_JSON, 'data/wenyan.json'),
-                       (GRAMMAR_JSON, 'data/grammar.json')):
+                       (GRAMMAR_JSON, 'data/grammar.json'), (ZIBIAN_JSON, 'data/zibian.json')):
         if not need.exists():
             die('缺少 %s：先跑内容仓构建（npm run build）' % name)
     rhetoric_cards = json.loads(RHETORIC_JSON.read_text(encoding='utf-8')).get('cards') or []
@@ -1552,12 +1641,14 @@ def main():
     mingju_model = json.loads(MINGJU_JSON.read_text(encoding='utf-8'))
     wenyan_items = json.loads(WENYAN_JSON.read_text(encoding='utf-8')).get('items') or []
     grammar_items = json.loads(GRAMMAR_JSON.read_text(encoding='utf-8')).get('items') or []
+    zibian_items = json.loads(ZIBIAN_JSON.read_text(encoding='utf-8')).get('items') or []
     if not rhetoric_cards or not shenglv_items or not mingju_model.get('entries') or not wenyan_items or not grammar_items:
         die('修辞/声律/名句/文言词语/语言知识卡数据为空：先跑内容仓构建（npm run build）')
     _RHET_CARDS[:] = rhetoric_cards
     _SHENGLV_N = len(shenglv_items)
     _WENYAN[:] = wenyan_items
     _GRAMMAR[:] = grammar_items
+    _ZIBIAN[:] = zibian_items
     _MJ_BY_POEM.clear()
     for e in mingju_model.get('entries') or []:
         _MJ_BY_POEM.setdefault(e.get('poemId'), []).append(e)
@@ -1701,6 +1792,12 @@ def main():
     (SITE_GRAMMAR / 'index.md').write_text(render_grammar_list(_GRAMMAR), encoding='utf-8')
     for i, item in enumerate(_GRAMMAR):
         (SITE_GRAMMAR / (item['id'] + '.md')).write_text(render_grammar_detail(item, i, _GRAMMAR), encoding='utf-8')
+    if SITE_ZIBIAN.exists():
+        shutil.rmtree(SITE_ZIBIAN)
+    SITE_ZIBIAN.mkdir(parents=True, exist_ok=True)
+    (SITE_ZIBIAN / 'index.md').write_text(render_zibian_list(_ZIBIAN), encoding='utf-8')
+    for i, item in enumerate(_ZIBIAN):
+        (SITE_ZIBIAN / (item['id'] + '.md')).write_text(render_zibian_detail(item, i, _ZIBIAN), encoding='utf-8')
     (pub / 'pinyin.json').write_text(json.dumps(PINYIN, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     presets, seen_preset = [], set()
     for e in mingju_model.get('entries') or []:

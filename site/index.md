@@ -55,7 +55,7 @@ aside: false
   <div class="sec-head">
     <span class="sec-k">读 诗 词 · 写 汉 字 · 说 好 句</span>
     <h2>背完诗，还能接着学</h2>
-    <p class="sec-p">修辞卡片讲清手法，名句主题按题材找句子，声律启蒙练对仗语感，田字格字帖把好句子写成字，文言词语打通字词，语言知识卡补上语法与写作。</p>
+    <p class="sec-p">修辞卡片讲清手法，名句主题按题材找句子，声律启蒙练对仗语感，田字格字帖把好句子写成字，文言词语打通字词，语言知识卡补上语法与写作，字词辨析分清形近、多音与易错字。</p>
   </div>
   <div class="xue-tools">
     <a class="xue-tool" href="/rhetoric/">
@@ -87,6 +87,11 @@ aside: false
       <span class="xt-n">语言知识卡</span>
       <span class="xt-d">语法与写作 20 张卡片，要点、例句、小窍门一次看懂</span>
       <span class="xt-c">20 张 →</span>
+    </a>
+    <a class="xue-tool" href="/zibian/">
+      <span class="xt-n">字词辨析</span>
+      <span class="xt-d">形近字、多音字、易错字 60 组，配读音、例句与口诀</span>
+      <span class="xt-c">60 组 →</span>
     </a>
   </div>
 </div>
