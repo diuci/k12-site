@@ -2067,3 +2067,5 @@ body::after {
 }
 
 .dc-nav-actions { display: flex; align-items: center; gap: 10px; }
+/* 提示块与全站卡片圆角对齐（--dc-card-radius = 20px），避免 VitePress 默认 8px 破坏圆角体系 */
+.vp-doc .custom-block{border-radius:var(--dc-card-radius)}

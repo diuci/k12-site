@@ -45,8 +45,8 @@ try {
       hasExcluded: [...document.querySelectorAll('a')].some(a => /(moon|ink)\.diuci\.com/.test(a.href)),
       total: document.querySelector('.hero-stats')?.textContent
     }))
-    if (state.tabs !== 8) problems.push(`${viewport.width}px 底栏 ${state.tabs} 项`)
-    if (!state.nav.includes('好词好句')) problems.push(`${viewport.width}px 顶栏缺少好词好句`)
+    if (state.tabs !== 5) problems.push(`${viewport.width}px 底栏 ${state.tabs} 项`)
+    if (!state.nav.some(text => text.includes('积累馆'))) problems.push(`${viewport.width}px 顶栏缺少积累馆`)
     if (state.overflow) problems.push(`${viewport.width}px 横向溢出`)
     if (!state.hasCiju) problems.push(`${viewport.width}px 缺少词句入口`)
     if (state.hasExcluded) problems.push(`${viewport.width}px 仍包含月冕或大作战`)

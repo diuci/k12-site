@@ -27,10 +27,10 @@ export default defineConfig({
   srcExclude: ['trad/**'],
   cleanUrls: true,
   lang: 'zh-CN',
-  title: '学古诗',
-  titleTemplate: ':title | 学古诗',
+  title: '学语文',
+  titleTemplate: ':title | 学语文',
   appearance: false,
-  description: '小学到高中必背古诗文，按义务教育与高中课程标准收录。原文公有领域，注释译文赏析 CC BY 4.0。',
+  description: '学语文：小学到高中必背古诗文，按义务教育与高中课程标准按学段与册次收录。原文公有领域，注释、译文、赏析与背诵清单 CC BY 4.0，修辞、声律、名句与田字格字帖陆续上新。',
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: SEAL }],
     ['meta', { name: 'theme-color', content: '#f4ede0' }],
@@ -41,8 +41,8 @@ export default defineConfig({
     if (context.pageData.isNotFound) return
     const pathname = routePath(context.page)
     const canonical = origin + pathname
-    const title = context.title || '学古诗'
-    const description = context.description || '小学到高中古诗文阅读、注释、译文与赏析。'
+    const title = context.title || '学语文'
+    const description = context.description || '学语文：小学到高中古诗文阅读、注释、译文与赏析。'
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': pathname.startsWith('/poems/') ? 'Article' : 'WebPage',
@@ -50,12 +50,12 @@ export default defineConfig({
       description,
       url: canonical,
       inLanguage: 'zh-CN',
-      isPartOf: { '@type': 'WebSite', name: '学古诗', url: origin + '/' }
+      isPartOf: { '@type': 'WebSite', name: '学语文', url: origin + '/' }
     }
     return [
       ['link', { rel: 'canonical', href: canonical }],
       ['meta', { property: 'og:type', content: 'website' }],
-      ['meta', { property: 'og:site_name', content: '学古诗' }],
+      ['meta', { property: 'og:site_name', content: '学语文' }],
       ['meta', { property: 'og:title', content: title }],
       ['meta', { property: 'og:description', content: description }],
       ['meta', { property: 'og:url', content: canonical }],
@@ -66,7 +66,7 @@ export default defineConfig({
     ]
   },
   themeConfig: {
-    logo: { src: SEAL, alt: '学古诗' },
+    logo: { src: SEAL, alt: '学语文' },
     sidebarMenuLabel: '目录',
     nav,
     // 首页承诺 Ctrl/⌘+K 可搜篇名、作者、诗句，这里把承诺落实为本地搜索。

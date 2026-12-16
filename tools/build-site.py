@@ -883,7 +883,7 @@ def render_home(catalog):
 def render_recite(catalog):
     """生成方便浏览的背诵清单，正文仍以篇目页为准。"""
     L = ['---', 'title: 背诵清单', '---', '']
-    L.append('# 学古诗 · 背诵清单')
+    L.append('# 学语文 · 背诵清单')
     L.append('')
     L.append('把 %d 篇课内古诗文按学段、册次列齐。点标题进入全文；这一页适合查范围、做计划，不替代原文学习。' % len(catalog))
     L.append('')
@@ -919,7 +919,7 @@ def render_print(catalog):
     L = ['---', 'title: 背诵打印版', '---', '']
     L.append('<div class="print-toolbar"><button type="button" onclick="window.print()">打印这一页</button><a href="/recite">返回背诵清单</a></div>')
     L.append('<div class="print-document">')
-    L.append('  <header class="print-cover"><h1>学古诗 · 背诵打印版</h1><p>共 %d 篇，按学段与册次排列。A4 纸，建议双面打印。</p></header>' % len(catalog))
+    L.append('  <header class="print-cover"><h1>学语文 · 背诵打印版</h1><p>共 %d 篇，按学段与册次排列。A4 纸，建议双面打印。</p></header>' % len(catalog))
     by_stage = {}
     for e in catalog:
         by_stage.setdefault(e['stage'], []).append(e)
