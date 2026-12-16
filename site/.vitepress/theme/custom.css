@@ -2074,11 +2074,11 @@ body::after {
    学语文 · 阶段 2 新栏目（修辞卡片 / 名句主题 / 声律启蒙 / 田字格）
    ============================================================ */
 
-/* 首页四件宝 */
+/* 首页六件宝 */
 .xue-tools-wrap { padding-bottom: 8px; }
 .xue-tools {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 16px;
 }

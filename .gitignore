@@ -15,6 +15,9 @@ site/rhetoric/
 site/shenglv/
 site/mingju.md
 site/zitie.md
+# 阶段 3 起由 build-site.py 当场生成入 dist，不入库
+site/wenyan/
+site/grammar/
 site/public/pinyin.json
 site/public/zitie-presets.json
 

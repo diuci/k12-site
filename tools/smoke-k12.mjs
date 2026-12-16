@@ -50,8 +50,8 @@ try {
     if (state.overflow) problems.push(`${viewport.width}px 横向溢出`)
     if (!state.hasCiju) problems.push(`${viewport.width}px 缺少词句入口`)
     if (state.hasExcluded) problems.push(`${viewport.width}px 仍包含月冕或大作战`)
-    // 站点口径 312 篇：内容仓 313 篇，构建层剔除 1 篇受限作品（秋瑾《满江红》，见改进计划 P0-01）
-    if (!state.total?.includes('312')) problems.push(`${viewport.width}px 首页篇数不是 312`)
+    // 站点口径 499 篇：课内 312（内容仓 313 剔除 1 篇受限作品）+ 课外名篇 187
+    if (!state.total?.includes('499') || !state.total?.includes('课外')) problems.push(`${viewport.width}px 首页篇数不是 499 或缺少课外`)
     if (errors.length) problems.push(`${viewport.width}px 页面错误：${errors.join(';')}`)
     if (external.length) problems.push(`${viewport.width}px 外部请求：${[...new Set(external)].join(',')}`)
     if (viewport.width <= 1080) {
@@ -135,7 +135,45 @@ try {
   if (p2errors.length) problems.push('新栏目页面错误：' + p2errors.join(';'))
   await p2.close()
 
-  for (const route of ['/rhetoric/', '/mingju', '/zitie', '/shenglv/']) {
+  // ---- 阶段 3：文言词语 / 语言知识卡 / 课外名篇
+  const p3 = await browser.newPage()
+  const p3errors = []
+  p3.on('pageerror', error => p3errors.push(error.message))
+  await p3.setViewport({ width: 1180, height: 900 })
+  await p3.goto(`http://127.0.0.1:${port}/wenyan/`, { waitUntil: 'networkidle0' })
+  const wy = await p3.evaluate(() => ({
+    links: [...document.querySelectorAll('a')].filter(a => /^\/wenyan\/wy-/.test(a.getAttribute('href') || '')).length,
+    sections: document.querySelectorAll('.mj-section').length
+  }))
+  if (wy.links !== 100) problems.push(`文言词语列表 ${wy.links} 条（应为 100）`)
+  if (wy.sections !== 3) problems.push(`文言词语分类 ${wy.sections} 类（应为 3）`)
+  await p3.goto(`http://127.0.0.1:${port}/wenyan/wy-xu-01.html`, { waitUntil: 'networkidle0' })
+  const wyDetail = await p3.evaluate(() => ({
+    h1: document.querySelector('h1')?.textContent || '',
+    body: document.querySelector('.xue-article')?.textContent || '',
+    poemLink: [...document.querySelectorAll('a')].some(a => /^\/poems\//.test(a.getAttribute('href') || ''))
+  }))
+  if (!wyDetail.h1.includes('之') || !wyDetail.body.includes('释义') || !wyDetail.poemLink) problems.push('文言词语详情页内容不正确')
+  await p3.goto(`http://127.0.0.1:${port}/grammar/`, { waitUntil: 'networkidle0' })
+  const gr = await p3.evaluate(() => [...document.querySelectorAll('a')].filter(a => /^\/grammar\/gr-/.test(a.getAttribute('href') || '')).length)
+  if (gr !== 20) problems.push(`语言知识卡列表 ${gr} 张（应为 20）`)
+  await p3.goto(`http://127.0.0.1:${port}/grammar/gr-yu-01.html`, { waitUntil: 'networkidle0' })
+  const grDetail = await p3.evaluate(() => ({
+    h1: document.querySelector('h1')?.textContent || '',
+    body: document.querySelector('.xue-article')?.textContent || ''
+  }))
+  if (!grDetail.h1.includes('名词与动词') || !grDetail.body.includes('要点')) problems.push('语言知识卡详情页内容不正确')
+  await p3.goto(`http://127.0.0.1:${port}/poems/${encodeURIComponent('课外')}/${encodeURIComponent('唐诗')}/${encodeURIComponent('八阵图')}.html`, { waitUntil: 'networkidle0' })
+  const ext = await p3.evaluate(() => ({
+    body: document.querySelector('.poem-body')?.textContent || '',
+    page: document.body.textContent || ''
+  }))
+  if (!ext.body.includes('功') || !ext.body.includes('阵')) problems.push('课外名篇《八阵图》正文不可读')
+  if (!ext.page.includes('扩展库')) problems.push('课外名篇页缺少扩展库标识')
+  if (p3errors.length) problems.push('阶段 3 页面错误：' + p3errors.join(';'))
+  await p3.close()
+
+  for (const route of ['/rhetoric/', '/mingju', '/zitie', '/shenglv/', '/wenyan/', '/grammar/']) {
     const mp = await browser.newPage()
     const errs = []
     mp.on('pageerror', error => errs.push(error.message))

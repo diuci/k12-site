@@ -7,7 +7,7 @@ const origin = 'https://k12.diuci.com'
 const SEAL = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8442e'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23f7f1e3' font-family='serif'%3E%E8%AF%97%3C/text%3E%3C/svg%3E"
 
 const nav = sites.sites.map(site => site.id === 'k12'
-  ? { text: site.label, link: '/', activeMatch: '^/$|^/vol/|^/poems/|^/rhetoric/|^/shenglv/|^/mingju/|^/zitie' }
+  ? { text: site.label, link: '/', activeMatch: '^/$|^/vol/|^/poems/|^/rhetoric/|^/shenglv/|^/mingju/|^/zitie|^/wenyan/|^/grammar/' }
   : { text: site.label, link: site.href })
 
 function routePath(page: string) {
@@ -30,7 +30,7 @@ export default defineConfig({
   title: '学语文',
   titleTemplate: ':title | 学语文',
   appearance: false,
-  description: '学语文：小学到高中必背古诗文，按义务教育与高中课程标准按学段与册次收录。原文公有领域，注释、译文、赏析与背诵清单 CC BY 4.0，修辞、声律、名句与田字格字帖陆续上新。',
+  description: '学语文：课内必背古诗文与课外名篇扩展阅读，按学段、主题、册次收录，配逐句拼音、注释、译文与赏析；另有修辞卡片、名句主题、声律启蒙、田字格字帖、文言词语与语言知识卡。',
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: SEAL }],
     ['meta', { name: 'theme-color', content: '#f4ede0' }],
@@ -104,7 +104,9 @@ export default defineConfig({
           { text: '修辞卡片', link: '/rhetoric/' },
           { text: '名句主题', link: '/mingju' },
           { text: '声律启蒙', link: '/shenglv/' },
-          { text: '田字格字帖', link: '/zitie' }
+          { text: '田字格字帖', link: '/zitie' },
+          { text: '文言词语', link: '/wenyan/' },
+          { text: '语言知识卡', link: '/grammar/' }
         ]
       },
       {
@@ -150,6 +152,17 @@ export default defineConfig({
           { text: '选择性必修中册', link: '/vol/高中/选择性必修中册' },
           { text: '选择性必修下册', link: '/vol/高中/选择性必修下册' },
           { text: '选修（2026起默写）', link: '/vol/高中/选修（2026起默写）' }
+        ]
+      },
+      {
+        text: '课外名篇',
+        collapsed: false,
+        items: [
+          { text: '唐诗', link: '/vol/课外/唐诗' },
+          { text: '宋词', link: '/vol/课外/宋词' },
+          { text: '诗经楚辞', link: '/vol/课外/诗经楚辞' },
+          { text: '汉魏六朝', link: '/vol/课外/汉魏六朝' },
+          { text: '元曲', link: '/vol/课外/元曲' }
         ]
       }
     ],
