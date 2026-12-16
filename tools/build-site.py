@@ -573,6 +573,12 @@ def render_page(fm, sections, title_line, catalog_entry, trow=None, simp_section
         L.append('</div>')
         L.append('')
 
+    # ---- 学语文互链：相关修辞卡片 + 本诗进名句索引的句子
+    rel_html = poem_related_html(sid, title, tech_show)
+    if rel_html:
+        L.append(rel_html.rstrip())
+        L.append('')
+
     # ---- 页底核对状态：这一句是「我们核对到什么程度」，不是装饰
     L.append('<div class="poem-check">')
     L.append('  <span class="pc-text">%s</span>' % check_note(sid, trad=T))
@@ -874,10 +880,357 @@ def render_home(catalog):
         'PRIMARY': counts['小学'],
         'JUNIOR': counts['初中'],
         'HIGH': counts['高中'],
+        'RHETORIC_COUNT': len(_RHET_CARDS),
+        'SHENGLV_COUNT': _SHENGLV_N,
+        'MINGJU_COUNT': sum(len(v) for v in _MJ_BY_POEM.values()),
     }
     for key, value in values.items():
         template = template.replace('{{' + key + '}}', str(value))
     return template
+
+
+# ---------------------------------------------------------------- 学语文新栏目（阶段 2）
+RHETORIC_JSON = ROOT / 'data' / 'rhetoric.json'
+SHENGLV_JSON = ROOT / 'data' / 'shenglv.json'
+MINGJU_JSON = ROOT / 'data' / 'mingju.json'
+SITE_RHETORIC = SITE / 'rhetoric'
+SITE_SHENGLV = SITE / 'shenglv'
+
+_RHET_CARDS = []
+_MJ_BY_POEM = {}
+_SHENGLV_N = 0
+
+GRADE_CN = {'1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六', '7': '七', '8': '八', '9': '九'}
+
+
+def grade_label(card):
+    g = str(card.get('grade') or '').strip()
+    if not g:
+        return ''
+    if '年级' in g:
+        return g
+    return '%s年级' % GRADE_CN.get(g, g)
+
+
+def plain_md(text):
+    """去掉 markdown 行内标记，留作卡片摘要。"""
+    s = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text or '')
+    s = re.sub(r'[*`_>#]', '', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def card_blurb(card):
+    body = card.get('body') or ''
+    # 优先取第一段「什么是……」的正文定义，而不是导语引用或版权说明
+    m = re.search(r'^##\s+[^\n]*$([\s\S]*?)(?=^##\s|\Z)', body, re.M)
+    if m:
+        for line in m.group(1).splitlines():
+            s = line.strip()
+            if not s or s.startswith(('#', '>', '|', '---', '- ', '* ', '+ ')):
+                continue
+            return plain_md(s)[:76]
+    for line in body.splitlines():
+        s = line.strip()
+        if not s or s.startswith(('#', '>', '|', '---')):
+            continue
+        return plain_md(s)[:76]
+    return ''
+
+
+def strip_first_h1(body, title):
+    """去掉正文开头重复的 # 标题与紧随其后的 > 导语（页头已经展示过）。"""
+    lines = (body or '').splitlines()
+    out, removed, header_zone = [], False, True
+    for line in lines:
+        s = line.strip()
+        if not removed and s == '# ' + title:
+            removed = True
+            continue
+        if header_zone:
+            if not s or s.startswith('>'):
+                continue
+            header_zone = False
+        out.append(line)
+    return '\n'.join(out).strip()
+
+
+def render_rhetoric_list(cards):
+    stages = [s for s in STAGE_ORDER if any(c.get('stage') == s for c in cards)]
+    stage_names = '、'.join(stages)
+    L = ['---', 'title: 修辞卡片',
+         'description: 小学到初中高中 %d 张修辞卡片，讲清比喻、拟人、通感、互文等修辞格，配公版诗文例句。' % len(cards),
+         '---', '']
+    L.append('<div class="hero vol-hero xue-hero">')
+    L.append('  <div class="wrap-alt">')
+    L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">修辞卡片</span></nav>')
+    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 修辞格 · %s</span>' % esc(stage_names))
+    L.append('    <h1>修辞卡片</h1>')
+    L.append('    <p class="hero-sub">把比喻、拟人、互文这些名字讲明白：是什么、诗文里怎么用、哪里容易错。共 <b>%d</b> 张。</p>' % len(cards))
+    L.append('  </div>')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="wrap-alt xue-list">')
+    L.append('  <div class="filters xue-filter">')
+    L.append('    <h3>按学段筛选</h3>')
+    L.append('    <div class="chips" id="rhetoric-chips" role="group" aria-label="按学段筛选修辞卡片">')
+    L.append('      <button type="button" class="chip on" data-stage="" aria-pressed="true">全部</button>')
+    for st in stages:
+        L.append('      <button type="button" class="chip" data-stage="%s" aria-pressed="false">%s</button>' % (esc(st), esc(st)))
+    L.append('    </div>')
+    L.append('    <p class="count" id="rhetoric-count" aria-live="polite">共 %d 张</p>' % len(cards))
+    L.append('  </div>')
+    L.append('  <div class="grid xue-grid" id="rhetoric-grid">')
+    order = {s: i for i, s in enumerate(STAGE_ORDER)}
+    for c in sorted(cards, key=lambda x: (order.get(x.get('stage'), 9), str(x.get('grade') or ''), x.get('title') or '')):
+        blurb = card_blurb(c)
+        gl = grade_label(c)
+        meta = ' · '.join(x for x in [c.get('stage'), gl, c.get('category')] if x)
+        L.append('    <a class="card rhetoric-card" data-stage="%s" href="/rhetoric/%s">' % (esc(c.get('stage') or ''), esc(c.get('id'))))
+        L.append('      <div class="card-t">%s</div>' % esc(c.get('title')))
+        L.append('      <div class="card-a">%s</div>' % esc(meta))
+        if blurb:
+            L.append('      <div class="card-l xue-blurb">%s</div>' % esc(blurb[:64]))
+        L.append('      <div class="card-g">读卡片 →</div>')
+        L.append('    </a>')
+    L.append('  </div>')
+    L.append('</div>')
+    L.append('')
+    L.append('<script setup>')
+    L.append("import { onMounted } from 'vue'")
+    L.append('onMounted(() => {')
+    L.append("  const box = document.getElementById('rhetoric-grid')")
+    L.append("  const chips = [...document.querySelectorAll('#rhetoric-chips .chip')]")
+    L.append('  if (!box) return')
+    L.append("  const cards = [...box.querySelectorAll('.rhetoric-card')]")
+    L.append("  const count = document.getElementById('rhetoric-count')")
+    L.append('  const apply = stage => {')
+    L.append('    let shown = 0')
+    L.append('    cards.forEach(c => {')
+    L.append("      const ok = !stage || c.dataset.stage === stage")
+    L.append("      c.hidden = !ok; if (ok) shown++")
+    L.append('    })')
+    L.append('    chips.forEach(b => {')
+    L.append("      const on = (b.dataset.stage || '') === stage")
+    L.append("      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on))")
+    L.append('    })')
+    L.append('    if (count) count.textContent = stage ? `筛选出 ${shown} / ${cards.length} 张` : `共 ${cards.length} 张`')
+    L.append('  }')
+    L.append("  chips.forEach(b => b.addEventListener('click', () => apply(b.dataset.stage || '')))")
+    L.append('})')
+    L.append('</script>')
+    return '\n'.join(L) + '\n'
+
+
+def render_rhetoric_detail(card, idx, cards):
+    title = card.get('title') or ''
+    gl = grade_label(card)
+    meta = ' · '.join(x for x in [card.get('category') or '修辞', card.get('stage'), gl] if x)
+    blurb = card_blurb(card)
+    desc = '%s：%s' % (title, blurb[:70]) if blurb else '%s · %s' % (meta, title)
+    L = ['---', 'title: %s' % title, 'description: %s' % desc.replace('"', '“'), 'outline: [2, 3]', '---', '']
+    L.append('<div class="hero vol-hero xue-hero xue-hero-sm">')
+    L.append('  <div class="wrap-alt">')
+    L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/rhetoric/">修辞卡片</a><span class="sep">/</span><span class="cur">%s</span></nav>' % esc(title))
+    L.append('    <span class="eyebrow"><span class="dot"></span>%s</span>' % esc(meta))
+    L.append('    <h1>%s</h1>' % esc(title))
+    if blurb:
+        L.append('    <p class="hero-sub">%s</p>' % esc(blurb))
+    L.append('  </div>')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="wrap-alt xue-article">')
+    L.append('')
+    body = strip_first_h1(card.get('body') or '', title)
+    L.append(body)
+    L.append('')
+    L.append('<div class="xue-pager">')
+    L.append('  <a class="pager-link" href="/rhetoric/">← 返回修辞卡片</a>')
+    if idx > 0:
+        prev = cards[idx - 1]
+        L.append('  <a class="pager-link" href="/rhetoric/%s">上一篇：%s</a>' % (esc(prev.get('id')), esc(prev.get('title'))))
+    if idx + 1 < len(cards):
+        nxt = cards[idx + 1]
+        L.append('  <a class="pager-link" href="/rhetoric/%s">下一篇：%s</a>' % (esc(nxt.get('id')), esc(nxt.get('title'))))
+    L.append('</div>')
+    L.append('')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="poem-check"><span class="pc-text">修辞卡片 · %s · 例句均取自库内公版诗文</span><a class="pc-link" href="/accuracy">内容说明</a></div>' % esc(meta))
+    return '\n'.join(L) + '\n'
+
+
+def render_shenglv_list(items):
+    L = ['---', 'title: 声律启蒙', 'description: 《声律启蒙》三十韵全文与读一读解析，按上下卷排列，适合诵读与积累对仗。', '---', '']
+    L.append('<div class="hero vol-hero xue-hero">')
+    L.append('  <div class="wrap-alt">')
+    L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">声律启蒙</span></nav>')
+    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 对韵 · 上卷十五韵 · 下卷十五韵</span>')
+    L.append('    <h1>声律启蒙</h1>')
+    L.append('    <p class="hero-sub">清·车万育《声律启蒙》，按韵分编，从「一东」到「十五咸」共 <b>%d</b> 篇。原文属公有领域，每篇附「读一读」。</p>' % len(items))
+    L.append('  </div>')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="wrap-alt xue-list">')
+    for volume in ('上卷', '下卷'):
+        rows = [x for x in items if (x.get('volume') or '') == volume]
+        if not rows:
+            continue
+        L.append('  <section class="sgl-volume">')
+        L.append('    <h2 class="sgl-vh">%s<span>%d 篇</span></h2>' % (esc(volume), len(rows)))
+        L.append('    <div class="grid xue-grid">')
+        for it in rows:
+            excerpt = (it.get('paragraphs') or [''])[0]
+            excerpt = excerpt.split('。')[0] + '。' if excerpt else ''
+            L.append('      <a class="card sgl-card" href="/shenglv/%s">' % esc(it.get('id')))
+            L.append('        <div class="card-t">%s<span class="badge">第 %d 韵</span></div>' % (esc(it.get('title')), int(it.get('order') or 0)))
+            L.append('        <div class="card-a">%s · %s韵</div>' % (esc(volume), esc(it.get('rhyme') or '')))
+            if excerpt:
+                L.append('        <div class="card-l">%s</div>' % esc(excerpt[:30]))
+            L.append('      </a>')
+        L.append('    </div>')
+        L.append('  </section>')
+    L.append('</div>')
+    L.append('')
+    return '\n'.join(L) + '\n'
+
+
+def render_shenglv_detail(item, idx, items):
+    title = '声律启蒙·%s' % (item.get('title') or '')
+    vol = item.get('volume') or ''
+    rhyme = item.get('rhyme') or ''
+    desc = '%s（%s·%s韵）原文与读一读：%s' % (title, vol, rhyme, (item.get('analysis') or '')[:60])
+    L = ['---', 'title: %s' % title, 'description: %s' % desc.replace('"', '“'), 'outline: [2, 3]', '---', '']
+    L.append('<div class="hero vol-hero xue-hero xue-hero-sm">')
+    L.append('  <div class="wrap-alt">')
+    L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/shenglv/">声律启蒙</a><span class="sep">/</span><span class="cur">%s</span></nav>' % esc(item.get('title') or ''))
+    L.append('    <span class="eyebrow"><span class="dot"></span>声律启蒙 · %s · %s韵</span>' % (esc(vol), esc(rhyme)))
+    L.append('    <h1>%s</h1>' % esc(item.get('title') or ''))
+    L.append('    <p class="hero-sub">清·车万育《声律启蒙》%s · 第 %d 韵 · 原文大字注音，适合朗读与对句练习。</p>' % (esc(vol), int(item.get('order') or 0)))
+    L.append('  </div>')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="wrap-alt xue-article sgl-article">')
+    L.append('')
+    L.append('<div class="sgl-origin">')
+    for para in item.get('paragraphs') or []:
+        L.append('  <p class="sgl-p">%s</p>' % with_pinyin(esc(para)))
+    L.append('</div>')
+    L.append('')
+    L.append('## 读一读')
+    L.append('')
+    L.append(esc(item.get('analysis') or ''))
+    L.append('')
+    L.append('<p class="sgl-source">来源：%s ｜ 原文属公有领域，注释与解析 CC BY 4.0</p>' % esc(item.get('source') or '清·车万育《声律启蒙》'))
+    L.append('')
+    L.append('<div class="xue-pager">')
+    L.append('  <a class="pager-link" href="/shenglv/">← 返回声律启蒙</a>')
+    if idx > 0:
+        L.append('  <a class="pager-link" href="/shenglv/%s">上一韵：%s</a>' % (esc(items[idx - 1].get('id')), esc(items[idx - 1].get('title'))))
+    if idx + 1 < len(items):
+        L.append('  <a class="pager-link" href="/shenglv/%s">下一韵：%s</a>' % (esc(items[idx + 1].get('id')), esc(items[idx + 1].get('title'))))
+    L.append('</div>')
+    L.append('')
+    L.append('</div>')
+    L.append('')
+    return '\n'.join(L) + '\n'
+
+
+def render_mingju_page(model, poem_total):
+    entries = model.get('entries') or []
+    themes = model.get('themes') or []
+    L = ['---', 'title: 名句主题',
+         'description: 从 %d 篇古诗文里摘出的 %d 句名句，按十二个主题归类，点一句回到原诗。' % (poem_total, len(entries)),
+         '---', '']
+    L.append('<div class="hero vol-hero xue-hero">')
+    L.append('  <div class="wrap-alt">')
+    L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">名句主题</span></nav>')
+    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 名句索引 · 十二主题</span>')
+    L.append('    <h1>名句主题</h1>')
+    L.append('    <p class="hero-sub">写作文想引一句？先按主题找。<b>%d</b> 个主题、<b>%d</b> 句名句，全部摘自库内古诗文，点一句回到原诗。</p>' % (len(themes), len(entries)))
+    L.append('    <div class="mj-nav">')
+    for t in themes:
+        L.append('      <a class="chip mj-chip" href="#%s">%s<em>%d</em></a>' % (esc(t.get('id')), esc(t.get('title')), int(t.get('count') or 0)))
+    L.append('    </div>')
+    L.append('  </div>')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="wrap-alt xue-list mj-page">')
+    for t in themes:
+        rows = [e for e in entries if e.get('themeId') == t.get('id')]
+        L.append('  <section class="mj-section" id="%s">' % esc(t.get('id')))
+        L.append('    <div class="mj-head">')
+        L.append('      <h2>%s<span>%d 句</span></h2>' % (esc(t.get('title')), len(rows)))
+        if t.get('blurb'):
+            L.append('      <p>%s</p>' % esc(t.get('blurb')))
+        L.append('    </div>')
+        L.append('    <div class="mj-list">')
+        for e in rows:
+            L.append('      <a class="mj-item" href="%s">' % esc(e.get('url') or '/'))
+            L.append('        <span class="mj-quote">%s</span>' % esc(e.get('quote')))
+            L.append('        <span class="mj-from">%s · 《%s》</span>' % (esc(e.get('author') or ''), esc(e.get('title') or '')))
+            L.append('      </a>')
+        L.append('    </div>')
+        L.append('    <p class="mj-top"><a href="#top">↑ 回到主题</a></p>')
+        L.append('  </section>')
+    L.append('  <p class="count">共 %d 句 · <a href="/">返回总览</a> · <a href="/zitie">把名句写成字帖</a></p>' % len(entries))
+    L.append('</div>')
+    L.append('')
+    return '\n'.join(L) + '\n'
+
+
+def render_zitie_page():
+    return """---
+layout: page
+title: 田字格字帖
+description: 选一句诗或自定义文字，一键生成 A4 田字格描红字帖，可带拼音、可直接打印。
+sidebar: false
+aside: false
+---
+
+<div class="hero vol-hero xue-hero xue-hero-sm">
+  <div class="wrap-alt">
+    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">田字格字帖</span></nav>
+    <span class="eyebrow"><span class="dot"></span>学语文 · 写汉字 · A4 田字格</span>
+    <h1>田字格字帖</h1>
+    <p class="hero-sub">从名句里选一句，或自己输入想练的字。自动生成 <b>A4 田字格</b>，可带拼音，预览满意直接打印。</p>
+  </div>
+</div>
+
+<div class="wrap-alt zitie-wrap">
+  <ZitieMaker />
+</div>
+"""
+
+
+def poem_related_html(sid, title, tech):
+    cards = []
+    for c in _RHET_CARDS:
+        ctitle = c.get('title') or ''
+        hit = ctitle and (ctitle in (tech or []) or (len(title or '') >= 2 and ('《%s》' % title) in (c.get('body') or '')))
+        if hit:
+            cards.append(c)
+    quotes = _MJ_BY_POEM.get(sid) or []
+    if not cards and not quotes:
+        return ''
+    L = ['<div class="poem-related">']
+    if cards:
+        L.append('  <div class="pr-row"><span class="pr-k">相关修辞</span><span class="pr-links">')
+        for c in cards[:6]:
+            L.append('    <a class="pr-link" href="/rhetoric/%s">%s</a>' % (esc(c.get('id')), esc(c.get('title'))))
+        L.append('  </span></div>')
+    if quotes:
+        L.append('  <div class="pr-row"><span class="pr-k">名句主题</span><span class="pr-links">')
+        seen = set()
+        for e in quotes[:4]:
+            key = (e.get('themeId'), e.get('quote'))
+            if key in seen:
+                continue
+            seen.add(key)
+            L.append('    <a class="pr-link pr-quote" href="/mingju/#%s">%s<em>%s</em></a>'
+                     % (esc(e.get('themeId')), esc(e.get('quote')), esc(e.get('theme'))))
+        L.append('  </span></div>')
+    L.append('</div>')
+    return '\n'.join(L) + '\n\n'
 
 
 def render_recite(catalog):
@@ -946,6 +1299,7 @@ def render_print(catalog):
 
 
 def main():
+    global _SHENGLV_N
     if not DATA.exists():
         die('缺少 data/poems.json，请先跑 python tools/build.py')
 
@@ -957,6 +1311,20 @@ def main():
     if not gk_map:
         die('data/poems.json 里没有篇目，高考默写页会是空的')
     n_pinyin = load_pinyin()
+    for need, name in ((RHETORIC_JSON, 'data/rhetoric.json'), (SHENGLV_JSON, 'data/shenglv.json'), (MINGJU_JSON, 'data/mingju.json')):
+        if not need.exists():
+            die('缺少 %s：先跑内容仓构建（npm run build）' % name)
+    rhetoric_cards = json.loads(RHETORIC_JSON.read_text(encoding='utf-8')).get('cards') or []
+    shenglv_items = sorted(json.loads(SHENGLV_JSON.read_text(encoding='utf-8')).get('items') or [],
+                           key=lambda x: int(x.get('order') or 0))
+    mingju_model = json.loads(MINGJU_JSON.read_text(encoding='utf-8'))
+    if not rhetoric_cards or not shenglv_items or not mingju_model.get('entries'):
+        die('修辞/声律/名句数据为空：先跑内容仓构建（npm run build）')
+    _RHET_CARDS[:] = rhetoric_cards
+    _SHENGLV_N = len(shenglv_items)
+    _MJ_BY_POEM.clear()
+    for e in mingju_model.get('entries') or []:
+        _MJ_BY_POEM.setdefault(e.get('poemId'), []).append(e)
 
     # 清空旧的站点篇目（保留 .vitepress 与手写页面）
     if ts_problems:
@@ -1065,6 +1433,33 @@ def main():
     pub.mkdir(parents=True, exist_ok=True)
     (pub / 'catalog.json').write_text(
         json.dumps(catalog, ensure_ascii=False, indent=1), encoding='utf-8')
+
+    # ---- 物理/声律/名句/田字格（阶段 2）
+    if SITE_RHETORIC.exists():
+        shutil.rmtree(SITE_RHETORIC)
+    SITE_RHETORIC.mkdir(parents=True, exist_ok=True)
+    (SITE_RHETORIC / 'index.md').write_text(render_rhetoric_list(rhetoric_cards), encoding='utf-8')
+    for i, card in enumerate(rhetoric_cards):
+        (SITE_RHETORIC / (card['id'] + '.md')).write_text(render_rhetoric_detail(card, i, rhetoric_cards), encoding='utf-8')
+    if SITE_SHENGLV.exists():
+        shutil.rmtree(SITE_SHENGLV)
+    SITE_SHENGLV.mkdir(parents=True, exist_ok=True)
+    (SITE_SHENGLV / 'index.md').write_text(render_shenglv_list(shenglv_items), encoding='utf-8')
+    for i, item in enumerate(shenglv_items):
+        (SITE_SHENGLV / (item['id'] + '.md')).write_text(render_shenglv_detail(item, i, shenglv_items), encoding='utf-8')
+    (SITE / 'mingju.md').write_text(render_mingju_page(mingju_model, len(catalog)), encoding='utf-8')
+    (SITE / 'zitie.md').write_text(render_zitie_page(), encoding='utf-8')
+    (pub / 'pinyin.json').write_text(json.dumps(PINYIN, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    presets, seen_preset = [], set()
+    for e in mingju_model.get('entries') or []:
+        text = re.sub(r'[^\u4e00-\u9fff]', '', e.get('quote') or '')
+        if not (6 <= len(text) <= 12) or text in seen_preset:
+            continue
+        seen_preset.add(text)
+        presets.append({'label': '%s《%s》' % (e.get('author') or '', e.get('title') or ''), 'text': text})
+        if len(presets) >= 24:
+            break
+    (pub / 'zitie-presets.json').write_text(json.dumps(presets, ensure_ascii=False, indent=1), encoding='utf-8')
 
     # ---- 背诵清单与 A4 打印版
     (SITE / 'recite.md').write_text(render_recite(catalog), encoding='utf-8')

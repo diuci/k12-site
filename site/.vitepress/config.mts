@@ -7,7 +7,7 @@ const origin = 'https://k12.diuci.com'
 const SEAL = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8442e'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23f7f1e3' font-family='serif'%3E%E8%AF%97%3C/text%3E%3C/svg%3E"
 
 const nav = sites.sites.map(site => site.id === 'k12'
-  ? { text: site.label, link: '/', activeMatch: '^/$|^/vol/|^/poems/' }
+  ? { text: site.label, link: '/', activeMatch: '^/$|^/vol/|^/poems/|^/rhetoric/|^/shenglv/|^/mingju/|^/zitie' }
   : { text: site.label, link: site.href })
 
 function routePath(page: string) {
@@ -95,6 +95,16 @@ export default defineConfig({
           { text: '背诵清单', link: '/recite' },
           { text: '打印版', link: '/print' },
           { text: '家长指南', link: '/guide' }
+        ]
+      },
+      {
+        text: '学语文',
+        collapsed: false,
+        items: [
+          { text: '修辞卡片', link: '/rhetoric/' },
+          { text: '名句主题', link: '/mingju' },
+          { text: '声律启蒙', link: '/shenglv/' },
+          { text: '田字格字帖', link: '/zitie' }
         ]
       },
       {

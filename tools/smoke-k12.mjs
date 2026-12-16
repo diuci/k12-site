@@ -81,6 +81,71 @@ try {
   if (!poem.jsonLd?.includes('"@type":"Article"')) problems.push('篇目页缺少 Article 结构化数据')
   if (!poem.body?.includes('鹅')) problems.push('篇目页正文不可读')
   await page.close()
+
+  // ---- 阶段 2：四个新栏目 + 移动端不横向溢出
+  const p2 = await browser.newPage()
+  const p2errors = []
+  p2.on('pageerror', error => p2errors.push(error.message))
+  await p2.setViewport({ width: 1180, height: 900 })
+  await p2.goto(`http://127.0.0.1:${port}/rhetoric/`, { waitUntil: 'networkidle0' })
+  const rh = await p2.evaluate(() => ({
+    cards: document.querySelectorAll('.rhetoric-card').length,
+    chips: document.querySelectorAll('#rhetoric-chips .chip').length,
+    links: [...document.querySelectorAll('.rhetoric-card')].every(a => a.getAttribute('href')?.startsWith('/rhetoric/'))
+  }))
+  if (rh.cards !== 30) problems.push(`修辞列表卡片 ${rh.cards} 张（应为 30）`)
+  if (rh.chips < 4) problems.push('修辞列表缺少学段筛选')
+  if (!rh.links) problems.push('修辞卡片链接不是详情页')
+  await p2.click('#rhetoric-chips .chip[data-stage="小学"]')
+  const rhFiltered = await p2.evaluate(() => ({
+    shown: [...document.querySelectorAll('.rhetoric-card')].filter(c => !c.hidden).length,
+    all: document.querySelectorAll('.rhetoric-card').length
+  }))
+  if (rhFiltered.shown <= 0 || rhFiltered.shown >= rhFiltered.all) problems.push(`修辞学段筛选无效（${rhFiltered.shown}/${rhFiltered.all}）`)
+  await p2.goto(`http://127.0.0.1:${port}/rhetoric/rhetoric-huwen.html`, { waitUntil: 'networkidle0' })
+  const rhDetail = await p2.evaluate(() => document.querySelector('h1')?.textContent || '')
+  if (!rhDetail.includes('互文')) problems.push('修辞详情页标题不正确')
+  await p2.goto(`http://127.0.0.1:${port}/shenglv/`, { waitUntil: 'networkidle0' })
+  const sl = await p2.evaluate(() => document.querySelectorAll('.sgl-card').length)
+  if (sl !== 30) problems.push(`声律启蒙列表 ${sl} 篇（应为 30）`)
+  await p2.goto(`http://127.0.0.1:${port}/shenglv/shenglv-01-yidong.html`, { waitUntil: 'networkidle0' })
+  const slDetail = await p2.evaluate(() => ({
+    h1: document.querySelector('h1')?.textContent || '',
+    body: document.querySelector('.sgl-origin')?.textContent || ''
+  }))
+  if (!slDetail.h1.includes('一东') || !slDetail.body.includes('云') || !slDetail.body.includes('雪')) problems.push('声律启蒙详情页正文不正确')
+  await p2.goto(`http://127.0.0.1:${port}/mingju.html`, { waitUntil: 'networkidle0' })
+  const mj = await p2.evaluate(() => ({
+    items: document.querySelectorAll('.mj-item').length,
+    sections: document.querySelectorAll('.mj-section').length,
+    bad: [...document.querySelectorAll('.mj-item')].filter(a => !/^\/poems\//.test(a.getAttribute('href') || '')).length
+  }))
+  if (mj.items !== 300) problems.push(`名句主题页 ${mj.items} 句（应为 300）`)
+  if (mj.sections !== 12) problems.push(`名句主题页 ${mj.sections} 个主题（应为 12）`)
+  if (mj.bad) problems.push(`名句主题页有 ${mj.bad} 条链接没有指向原诗`)
+  await p2.goto(`http://127.0.0.1:${port}/zitie.html`, { waitUntil: 'networkidle0' })
+  const zt = await p2.evaluate(() => ({
+    cells: document.querySelectorAll('.tz-cell').length,
+    sheets: document.querySelectorAll('.zitie-sheet').length,
+    textarea: !!document.querySelector('#zt-text')
+  }))
+  if (!zt.textarea || zt.cells < 10 || zt.sheets < 1) problems.push('田字格页未渲染字帖')
+  const p2overflow = await p2.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
+  if (p2overflow) problems.push('新栏目桌面端横向溢出')
+  if (p2errors.length) problems.push('新栏目页面错误：' + p2errors.join(';'))
+  await p2.close()
+
+  for (const route of ['/rhetoric/', '/mingju', '/zitie', '/shenglv/']) {
+    const mp = await browser.newPage()
+    const errs = []
+    mp.on('pageerror', error => errs.push(error.message))
+    await mp.setViewport({ width: 390, height: 844 })
+    await mp.goto(`http://127.0.0.1:${port}${route}`, { waitUntil: 'networkidle0' })
+    const ov = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
+    if (ov) problems.push(`390px ${route} 横向溢出`)
+    if (errs.length) problems.push(`390px ${route} 页面错误：${errs.join(';')}`)
+    await mp.close()
+  }
 } finally {
   await browser.close()
   await new Promise(resolve => server.close(resolve))

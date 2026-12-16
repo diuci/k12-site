@@ -50,6 +50,36 @@ aside: false
   </div>
 </div>
 
+<div class="wrap-alt xue-tools-wrap">
+  <div class="sec-head">
+    <span class="sec-k">读 诗 词 · 写 汉 字 · 说 好 句</span>
+    <h2>背完诗，还能接着学</h2>
+    <p class="sec-p">修辞卡片讲清手法，名句主题按题材找句子，声律启蒙练对仗语感，田字格字帖把好句子写成字。</p>
+  </div>
+  <div class="xue-tools">
+    <a class="xue-tool" href="/rhetoric/">
+      <span class="xt-n">修辞卡片</span>
+      <span class="xt-d">比喻、拟人、通感、互文……{{RHETORIC_COUNT}} 张卡片，配公版诗文例句</span>
+      <span class="xt-c">{{RHETORIC_COUNT}} 张 →</span>
+    </a>
+    <a class="xue-tool" href="/mingju/">
+      <span class="xt-n">名句主题</span>
+      <span class="xt-d">思乡、送别、家国、哲理……十二个主题，点一句回到原诗</span>
+      <span class="xt-c">{{MINGJU_COUNT}} 句 →</span>
+    </a>
+    <a class="xue-tool" href="/shenglv/">
+      <span class="xt-n">声律启蒙</span>
+      <span class="xt-d">从「一东」到「十五咸」，三十韵原文注音与读一读</span>
+      <span class="xt-c">{{SHENGLV_COUNT}} 篇 →</span>
+    </a>
+    <a class="xue-tool" href="/zitie">
+      <span class="xt-n">田字格字帖</span>
+      <span class="xt-d">选一句诗或自定义文字，生成 A4 田字格，可带拼音直接打印</span>
+      <span class="xt-c">在线生成 →</span>
+    </a>
+  </div>
+</div>
+
 <div class="wrap-alt" id="all">
   <div class="sec-head">
     <span class="sec-k">全 部 篇 目</span>
