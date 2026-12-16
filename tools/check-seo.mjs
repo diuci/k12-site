@@ -52,14 +52,30 @@ for (const [file, needle] of [
 for (const needle of ['修辞卡片', '名句主题', '声律启蒙', '田字格字帖']) if (!home.includes(needle)) problems.push(`首页缺少新栏目入口：${needle}`)
 // 阶段 3 两栏目与课外名篇：必须真的生成、进 sitemap，首页要有入口
 for (const [file, needle] of [
-  ['wenyan/index.html', '文言词语'], ['grammar/index.html', '语言知识卡'], ['zibian/index.html', '字词辨析']
+  ['wenyan/index.html', '文言词语'], ['grammar/index.html', '语言知识卡'], ['zibian/index.html', '字词辨析'],
+  ['jieqi/index.html', '二十四节气']
 ]) {
   const full = path.join(DIST, file)
   if (!fs.existsSync(full)) { problems.push(`缺少栏目页 ${file}`); continue }
   if (!fs.readFileSync(full, 'utf8').includes(needle)) problems.push(`${file} 缺少「${needle}」`)
   if (!sitemap.includes('https://k12.diuci.com/' + file.replace(/index\.html$/, '').replace(/\.html$/, ''))) problems.push(`sitemap 缺少 ${file}`)
 }
-for (const needle of ['文言词语', '语言知识卡', '字词辨析']) if (!home.includes(needle)) problems.push(`首页缺少新栏目入口：${needle}`)
+for (const needle of ['文言词语', '语言知识卡', '字词辨析', '二十四节气']) if (!home.includes(needle)) problems.push(`首页缺少新栏目入口：${needle}`)
+const jqIndex = fs.existsSync(path.join(DIST, 'jieqi/index.html')) ? fs.readFileSync(path.join(DIST, 'jieqi/index.html'), 'utf8') : ''
+const jqCards = (jqIndex.match(/href="\/jieqi\/[a-z]+"/g) || []).length
+if (jqCards !== 24) problems.push(`二十四节气列表为 ${jqCards} 篇（应为 24）`)
+const jqSlugs = ['lichun', 'yushui', 'jingzhe', 'chunfen', 'qingming', 'guyu', 'lixia', 'xiaoman', 'mangzhong', 'xiazhi', 'xiaoshu', 'dashu', 'liqiu', 'chushu', 'bailu', 'qiufen', 'hanlu', 'shuangjiang', 'lidong', 'xiaoxue', 'daxue', 'dongzhi', 'xiaohan', 'dahan']
+for (const slug of jqSlugs) {
+  const full = path.join(DIST, `jieqi/${slug}.html`)
+  if (!fs.existsSync(full)) { problems.push(`缺少节气详情页 ${slug}`); continue }
+  const html = fs.readFileSync(full, 'utf8')
+  if (!html.includes('三候') || !html.includes('习俗') || !html.includes('一句话记忆') || !html.includes('href="/poems/')) problems.push(`节气详情页结构不完整：${slug}`)
+  if (!sitemap.includes(`https://k12.diuci.com/jieqi/${slug}`)) problems.push(`sitemap 缺少节气 ${slug}`)
+}
+for (const [file, needle] of [['jieqi/lichun.html', '东风解冻'], ['jieqi/qingming.html', '清明时节雨纷纷'], ['jieqi/dahan.html', '水泽腹坚']]) {
+  const full = path.join(DIST, file)
+  if (!fs.existsSync(full) || !fs.readFileSync(full, 'utf8').includes(needle)) problems.push(`节气详情页内容不对：${file}`)
+}
 
 const zbIndex = fs.existsSync(path.join(DIST, 'zibian/index.html')) ? fs.readFileSync(path.join(DIST, 'zibian/index.html'), 'utf8') : ''
 const zbItems = (zbIndex.match(/class="card"/g) || []).length

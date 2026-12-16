@@ -7,7 +7,7 @@ const origin = 'https://k12.diuci.com'
 const SEAL = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8442e'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23f7f1e3' font-family='serif'%3E%E8%AF%97%3C/text%3E%3C/svg%3E"
 
 const nav = sites.sites.map(site => site.id === 'k12'
-  ? { text: site.label, link: '/', activeMatch: '^/$|^/vol/|^/poems/|^/rhetoric/|^/shenglv/|^/mingju/|^/zitie|^/wenyan/|^/grammar/|^/zibian/' }
+  ? { text: site.label, link: '/', activeMatch: '^/$|^/vol/|^/poems/|^/rhetoric/|^/shenglv/|^/mingju/|^/zitie|^/wenyan/|^/grammar/|^/zibian/|^/jieqi/' }
   : { text: site.label, link: site.href })
 
 function routePath(page: string) {
@@ -30,7 +30,7 @@ export default defineConfig({
   title: '学语文',
   titleTemplate: ':title | 学语文',
   appearance: false,
-  description: '学语文：课内必背古诗文与课外名篇扩展阅读，按学段、主题、册次收录，配逐句拼音、注释、译文与赏析；另有修辞卡片、名句主题、声律启蒙、田字格字帖、文言词语与语言知识卡。',
+  description: '学语文：课内必背古诗文与课外名篇扩展阅读，按学段、主题、册次收录，配逐句拼音、注释、译文与赏析；另有修辞卡片、名句主题、声律启蒙、田字格字帖、文言词语、语言知识卡、字词辨析与二十四节气。',
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: SEAL }],
     ['meta', { name: 'theme-color', content: '#f4ede0' }],
@@ -107,7 +107,8 @@ export default defineConfig({
           { text: '田字格字帖', link: '/zitie' },
           { text: '文言词语', link: '/wenyan/' },
           { text: '语言知识卡', link: '/grammar/' },
-          { text: '字词辨析', link: '/zibian/' }
+          { text: '字词辨析', link: '/zibian/' },
+          { text: '二十四节气', link: '/jieqi/' }
         ]
       },
       {

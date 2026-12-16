@@ -899,6 +899,7 @@ def render_home(catalog):
         'WENYAN_COUNT': len(_WENYAN),
         'GRAMMAR_COUNT': len(_GRAMMAR),
         'ZIBIAN_COUNT': len(_ZIBIAN),
+        'JIEQI_COUNT': len(_JIEQI),
     }
     for key, value in values.items():
         template = template.replace('{{' + key + '}}', str(value))
@@ -912,11 +913,13 @@ MINGJU_JSON = ROOT / 'data' / 'mingju.json'
 WENYAN_JSON = ROOT / 'data' / 'wenyan.json'
 GRAMMAR_JSON = ROOT / 'data' / 'grammar.json'
 ZIBIAN_JSON = ROOT / 'data' / 'zibian.json'
+JIEQI_JSON = ROOT / 'data' / 'jieqi.json'
 SITE_RHETORIC = SITE / 'rhetoric'
 SITE_SHENGLV = SITE / 'shenglv'
 SITE_WENYAN = SITE / 'wenyan'
 SITE_GRAMMAR = SITE / 'grammar'
 SITE_ZIBIAN = SITE / 'zibian'
+SITE_JIEQI = SITE / 'jieqi'
 
 _RHET_CARDS = []
 _MJ_BY_POEM = {}
@@ -924,6 +927,7 @@ _SHENGLV_N = 0
 _WENYAN = []
 _GRAMMAR = []
 _ZIBIAN = []
+_JIEQI = []
 _WY_BY_POEM = {}
 
 GRADE_CN = {'1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六', '7': '七', '8': '八', '9': '九'}
@@ -1440,6 +1444,109 @@ def render_zibian_detail(item, idx, items):
     return '\n'.join(L) + '\n'
 
 
+def render_jieqi_list(items):
+    seasons = ['春', '夏', '秋', '冬']
+    L = ['---', 'title: 二十四节气',
+         'description: 二十四节气 24 篇：每个节气配三候、习俗、库内诗词与一句话记忆，按春夏秋冬排列。',
+         '---', '']
+    L.append('<div class="hero vol-hero xue-hero">')
+    L.append('  <div class="wrap-alt">')
+    L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">二十四节气</span></nav>')
+    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 节气 · 三候 · 习俗 · 诗词</span>')
+    L.append('    <h1>二十四节气</h1>')
+    L.append('    <p class="hero-sub">春雨惊春清谷天，夏满芒夏暑相连。按春、夏、秋、冬排开 <b>%d</b> 个节气：每个节气看<b>三候</b>、记<b>习俗</b>、读一首库内诗词，再用一句话记住它。</p>' % len(items))
+    L.append('    <div class="mj-nav">')
+    for s in seasons:
+        n = sum(1 for x in items if x.get('season') == s)
+        L.append('      <a class="chip mj-chip" href="#%s">%s<em>%d</em></a>' % (s, s, n))
+    L.append('    </div>')
+    L.append('  </div>')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="wrap-alt xue-list jq-page">')
+    for s in seasons:
+        rows = [x for x in items if x.get('season') == s]
+        if not rows:
+            continue
+        L.append('  <section class="mj-section" id="%s">' % s)
+        L.append('    <div class="mj-head"><h2>%s<span>%d 个节气</span></h2></div>' % (s, len(rows)))
+        L.append('    <div class="grid xue-grid">')
+        for it in rows:
+            hou = ' · '.join(h.get('name') or '' for h in it.get('sanhou') or [])
+            L.append('      <a class="card" href="/jieqi/%s">' % esc(it.get('id')))
+            L.append('        <div class="card-t">%s</div>' % esc(it.get('name')))
+            L.append('        <div class="card-l xue-blurb">%s · %s · %s季第 %d 个节气</div>' % (esc(it.get('date') or ''), esc(it.get('pinyin') or ''), esc(s), int(it.get('order') or 0)))
+            L.append('        <div class="card-g">三候：%s</div>' % esc(hou))
+            L.append('        <div class="card-l xue-blurb">%s</div>' % esc(it.get('memory') or ''))
+            L.append('      </a>')
+        L.append('    </div>')
+        L.append('  </section>')
+    L.append('  <p class="count">共 %d 个节气 · <a href="/">返回总览</a> · <a href="https://play.diuci.com/feihua/">去玩飞花令</a> · <a href="https://diuci.com/search/">全站搜索</a></p>' % len(items))
+    L.append('</div>')
+    L.append('')
+    return '\n'.join(L) + '\n'
+
+
+def render_jieqi_detail(item, idx, items):
+    name = item.get('name') or ''
+    season = item.get('season') or ''
+    p = item.get('poem') or {}
+    desc = '%s（%s，%s）：%s' % (name, item.get('date') or '', item.get('pinyin') or '', (item.get('summary') or '')[:70])
+    L = ['---', 'title: %s · 二十四节气' % name, 'description: %s' % desc.replace('"', '“'), 'outline: [2, 3]', '---', '']
+    L.append('<div class="hero vol-hero xue-hero xue-hero-sm">')
+    L.append('  <div class="wrap-alt">')
+    L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/jieqi/">二十四节气</a><span class="sep">/</span><span class="cur">%s</span></nav>' % esc(name))
+    L.append('    <span class="eyebrow"><span class="dot"></span>二十四节气 · %s · 第 %d 个节气 · %s</span>' % (esc(season), int(item.get('order') or 0), esc(item.get('pinyin') or '')))
+    L.append('    <h1>%s</h1>' % esc(name))
+    L.append('    <p class="hero-sub">%s</p>' % esc(item.get('summary') or ''))
+    L.append('  </div>')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="wrap-alt xue-article">')
+    L.append('')
+    L.append('## 节气')
+    L.append('')
+    L.append('%s（%s），公历约在每年 %s 交节。' % (name, item.get('pinyin') or '', item.get('date') or ''))
+    L.append('')
+    L.append('## 三候')
+    L.append('')
+    for h in item.get('sanhou') or []:
+        L.append('1. **%s**：%s' % (h.get('name'), h.get('note')))
+    L.append('')
+    L.append('## 习俗')
+    L.append('')
+    for c in item.get('customs') or []:
+        L.append('- %s' % c)
+    L.append('')
+    L.append('## 诗词')
+    L.append('')
+    L.append('> %s' % (p.get('quote') or ''))
+    L.append('>')
+    L.append('> —— %s · %s《%s》' % (p.get('dynasty') or '', p.get('author') or '', p.get('title') or ''))
+    L.append('')
+    if p.get('path'):
+        L.append('<p class="jq-poem-link"><a class="pr-link" href="/%s">去读《%s》全诗 →</a></p>' % (esc(p.get('path').lstrip('/')), esc(p.get('title') or '')))
+        L.append('')
+    L.append('## 一句话记忆')
+    L.append('')
+    L.append('> %s' % (item.get('memory') or ''))
+    L.append('')
+    L.append('<div class="xue-pager">')
+    L.append('  <a class="pager-link" href="/jieqi/">← 返回二十四节气</a>')
+    if idx > 0:
+        prev = items[idx - 1]
+        L.append('  <a class="pager-link" href="/jieqi/%s">上一个：%s</a>' % (esc(prev.get('id')), esc(prev.get('name'))))
+    if idx + 1 < len(items):
+        nxt = items[idx + 1]
+        L.append('  <a class="pager-link" href="/jieqi/%s">下一个：%s</a>' % (esc(nxt.get('id')), esc(nxt.get('name'))))
+    L.append('</div>')
+    L.append('')
+    L.append('</div>')
+    L.append('')
+    L.append('<div class="poem-check"><span class="pc-text">二十四节气 · %s · 三候名目据《月令七十二候集解》（公版）· 引诗取自站内《%s》 · 延伸：<a href="https://play.diuci.com/feihua/">飞花令</a> · <a href="https://ciju.diuci.com/chengyu/">积累馆成语</a> · <a href="https://diuci.com/search/">全站搜索</a></span><a class="pc-link" href="/accuracy">内容说明</a></div>' % (esc(name), esc(p.get('title') or '')))
+    return '\n'.join(L) + '\n'
+
+
 def render_mingju_page(model, poem_total):
     entries = model.get('entries') or []
     themes = model.get('themes') or []
@@ -1632,7 +1739,8 @@ def main():
     n_pinyin = load_pinyin()
     for need, name in ((RHETORIC_JSON, 'data/rhetoric.json'), (SHENGLV_JSON, 'data/shenglv.json'),
                        (MINGJU_JSON, 'data/mingju.json'), (WENYAN_JSON, 'data/wenyan.json'),
-                       (GRAMMAR_JSON, 'data/grammar.json'), (ZIBIAN_JSON, 'data/zibian.json')):
+                       (GRAMMAR_JSON, 'data/grammar.json'), (ZIBIAN_JSON, 'data/zibian.json'),
+                       (JIEQI_JSON, 'data/jieqi.json')):
         if not need.exists():
             die('缺少 %s：先跑内容仓构建（npm run build）' % name)
     rhetoric_cards = json.loads(RHETORIC_JSON.read_text(encoding='utf-8')).get('cards') or []
@@ -1642,13 +1750,17 @@ def main():
     wenyan_items = json.loads(WENYAN_JSON.read_text(encoding='utf-8')).get('items') or []
     grammar_items = json.loads(GRAMMAR_JSON.read_text(encoding='utf-8')).get('items') or []
     zibian_items = json.loads(ZIBIAN_JSON.read_text(encoding='utf-8')).get('items') or []
+    jieqi_items = json.loads(JIEQI_JSON.read_text(encoding='utf-8')).get('items') or []
     if not rhetoric_cards or not shenglv_items or not mingju_model.get('entries') or not wenyan_items or not grammar_items:
         die('修辞/声律/名句/文言词语/语言知识卡数据为空：先跑内容仓构建（npm run build）')
+    if len(jieqi_items) != 24 or len(zibian_items) != 60:
+        die('二十四节气或字词辨析数据不足：节气 %d（应 24）、字词辨析 %d（应 60）' % (len(jieqi_items), len(zibian_items)))
     _RHET_CARDS[:] = rhetoric_cards
     _SHENGLV_N = len(shenglv_items)
     _WENYAN[:] = wenyan_items
     _GRAMMAR[:] = grammar_items
     _ZIBIAN[:] = zibian_items
+    _JIEQI[:] = jieqi_items
     _MJ_BY_POEM.clear()
     for e in mingju_model.get('entries') or []:
         _MJ_BY_POEM.setdefault(e.get('poemId'), []).append(e)
@@ -1798,6 +1910,12 @@ def main():
     (SITE_ZIBIAN / 'index.md').write_text(render_zibian_list(_ZIBIAN), encoding='utf-8')
     for i, item in enumerate(_ZIBIAN):
         (SITE_ZIBIAN / (item['id'] + '.md')).write_text(render_zibian_detail(item, i, _ZIBIAN), encoding='utf-8')
+    if SITE_JIEQI.exists():
+        shutil.rmtree(SITE_JIEQI)
+    SITE_JIEQI.mkdir(parents=True, exist_ok=True)
+    (SITE_JIEQI / 'index.md').write_text(render_jieqi_list(_JIEQI), encoding='utf-8')
+    for i, item in enumerate(_JIEQI):
+        (SITE_JIEQI / (item['id'] + '.md')).write_text(render_jieqi_detail(item, i, _JIEQI), encoding='utf-8')
     (pub / 'pinyin.json').write_text(json.dumps(PINYIN, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     presets, seen_preset = [], set()
     for e in mingju_model.get('entries') or []:

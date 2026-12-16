@@ -55,7 +55,7 @@ aside: false
   <div class="sec-head">
     <span class="sec-k">读 诗 词 · 写 汉 字 · 说 好 句</span>
     <h2>背完诗，还能接着学</h2>
-    <p class="sec-p">修辞卡片讲清手法，名句主题按题材找句子，声律启蒙练对仗语感，田字格字帖把好句子写成字，文言词语打通字词，语言知识卡补上语法与写作，字词辨析分清形近、多音与易错字。</p>
+    <p class="sec-p">修辞卡片讲清手法，名句主题按题材找句子，声律启蒙练对仗语感，田字格字帖把好句子写成字，文言词语打通字词，语言知识卡补上语法与写作，字词辨析分清形近、多音与易错字，二十四节气按四季看三候、习俗与诗词。</p>
   </div>
   <div class="xue-tools">
     <a class="xue-tool" href="/rhetoric/">
@@ -92,6 +92,11 @@ aside: false
       <span class="xt-n">字词辨析</span>
       <span class="xt-d">形近字、多音字、易错字 {{ZIBIAN_COUNT}} 组，配读音、例句与口诀</span>
       <span class="xt-c">{{ZIBIAN_COUNT}} 组 →</span>
+    </a>
+    <a class="xue-tool" href="/jieqi/">
+      <span class="xt-n">二十四节气</span>
+      <span class="xt-d">春、夏、秋、冬 {{JIEQI_COUNT}} 个节气，三候、习俗、库内诗词与一句话记忆</span>
+      <span class="xt-c">{{JIEQI_COUNT}} 个 →</span>
     </a>
   </div>
 </div>

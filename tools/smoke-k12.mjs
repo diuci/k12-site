@@ -173,7 +173,7 @@ try {
   if (p3errors.length) problems.push('阶段 3 页面错误：' + p3errors.join(';'))
   await p3.close()
 
-  for (const route of ['/rhetoric/', '/mingju', '/zitie', '/shenglv/', '/wenyan/', '/grammar/']) {
+  for (const route of ['/rhetoric/', '/mingju', '/zitie', '/shenglv/', '/wenyan/', '/grammar/', '/jieqi/', '/jieqi/lichun']) {
     const mp = await browser.newPage()
     const errs = []
     mp.on('pageerror', error => errs.push(error.message))
