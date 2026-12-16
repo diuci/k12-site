@@ -1554,7 +1554,7 @@ def render_mingju_page(model, poem_total):
          'description: 从 %d 篇古诗文里摘出的 %d 句名句，按十二个主题归类，点一句回到原诗。' % (poem_total, len(entries)),
          '---', '']
     L.append('<div class="hero vol-hero xue-hero">')
-    L.append('  <div class="wrap-alt">')
+    L.append('  <div class="wrap-alt" id="top">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">名句主题</span></nav>')
     L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 名句索引 · 十二主题</span>')
     L.append('    <h1>名句主题</h1>')

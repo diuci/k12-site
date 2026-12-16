@@ -108,6 +108,7 @@ if (shenglvCards !== 30) problems.push(`声律启蒙列表为 ${shenglvCards} �
 const mingjuHtml = fs.existsSync(path.join(DIST, 'mingju.html')) ? fs.readFileSync(path.join(DIST, 'mingju.html'), 'utf8') : ''
 const mingjuItems = (mingjuHtml.match(/class="mj-item"/g) || []).length
 if (mingjuItems !== 300) problems.push(`名句主题页为 ${mingjuItems} 句（应为 300）`)
+if ((mingjuHtml.match(/href="#top"/g) || []).length && !mingjuHtml.includes('id="top"')) problems.push('名句主题页有「回到主题」链接但缺少 id="top" 锚点')
 const ztHtml = fs.existsSync(path.join(DIST, 'zitie.html')) ? fs.readFileSync(path.join(DIST, 'zitie.html'), 'utf8') : ''
 if (!ztHtml.includes('zitie-sheet') || !ztHtml.includes('zt-text')) problems.push('田字格页缺少字帖/输入控件')
 // 指南声明排除的篇目（秋瑾《满江红》，保护期未结束）不能进 sitemap；岳飞《满江红》属课外扩展库公版篇目，不受此限
