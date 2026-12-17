@@ -29,6 +29,15 @@ description: 王勃（唐·650—676）小传：初唐四杰，风格特点、�
 <a class="works-item" href="/poems/高中/选修（2026起默写）/滕王阁序"><strong>滕王阁序</strong><span>王勃 · 唐 · 高中</span></a>
 </div>
 
+
+## 故事馆 · 读故事版
+
+这位作者的诗文也留下了下面的成语故事，可以到故事馆读白话版、看原文出处和小问答：
+
+- [人杰地灵](https://ciju.diuci.com/gushi/ren-jie-di-ling/)：一位二十多岁的年轻人，在满座宾客面前即席写出千古名篇《滕王阁序》。（核心成语：人杰地灵）
+
+[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
 <div class="people-nav"><a href="/poets/">← 全部诗人小传</a> <a href="/cipai/">词牌格律 →</a></div>
 
 <p class="muted">小传与风格说明为本站原创整理，依据公版文学史常识；作品原文、注释与出处核对以各篇页面为准。</p>

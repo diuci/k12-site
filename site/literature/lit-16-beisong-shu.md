@@ -34,6 +34,16 @@ outline: [2, 3]
 - 平易自然的文风
 - 以诗为词
 
+## 故事馆 · 读故事版
+
+读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
+
+- [胸有成竹](https://ciju.diuci.com/gushi/xiong-you-cheng-zhu/)：画家动笔之前，心里为什么先要有一竿完整的竹子？（核心成语：胸有成竹）
+- [水落石出](https://ciju.diuci.com/gushi/shui-luo-shi-chu/)：欧阳修写冬天山间的景色：溪水落下，石头露出来。后来这四个字为什么用来指“真相大白”？（核心成语：水落石出）
+
+[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
+
 <div class="xue-pager">
   <a class="pager-link" href="/literature/">← 返回文学史时间线</a>
   <a class="pager-link" href="/literature/lit-15-wudai-ci">上一节点：唐五代词与花间词派</a>

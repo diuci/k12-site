@@ -36,6 +36,15 @@ outline: [2, 3]
 
 > 鹏之背，不知其几千里也；怒而飞，其翼若垂天之云。
 
+
+## 故事馆 · 读故事版
+
+读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
+
+- [井底之蛙](https://ciju.diuci.com/gushi/jing-di-zhi-wa/)：一口浅井里的青蛙，觉得自己拥有整个世界。直到一只大海龟来到这里……（核心成语：井底之蛙）
+
+[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
 <div class="xue-pager">
   <a class="pager-link" href="/classics/">← 返回名著导读</a>
   <a class="pager-link" href="/classics/classic-mengzi">上一部：孟子</a>

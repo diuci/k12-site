@@ -14,6 +14,49 @@ DATA = ROOT / 'data'
 def esc(s):
     return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
+def md_text(s):
+    return str(s).replace('[', '\\[').replace(']', '\\]').replace('\n', ' ').strip()
+
+def load_gushi():
+    """故事馆快照（chinese-language-k12/data/gushi.json）；缺失时各项联动自然跳过。"""
+    p = DATA / 'gushi.json'
+    if not p.exists():
+        return None
+    return json.loads(p.read_text(encoding='utf-8'))
+
+def collect_stories(works, smap):
+    out, seen = [], set()
+    for w in works:
+        for slug in w.get('storySlugs') or []:
+            if slug not in seen and slug in smap:
+                seen.add(slug)
+                out.append(smap[slug])
+    return out
+
+def gushi_section(stories, limit=8, work_links=None):
+    """在名著 / 文学史页面末尾追加「故事馆 · 读故事版」互链区（Markdown 列表，随 VitePress 主题渲染）。"""
+    if not stories:
+        return []
+    L = ['', '## 故事馆 · 读故事版', '',
+         '读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：', '']
+    for s in stories[:limit]:
+        primary = next((c.get('word') for c in (s.get('chengyu') or []) if c.get('role') == 'primary'), '')
+        suffix = '（核心成语：%s）' % md_text(primary) if primary else ''
+        L.append('- [%s](https://ciju.diuci.com/gushi/%s/)：%s%s'
+                 % (md_text(s.get('title') or ''), esc(s.get('slug') or ''), md_text(s.get('hook') or ''), suffix))
+    if len(stories) > limit:
+        L.append('- 还有 %d 篇相关故事，点下方链接接着读。' % (len(stories) - limit))
+    more = list(work_links or []) + ['[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)']
+    L += ['', ' · '.join(more), '']
+    return L
+
+def work_more_links(works, threshold=2):
+    links = []
+    for w in works:
+        if (w.get('storyCount') or 0) >= threshold:
+            links.append('[《%s》典籍档案](https://ciju.diuci.com/gushi/shu/%s/)' % (md_text(w.get('title') or ''), esc(w.get('id') or '')))
+    return links
+
 def fm(title, desc, outline=True):
     L = ['---', 'title: %s' % title, 'description: %s' % desc.replace('"', '“')]
     if outline:
@@ -96,6 +139,8 @@ def build_literature():
               '    </a>']
     L += ['  </div>', '  <p class="count">共 %d 个节点 · <a href="/">返回总览</a> · <a href="/classics/">看名著导读</a></p>' % len(items), '</div>', '']
     (out / 'index.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
+    gushi = load_gushi()
+    smap = {s['slug']: s for s in (gushi.get('stories') or [])} if gushi else {}
     for idx, it in enumerate(items):
         M = fm(it['title'] + ' · 文学史', '%s（%s）：%s' % (it['title'], it['period'], it['summary']))
         M += hero('<a href="/literature/">文学史</a><span class="sep">/</span><span class="cur">%s</span>' % esc(it['title']),
@@ -106,6 +151,11 @@ def build_literature():
         M += ['', '## 代表作家', '', '、'.join(it['figures']), '', '## 学习要点', '']
         for k in it['keyPoints']:
             M.append('- %s' % k)
+        if gushi:
+            ws = [w for w in (gushi.get('works') or []) if it['id'] in (w.get('literatureNodeIds') or [])]
+            stories = collect_stories(ws, smap)
+            if stories:
+                M += gushi_section(stories, limit=6, work_links=work_more_links(ws, gushi.get('pageThreshold', 2)))
         M += ['', '<div class="xue-pager">', '  <a class="pager-link" href="/literature/">← 返回文学史时间线</a>']
         if idx > 0:
             p = items[idx - 1]
@@ -135,6 +185,8 @@ def build_classics():
               '    </a>']
     L += ['  </div>', '  <p class="count">共 %d 部 · <a href="/">返回总览</a> · <a href="/literature/">看文学史时间线</a></p>' % len(items), '</div>', '']
     (out / 'index.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
+    gushi = load_gushi()
+    smap = {s['slug']: s for s in (gushi.get('stories') or [])} if gushi else {}
     for idx, it in enumerate(items):
         M = fm(it['title'] + ' · 名著导读', '%s（%s）：%s' % (it['title'], it['author'], it['summary']))
         M += hero('<a href="/classics/">名著导读</a><span class="sep">/</span><span class="cur">%s</span>' % esc(it['title']),
@@ -143,8 +195,13 @@ def build_classics():
               '## 代表章节', '']
         for ch in it['chapters']:
             M.append('- %s' % ch)
-        M += ['', '## 一句记住', '', '> %s' % it['quote'], '',
-              '<div class="xue-pager">', '  <a class="pager-link" href="/classics/">← 返回名著导读</a>']
+        M += ['', '## 一句记住', '', '> %s' % it['quote'], '']
+        if gushi:
+            ws = [w for w in (gushi.get('works') or []) if w.get('classicsGuideId') == it['id']]
+            stories = collect_stories(ws, smap)
+            if stories:
+                M += gushi_section(stories, limit=8, work_links=work_more_links(ws, gushi.get('pageThreshold', 2)))
+        M += ['<div class="xue-pager">', '  <a class="pager-link" href="/classics/">← 返回名著导读</a>']
         if idx > 0:
             p = items[idx - 1]
             M.append('  <a class="pager-link" href="/classics/%s">上一部：%s</a>' % (esc(p['id']), esc(p['title'])))

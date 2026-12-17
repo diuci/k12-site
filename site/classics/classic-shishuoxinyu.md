@@ -36,6 +36,19 @@ outline: [2, 3]
 
 > 未若柳絮因风起。
 
+
+## 故事馆 · 读故事版
+
+读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
+
+- [王戎不取道旁李](https://ciju.diuci.com/gushi/wang-rong-bu-qu-dao-bang-li/)：路边李树结满了果子，别的孩子都去摘，七岁的王戎为什么站着不动？
+- [咏雪](https://ciju.diuci.com/gushi/yong-xue/)：大雪纷纷，像撒盐空中，还是像柳絮因风起？一个少女的比喻成了千古名句。
+- [管宁割席](https://ciju.diuci.com/gushi/guan-ning-ge-xi/)：同坐一张席子读书的两个人，为什么最后被一把小刀分开了？
+- [望梅止渴](https://ciju.diuci.com/gushi/wang-mei-zhi-ke/)：士兵口渴得走不动路，曹操指着前方说“有一大片梅林”，为什么大家嘴里立刻有了口水？（核心成语：望梅止渴）
+- [口若悬河](https://ciju.diuci.com/gushi/kou-ruo-xuan-he/)：一个人的谈论像从高处倾泻的河水，滔滔不绝——这是谁？（核心成语：口若悬河）
+
+[《世说新语》典籍档案](https://ciju.diuci.com/gushi/shu/work-shishuoxinyu/) · [去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
 <div class="xue-pager">
   <a class="pager-link" href="/classics/">← 返回名著导读</a>
   <a class="pager-link" href="/classics/classic-shiji">上一部：史记</a>

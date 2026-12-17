@@ -121,7 +121,8 @@ export default defineConfig({
           { text: '文化常识', link: '/wenhua/' },
           { text: '阅读方法', link: '/reading/' },
           { text: '文学史时间线', link: '/literature/' },
-          { text: '名著导读', link: '/classics/' }
+          { text: '名著导读', link: '/classics/' },
+          { text: '故事馆（积累馆）', link: 'https://ciju.diuci.com/gushi/' }
         ]
       },
       {

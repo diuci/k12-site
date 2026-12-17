@@ -65,6 +65,13 @@ def build_poets():
     out = SITE / "poets"
     out.mkdir(parents=True, exist_ok=True)
     by_author = works_by_author()
+    by_story_author = {}
+    gushi_path = ROOT / "data" / "gushi.json"
+    if gushi_path.exists():
+        gushi = json.loads(gushi_path.read_text(encoding="utf-8"))
+        for st in gushi.get("stories") or []:
+            for an in st.get("authorNames") or []:
+                by_story_author.setdefault(an, []).append(st)
     L = ["---", "title: 诗人小传", "description: 李白、杜甫、王维、苏轼、李清照等 40 位诗人的原创小传、风格特点、名句与本站收录作品入口。", "---", ""]
     L.append("# 诗人小传")
     L.append("")
@@ -102,6 +109,15 @@ def build_poets():
         M.append("## 本站收录作品")
         M.append("")
         M.extend(work_rows(items))
+        stories = by_story_author.get(p["name"], [])
+        if stories:
+            M += ["", "## 故事馆 · 读故事版", "", "这位作者的诗文也留下了下面的成语故事，可以到故事馆读白话版、看原文出处和小问答：", ""]
+            for st in stories:
+                primary = next((c.get("word") for c in (st.get("chengyu") or []) if c.get("role") == "primary"), "")
+                suffix = ("（核心成语：%s）" % primary) if primary else ""
+                M.append("- [%s](https://ciju.diuci.com/gushi/%s/)：%s%s" % (
+                    st.get("title") or "", esc(st.get("slug") or ""), st.get("hook") or "", suffix))
+            M += ["", "[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)", ""]
         M.append("<div class=\"people-nav\"><a href=\"/poets/\">← 全部诗人小传</a> <a href=\"/cipai/\">词牌格律 →</a></div>")
         M.append("")
         M.append("<p class=\"muted\">小传与风格说明为本站原创整理，依据公版文学史常识；作品原文、注释与出处核对以各篇页面为准。</p>")

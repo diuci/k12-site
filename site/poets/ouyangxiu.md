@@ -33,6 +33,15 @@ description: 欧阳修（宋·1007—1072）小传：醉翁，风格特点、代
 <a class="works-item" href="/poems/高中/选择性必修中册/五代史伶官传序"><strong>五代史伶官传序</strong><span>欧阳修 · 宋 · 高中</span></a>
 </div>
 
+
+## 故事馆 · 读故事版
+
+这位作者的诗文也留下了下面的成语故事，可以到故事馆读白话版、看原文出处和小问答：
+
+- [水落石出](https://ciju.diuci.com/gushi/shui-luo-shi-chu/)：欧阳修写冬天山间的景色：溪水落下，石头露出来。后来这四个字为什么用来指“真相大白”？（核心成语：水落石出）
+
+[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
 <div class="people-nav"><a href="/poets/">← 全部诗人小传</a> <a href="/cipai/">词牌格律 →</a></div>
 
 <p class="muted">小传与风格说明为本站原创整理，依据公版文学史常识；作品原文、注释与出处核对以各篇页面为准。</p>

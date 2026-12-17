@@ -34,6 +34,15 @@ outline: [2, 3]
 - 诗风由绮靡转向刚健
 - 律诗定型
 
+## 故事馆 · 读故事版
+
+读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
+
+- [人杰地灵](https://ciju.diuci.com/gushi/ren-jie-di-ling/)：一位二十多岁的年轻人，在满座宾客面前即席写出千古名篇《滕王阁序》。（核心成语：人杰地灵）
+
+[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
+
 <div class="xue-pager">
   <a class="pager-link" href="/literature/">← 返回文学史时间线</a>
   <a class="pager-link" href="/literature/lit-08-nanbei">上一节点：南北朝民歌与山水诗</a>

@@ -949,6 +949,7 @@ _GRAMMAR = []
 _ZIBIAN = []
 _JIEQI = []
 _WY_BY_POEM = {}
+_GUSHI_BY_AUTHOR = {}
 
 GRADE_CN = {'1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六', '7': '七', '8': '八', '9': '九'}
 
@@ -1678,6 +1679,13 @@ def poem_related_html(sid, title, tech, poem_text='', author='', themes=None):
     ps = poet_slug(author)
     if ps:
         L.append('  <div class="pr-row"><span class="pr-k">同作者</span><span class="pr-links"><a class="pr-link" href="/poets/%s">%s<em>诗人小传与作品</em></a></span></div>' % (esc(ps), esc(author)))
+    gst = _GUSHI_BY_AUTHOR.get(author) or []
+    if gst:
+        L.append('  <div class="pr-row"><span class="pr-k">故事馆</span><span class="pr-links">')
+        for st in gst[:4]:
+            L.append('    <a class="pr-link" href="https://ciju.diuci.com/gushi/%s/">%s<em>读故事版</em></a>'
+                     % (esc(st.get('slug')), esc(st.get('title'))))
+        L.append('  </span></div>')
     cn, cs = cipai_slug(title)
     if cs:
         L.append('  <div class="pr-row"><span class="pr-k">同词牌</span><span class="pr-links"><a class="pr-link" href="/cipai/%s">%s<em>词牌格律</em></a></span></div>' % (esc(cs), esc(cn)))
@@ -1805,6 +1813,16 @@ def main():
     _WY_BY_POEM.clear()
     for w in wenyan_items:
         _WY_BY_POEM.setdefault(w.get('sourceId'), []).append(w)
+    _GUSHI_BY_AUTHOR.clear()
+    gushi_path = ROOT / 'data' / 'gushi.json'
+    if gushi_path.exists():
+        try:
+            gushi_model = json.loads(gushi_path.read_text(encoding='utf-8'))
+            for st in gushi_model.get('stories') or []:
+                for an in st.get('authorNames') or []:
+                    _GUSHI_BY_AUTHOR.setdefault(an, []).append(st)
+        except Exception as exc:
+            print('  !! 故事馆快照读取失败，跳过诗文页互链：%s' % exc)
 
     # 清空旧的站点篇目（保留 .vitepress 与手写页面）
     if ts_problems:

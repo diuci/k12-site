@@ -34,6 +34,21 @@ outline: [2, 3]
 - 慷慨悲凉的风格
 - 人的觉醒与文学自觉
 
+## 故事馆 · 读故事版
+
+读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
+
+- [王戎不取道旁李](https://ciju.diuci.com/gushi/wang-rong-bu-qu-dao-bang-li/)：路边李树结满了果子，别的孩子都去摘，七岁的王戎为什么站着不动？
+- [咏雪](https://ciju.diuci.com/gushi/yong-xue/)：大雪纷纷，像撒盐空中，还是像柳絮因风起？一个少女的比喻成了千古名句。
+- [管宁割席](https://ciju.diuci.com/gushi/guan-ning-ge-xi/)：同坐一张席子读书的两个人，为什么最后被一把小刀分开了？
+- [望梅止渴](https://ciju.diuci.com/gushi/wang-mei-zhi-ke/)：士兵口渴得走不动路，曹操指着前方说“有一大片梅林”，为什么大家嘴里立刻有了口水？（核心成语：望梅止渴）
+- [口若悬河](https://ciju.diuci.com/gushi/kou-ruo-xuan-he/)：一个人的谈论像从高处倾泻的河水，滔滔不绝——这是谁？（核心成语：口若悬河）
+- [三顾茅庐](https://ciju.diuci.com/gushi/san-gu-mao-lu/)：一位将军三次上门，才见到一位正在午睡的年轻人。他为什么这样有耐心？（核心成语：三顾茅庐）
+- 还有 3 篇相关故事，点下方链接接着读。
+
+[《世说新语》典籍档案](https://ciju.diuci.com/gushi/shu/work-shishuoxinyu/) · [《三国志》典籍档案](https://ciju.diuci.com/gushi/shu/work-sanguozhi/) · [去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
+
 <div class="xue-pager">
   <a class="pager-link" href="/literature/">← 返回文学史时间线</a>
   <a class="pager-link" href="/literature/lit-05-shiji-hanshu">上一节点：《史记》与《汉书》</a>

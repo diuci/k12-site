@@ -34,6 +34,15 @@ outline: [2, 3]
 - 古文运动的意义
 - 平易通俗诗风
 
+## 故事馆 · 读故事版
+
+读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
+
+- [春风得意](https://ciju.diuci.com/gushi/chun-feng-de-yi/)：考中进士那天，孟郊觉得马蹄格外轻快，一天就能看遍长安的花。（核心成语：春风得意）
+
+[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
+
 <div class="xue-pager">
   <a class="pager-link" href="/literature/">← 返回文学史时间线</a>
   <a class="pager-link" href="/literature/lit-12-dufu">上一节点：杜甫与现实主义诗歌</a>

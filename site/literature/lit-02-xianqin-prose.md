@@ -34,6 +34,21 @@ outline: [2, 3]
 - 叙事与议论两大传统
 - 成语典故的重要来源
 
+## 故事馆 · 读故事版
+
+读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
+
+- [狐假虎威](https://ciju.diuci.com/gushi/hu-jia-hu-wei/)：老虎逮住一只狐狸，狐狸却说自己是天帝派来的百兽之王。老虎会相信吗？（核心成语：狐假虎威）
+- [女娲补天](https://ciju.diuci.com/gushi/nv-wa-bu-tian/)：天破了一个大洞，大火不灭、洪水不息，古人请出谁来修补世界？
+- [愚公移山](https://ciju.diuci.com/gushi/yu-gong-yi-shan/)：一个快九十岁的老人，带着子孙去挖两座大山。别人笑他傻，他怎么说？（核心成语：愚公移山）
+- [杞人忧天](https://ciju.diuci.com/gushi/qi-ren-you-tian/)：怕天塌下来、怕地陷下去，饭也吃不下、觉也睡不着——这个杞国人后来怎样了？（核心成语：杞人忧天）
+- [守株待兔](https://ciju.diuci.com/gushi/shou-zhu-dai-tu/)：农夫白捡了一只撞死在树桩上的兔子，从此放下锄头，天天坐在树桩旁。他等到了吗？（核心成语：守株待兔）
+- [刻舟求剑](https://ciju.diuci.com/gushi/ke-zhou-qiu-jian/)：剑从船上掉进江心，楚国人却在船舷上刻了个记号。船靠岸后，他还能找到剑吗？（核心成语：刻舟求剑）
+- 还有 2 篇相关故事，点下方链接接着读。
+
+[《列子》典籍档案](https://ciju.diuci.com/gushi/shu/work-liezi/) · [《吕氏春秋》典籍档案](https://ciju.diuci.com/gushi/shu/work-lvshi-chunqiu/) · [去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
+
 <div class="xue-pager">
   <a class="pager-link" href="/literature/">← 返回文学史时间线</a>
   <a class="pager-link" href="/literature/lit-01-xianqin-myth">上一节点：先秦神话与《诗经》</a>

@@ -34,6 +34,16 @@ outline: [2, 3]
 - 章回体结构
 - 世情小说高峰
 
+## 故事馆 · 读故事版
+
+读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
+
+- [草船借箭](https://ciju.diuci.com/gushi/cao-chuan-jie-jian/)：三天造出十万支箭，诸葛亮却只准备了二十只船和一千多个草把——他要向谁“借”箭？
+- [美猴王出世](https://ciju.diuci.com/gushi/mei-hou-wang-chu-shi/)：花果山顶的一块仙石忽然裂开，产下一颗石卵，见风化作一只石猴。他是谁？
+
+[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
+
 <div class="xue-pager">
   <a class="pager-link" href="/literature/">← 返回文学史时间线</a>
   <a class="pager-link" href="/literature/lit-21-yuanqu">上一节点：元曲与关汉卿、马致远</a>

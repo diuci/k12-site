@@ -34,6 +34,15 @@ outline: [2, 3]
 
 > 鞠躬尽瘁，死而后已。
 
+
+## 故事馆 · 读故事版
+
+读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
+
+- [草船借箭](https://ciju.diuci.com/gushi/cao-chuan-jie-jian/)：三天造出十万支箭，诸葛亮却只准备了二十只船和一千多个草把——他要向谁“借”箭？
+
+[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
 <div class="xue-pager">
   <a class="pager-link" href="/classics/">← 返回名著导读</a>
   <a class="pager-link" href="/classics/classic-shuihuzhuan">上一部：水浒传</a>

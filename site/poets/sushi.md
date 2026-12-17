@@ -43,6 +43,15 @@ description: 苏轼（宋·1037—1101）小传：东坡居士，风格特点、
 <a class="works-item" href="/poems/高中/必修上册/赤壁赋"><strong>赤壁赋</strong><span>苏轼 · 宋 · 高中</span></a>
 </div>
 
+
+## 故事馆 · 读故事版
+
+这位作者的诗文也留下了下面的成语故事，可以到故事馆读白话版、看原文出处和小问答：
+
+- [胸有成竹](https://ciju.diuci.com/gushi/xiong-you-cheng-zhu/)：画家动笔之前，心里为什么先要有一竿完整的竹子？（核心成语：胸有成竹）
+
+[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
 <div class="people-nav"><a href="/poets/">← 全部诗人小传</a> <a href="/cipai/">词牌格律 →</a></div>
 
 <p class="muted">小传与风格说明为本站原创整理，依据公版文学史常识；作品原文、注释与出处核对以各篇页面为准。</p>

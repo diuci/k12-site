@@ -34,6 +34,15 @@ outline: [2, 3]
 
 > 皇帝轮流做，明年到我家。
 
+
+## 故事馆 · 读故事版
+
+读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
+
+- [美猴王出世](https://ciju.diuci.com/gushi/mei-hou-wang-chu-shi/)：花果山顶的一块仙石忽然裂开，产下一颗石卵，见风化作一只石猴。他是谁？
+
+[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+
 <div class="xue-pager">
   <a class="pager-link" href="/classics/">← 返回名著导读</a>
   <a class="pager-link" href="/classics/classic-tangshi">上一部：唐诗三百首</a>
