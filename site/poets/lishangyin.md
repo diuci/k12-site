@@ -38,11 +38,14 @@ description: 李商隐（唐·813—858）小传：玉溪生，风格特点、�
 <a class="works-item" href="/poems/课外/唐诗/无题四首 一"><strong>无题四首 一</strong><span>李商隐 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/无题四首 二"><strong>无题四首 二</strong><span>李商隐 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/春雨"><strong>春雨</strong><span>李商隐 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/涙·永巷长年怨绮"><strong>涙·永巷长年怨绮</strong><span>李商隐 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/瑶池"><strong>瑶池</strong><span>李商隐 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/筹笔驿"><strong>筹笔驿</strong><span>李商隐 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/落花"><strong>落花</strong><span>李商隐 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/蝉"><strong>蝉</strong><span>李商隐 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/访白云山人·瀑近悬崖屋"><strong>访白云山人·瀑近悬崖屋</strong><span>李商隐 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/隋宫"><strong>隋宫</strong><span>李商隐 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/韈·尝闻宓妃韈"><strong>韈·尝闻宓妃韈</strong><span>李商隐 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/韩碑"><strong>韩碑</strong><span>李商隐 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/高中/选择性必修中册/锦瑟"><strong>锦瑟</strong><span>李商隐 · 唐 · 高中</span></a>
 </div>

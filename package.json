@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "sync:core": "node ../diuci-core/tools/sync.mjs --target .",
-    "prebuild": "python tools/build-site.py && python tools/build-people.py && python tools/build-culture.py",
+    "prebuild": "python tools/build-site.py && python tools/build-people.py && python tools/build-culture.py && python tools/build-expansion.py",
     "dev": "npm run prebuild && vitepress dev site",
     "build": "vitepress build site && node tools/finalize-404.mjs",
     "preview": "vitepress preview site",

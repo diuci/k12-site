@@ -65,10 +65,10 @@ def build_poets():
     out = SITE / "poets"
     out.mkdir(parents=True, exist_ok=True)
     by_author = works_by_author()
-    L = ["---", "title: 诗人小传", "description: 李白、杜甫、王维、苏轼、李清照等 20 位诗人的原创小传、风格特点、名句与本站收录作品入口。", "---", ""]
+    L = ["---", "title: 诗人小传", "description: 李白、杜甫、王维、苏轼、李清照等 40 位诗人的原创小传、风格特点、名句与本站收录作品入口。", "---", ""]
     L.append("# 诗人小传")
     L.append("")
-    L.append("读诗先识人。这里收录 20 位同学们最常遇到的古代诗人：每人一篇小传，说清生平脉络、风格特点与代表名句，并汇总本站已收录的作品，读完小传可直接进入原诗。")
+    L.append("读诗先识人。这里收录 40 位同学们最常遇到的古代诗人：每人一篇小传，说清生平脉络、风格特点与代表名句，并汇总本站已收录的作品，读完小传可直接进入原诗。")
     L.append("")
     L.append("<div class=\"people-grid\">")
     for p in POETS:
@@ -113,10 +113,10 @@ def build_cipai():
     out = SITE / "cipai"
     out.mkdir(parents=True, exist_ok=True)
     by_slug = works_by_cipai()
-    L = ["---", "title: 词牌格律", "description: 忆江南、如梦令、浣溪沙、水调歌头、念奴娇等 50 个常用词牌的字数、别名、经典例词、名句与本站词作入口。", "---", ""]
+    L = ["---", "title: 词牌格律", "description: 忆江南、如梦令、浣溪沙、水调歌头、念奴娇等 100 个常用词牌的字数、别名、经典例词、名句与本站词作入口。", "---", ""]
     L.append("# 词牌格律")
     L.append("")
-    L.append("词牌是词的曲调名称，也规定了字数、句式和用韵的大致框架。这里整理 50 个最常用的词牌：每条给出字数、别名、代表例词和经典名句，并附上本站已收录的同词牌作品，方便背词、填词时对照。")
+    L.append("词牌是词的曲调名称，也规定了字数、句式和用韵的大致框架。这里整理 100 个最常用的词牌：每条给出字数、别名、代表例词和经典名句，并附上本站已收录的同词牌作品，方便背词、填词时对照。")
     L.append("")
     L.append("<div class=\"people-grid cipai-grid\">")
     for name, slug, chars, alias, work, quote, intro in CIPAI:

@@ -26,8 +26,10 @@ description: 李清照（宋·1084—约1155）小传：易安居士，风格特
 <a class="works-item" href="/poems/初中/八年级上册课外诵读/渔家傲"><strong>渔家傲</strong><span>李清照 · 宋 · 初中</span></a>
 <a class="works-item" href="/poems/小学/四年级上册/夏日绝句"><strong>夏日绝句</strong><span>李清照 · 宋 · 小学</span></a>
 <a class="works-item" href="/poems/课外/宋词/一剪梅·红藕香残玉簟秋"><strong>一剪梅·红藕香残玉簟秋</strong><span>李清照 · 宋 · 课外</span></a>
+<a class="works-item" href="/poems/课外/宋词/凤凰台上忆吹箫·香冷金猊"><strong>凤凰台上忆吹箫·香冷金猊</strong><span>李清照 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/武陵春·风住尘香花已尽"><strong>武陵春·风住尘香花已尽</strong><span>李清照 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/点绛唇·蹴罢秋千"><strong>点绛唇·蹴罢秋千</strong><span>李清照 · 宋 · 课外</span></a>
+<a class="works-item" href="/poems/课外/宋词/醉花阴·薄雾浓云愁永"><strong>醉花阴·薄雾浓云愁永</strong><span>李清照 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/醉花阴·薄雾浓云愁永昼"><strong>醉花阴·薄雾浓云愁永昼</strong><span>李清照 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/高中/必修上册/声声慢"><strong>声声慢</strong><span>李清照 · 宋 · 高中</span></a>
 </div>

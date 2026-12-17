@@ -23,6 +23,7 @@ description: 刘长卿（唐·约726—约789）小传：五言长城，风格�
 
 <div class="works-list">
 <a class="works-item" href="/poems/初中/九年级上册课外诵读/长沙过贾谊宅"><strong>长沙过贾谊宅</strong><span>刘长卿 · 唐 · 初中</span></a>
+<a class="works-item" href="/poems/课外/唐诗/从军六首·其六·草枯秋塞上"><strong>从军六首·其六·草枯秋塞上</strong><span>刘长卿 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/听弹琴"><strong>听弹琴</strong><span>刘长卿 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/寻南溪常山道人隐居"><strong>寻南溪常山道人隐居</strong><span>刘长卿 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/新年作"><strong>新年作</strong><span>刘长卿 · 唐 · 课外</span></a>

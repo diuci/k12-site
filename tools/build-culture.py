@@ -72,11 +72,11 @@ def build_wenhua():
     out.mkdir(parents=True, exist_ok=True)
     L = fm("文化常识", "中国传统节日 12、十二生肖 12、古代常识 50：称谓礼俗、科举教育、天文历法、地理区划与器物生活。")
     L += ["# 文化常识", "",
-          "读古诗文，离不开传统节日、生肖与古代制度名物这些背景知识。本栏目分三类整理：<strong>传统节日</strong>讲节令习俗与相关诗词，<strong>十二生肖</strong>介绍地支、寓意与成语，<strong>古代常识</strong>按称谓礼俗、科举教育、天文历法、地理区划、器物生活五组各收 10 条。", "",
+          "读古诗文，离不开传统节日、生肖与古代制度名物这些背景知识。本栏目分三类整理：<strong>传统节日</strong>讲节令习俗与相关诗词，<strong>十二生肖</strong>介绍地支、寓意与成语，<strong>古代常识</strong>按称谓礼俗、科举教育、天文历法、地理区划、器物生活五组各收 30 条。", "",
           "<div class=\"people-grid\">",
           "  <a class=\"person-card\" href=\"/wenhua/jieri/\"><strong>传统节日</strong><span>12 个主要节日 · 时间、别名、习俗与诗词</span><em>腊八到除夕，一年节令</em></a>",
           "  <a class=\"person-card\" href=\"/wenhua/shengxiao/\"><strong>十二生肖</strong><span>子鼠丑牛到亥猪 · 地支、寓意与成语</span><em>12 条</em></a>",
-          "  <a class=\"person-card\" href=\"/wenhua/changshi/\"><strong>古代常识 50 条</strong><span>称谓礼俗 · 科举教育 · 天文历法 · 地理区划 · 器物生活</span><em>5 类 × 10 条</em></a>",
+          "  <a class=\"person-card\" href=\"/wenhua/changshi/\"><strong>古代常识 150 条</strong><span>称谓礼俗 · 科举教育 · 天文历法 · 地理区划 · 器物生活</span><em>5 类 × 30 条</em></a>",
           "</div>", "", "<p class=\"muted\">本栏目文字为本站据公版文化常识原创整理；所引诗词均为公有领域古典作品。</p>", ""]
     (out / "index.md").write_text("\n".join(L), encoding="utf-8")
 
@@ -112,7 +112,7 @@ def build_wenhua():
     for i, z in enumerate(zod):
         L.append("  <a class=\"person-card\" href=\"/wenhua/shengxiao/%s\"><strong>%s</strong><span>地支「%s」· 第 %d 位</span><em>%s</em></a>" % (
             ZODIAC_SLUGS[i], esc(z["name"]), esc(z["branch"]), z["order"], esc(z["idiom"])))
-    L += ["</div>", "", "<div class=\"people-nav\"><a href=\"/wenhua/\">← 文化常识</a> <a href=\"/wenhua/changshi/\">古代常识 50 →</a></div>", ""]
+    L += ["</div>", "", "<div class=\"people-nav\"><a href=\"/wenhua/\">← 文化常识</a> <a href=\"/wenhua/changshi/\">古代常识 150 →</a></div>", ""]
     (d / "index.md").write_text("\n".join(L), encoding="utf-8")
     for i, z in enumerate(zod):
         slug = ZODIAC_SLUGS[i]; prev = zod[(i - 1) % len(zod)]; pslug = ZODIAC_SLUGS[(i - 1) % len(zod)]
@@ -133,8 +133,8 @@ def build_wenhua():
     for c in common:
         if c["cat"] not in cats:
             cats.append(c["cat"])
-    L = fm("古代常识 50 条", "称谓礼俗、科举教育、天文历法、地理区划、器物生活五类共 50 条古代文化常识，逐条解释并附关联提示。")
-    L += ["# 古代常识 50 条", "", "读古诗文常遇到的制度、名物与典故，这里按五类各收 10 条，每条一段简明解释。可以按分类顺序读，也可以遇到不懂的词语时回来查。"]
+    L = fm("古代常识 150 条", "称谓礼俗、科举教育、天文历法、地理区划、器物生活五类共 150 条古代文化常识，逐条解释并附关联提示。")
+    L += ["# 古代常识 150 条", "", "读古诗文常遇到的制度、名物与典故，这里按五类各收 30 条，每条一段简明解释。可以按分类顺序读，也可以遇到不懂的词语时回来查。"]
     for cat in cats:
         L += ["", "## %s" % cat, "", "<div class=\"people-grid\">"]
         for i, c in enumerate(common):

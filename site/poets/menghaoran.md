@@ -34,6 +34,7 @@ description: 孟浩然（唐·689—740）小传：孟襄阳，风格特点、�
 <a class="works-item" href="/poems/课外/唐诗/岁暮归南山"><strong>岁暮归南山</strong><span>孟浩然 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/岁除夜有怀"><strong>岁除夜有怀</strong><span>孟浩然 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/早寒江上有怀"><strong>早寒江上有怀</strong><span>孟浩然 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/晚春题远上人南亭·给园支遁隐"><strong>晚春题远上人南亭·给园支遁隐</strong><span>孟浩然 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/清明日宴梅道士房"><strong>清明日宴梅道士房</strong><span>孟浩然 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/留别王侍御维"><strong>留别王侍御维</strong><span>孟浩然 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/秋登兰山寄张五"><strong>秋登兰山寄张五</strong><span>孟浩然 · 唐 · 课外</span></a>

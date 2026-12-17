@@ -22,4 +22,4 @@ description: 十二生肖的地支、排序、文化寓意与相关成语：子�
   <a class="person-card" href="/wenhua/shengxiao/zhu"><strong>猪</strong><span>地支「亥」· 第 12 位</span><em>肥猪拱门</em></a>
 </div>
 
-<div class="people-nav"><a href="/wenhua/">← 文化常识</a> <a href="/wenhua/changshi/">古代常识 50 →</a></div>
+<div class="people-nav"><a href="/wenhua/">← 文化常识</a> <a href="/wenhua/changshi/">古代常识 150 →</a></div>

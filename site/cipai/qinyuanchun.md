@@ -18,7 +18,9 @@ description: 词牌沁园春：114字，别名寿星明、洞庭春色；经典�
 
 ## 本站收录词作
 
-<p class="muted">本站暂未收录与该条直接对应的篇目，可从诗文总目录按主题检索。</p>
+<div class="works-list">
+<a class="works-item" href="/poems/课外/宋词/沁园春·尽为春愁"><strong>沁园春·尽为春愁</strong><span>方岳 · 宋 · 课外</span></a>
+</div>
 
 <div class="people-nav"><a href="/cipai/">← 全部词牌</a> <a href="/poets/">诗人小传 →</a></div>
 

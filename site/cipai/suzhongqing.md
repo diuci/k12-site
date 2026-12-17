@@ -20,6 +20,7 @@ description: 词牌诉衷情：44字，别名桃花水、步花间；经典例�
 
 <div class="works-list">
 <a class="works-item" href="/poems/课外/宋词/诉衷情·当年万里觅封侯"><strong>诉衷情·当年万里觅封侯</strong><span>陆游 · 宋 · 课外</span></a>
+<a class="works-item" href="/poems/课外/宋词/诉衷情·清晨帘幕卷轻"><strong>诉衷情·清晨帘幕卷轻</strong><span>欧阳修 · 宋 · 课外</span></a>
 </div>
 
 <div class="people-nav"><a href="/cipai/">← 全部词牌</a> <a href="/poets/">诗人小传 →</a></div>

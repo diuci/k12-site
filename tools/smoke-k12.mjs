@@ -93,7 +93,7 @@ try {
     chips: document.querySelectorAll('#rhetoric-chips .chip').length,
     links: [...document.querySelectorAll('.rhetoric-card')].every(a => a.getAttribute('href')?.startsWith('/rhetoric/'))
   }))
-  if (rh.cards !== 30) problems.push(`修辞列表卡片 ${rh.cards} 张（应为 30）`)
+  if (rh.cards !== 45) problems.push(`修辞列表卡片 ${rh.cards} 张（应为 45）`)
   if (rh.chips < 4) problems.push('修辞列表缺少学段筛选')
   if (!rh.links) problems.push('修辞卡片链接不是详情页')
   await p2.click('#rhetoric-chips .chip[data-stage="小学"]')
@@ -120,7 +120,7 @@ try {
     sections: document.querySelectorAll('.mj-section').length,
     bad: [...document.querySelectorAll('.mj-item')].filter(a => !/^\/poems\//.test(a.getAttribute('href') || '')).length
   }))
-  if (mj.items !== 300) problems.push(`名句主题页 ${mj.items} 句（应为 300）`)
+  if (mj.items !== 555) problems.push(`名句主题页 ${mj.items} 句（应为 555）`)
   if (mj.sections !== 12) problems.push(`名句主题页 ${mj.sections} 个主题（应为 12）`)
   if (mj.bad) problems.push(`名句主题页有 ${mj.bad} 条链接没有指向原诗`)
   await p2.goto(`http://127.0.0.1:${port}/zitie.html`, { waitUntil: 'networkidle0' })

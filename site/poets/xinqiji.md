@@ -29,6 +29,8 @@ description: 辛弃疾（宋·1140—1207）小传：稼轩，风格特点、代
 <a class="works-item" href="/poems/小学/六年级上册/西江月"><strong>西江月</strong><span>辛弃疾 · 宋 · 小学</span></a>
 <a class="works-item" href="/poems/课外/宋词/太常引·建康中秋夜为吕叔潜赋"><strong>太常引·建康中秋夜为吕叔潜赋</strong><span>辛弃疾 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/摸鱼儿·更能消几番风雨"><strong>摸鱼儿·更能消几番风雨</strong><span>辛弃疾 · 宋 · 课外</span></a>
+<a class="works-item" href="/poems/课外/宋词/木兰花慢·老来情味减"><strong>木兰花慢·老来情味减</strong><span>辛弃疾 · 宋 · 课外</span></a>
+<a class="works-item" href="/poems/课外/宋词/祝英台令·宝钗分"><strong>祝英台令·宝钗分</strong><span>辛弃疾 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/鹧鸪天·送人"><strong>鹧鸪天·送人</strong><span>辛弃疾 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/高中/必修上册/永遇乐·京口北固亭怀古"><strong>永遇乐·京口北固亭怀古</strong><span>辛弃疾 · 宋 · 高中</span></a>
 <a class="works-item" href="/poems/高中/必修上册/菩萨蛮·书江西造口壁"><strong>菩萨蛮·书江西造口壁</strong><span>辛弃疾 · 宋 · 高中</span></a>

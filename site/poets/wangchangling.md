@@ -26,14 +26,24 @@ description: 王昌龄（唐·698—757）小传：七绝圣手，风格特点�
 <a class="works-item" href="/poems/小学/四年级上册/出塞"><strong>出塞</strong><span>王昌龄 · 唐 · 小学</span></a>
 <a class="works-item" href="/poems/小学/四年级下册/芙蓉楼送辛渐"><strong>芙蓉楼送辛渐</strong><span>王昌龄 · 唐 · 小学</span></a>
 <a class="works-item" href="/poems/小学/五年级下册/从军行"><strong>从军行</strong><span>王昌龄 · 唐 · 小学</span></a>
+<a class="works-item" href="/poems/课外/唐诗/击磬老人·双峰褐衣久"><strong>击磬老人·双峰褐衣久</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/别李浦之京·故园今在灞陵"><strong>别李浦之京·故园今在灞陵</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/别皇甫五·溆浦潭阳隔楚"><strong>别皇甫五·溆浦潭阳隔楚</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/同从弟销南斋玩月忆山阴崔少府"><strong>同从弟销南斋玩月忆山阴崔少府</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/塞下曲·饮马渡秋水"><strong>塞下曲·饮马渡秋水</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/塞下曲四首 一"><strong>塞下曲四首 一</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/大梁途中作·怏怏步长道"><strong>大梁途中作·怏怏步长道</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/春宫曲"><strong>春宫曲</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/朝来曲·月昃鸣珂动"><strong>朝来曲·月昃鸣珂动</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/琴·孤桐秘虚鸣"><strong>琴·孤桐秘虚鸣</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/答武陵田太守·仗劒行千里"><strong>答武陵田太守·仗劒行千里</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/芙蓉楼送辛渐二首 一"><strong>芙蓉楼送辛渐二首 一</strong><span>王昌龄 · 唐 · 课外</span></a>
-<a class="works-item" href="/poems/课外/唐诗/送柴侍御"><strong>送柴侍御</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/赠宇文中丞·仆本濩落人"><strong>赠宇文中丞·仆本濩落人</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/送胡大·荆门不堪别"><strong>送胡大·荆门不堪别</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/途中作·游人愁岁晏"><strong>途中作·游人愁岁晏</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/长信怨 二"><strong>长信怨 二</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/闺怨"><strong>闺怨</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/青楼怨·香帏风动花入"><strong>青楼怨·香帏风动花入</strong><span>王昌龄 · 唐 · 课外</span></a>
 </div>
 
 <div class="people-nav"><a href="/poets/">← 全部诗人小传</a> <a href="/cipai/">词牌格律 →</a></div>

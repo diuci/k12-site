@@ -88,26 +88,26 @@ for (const [file, needle] of [['zibian/xj-01.html', '辨析'], ['zibian/dy-01.ht
 }
 const wyIndex = fs.existsSync(path.join(DIST, 'wenyan/index.html')) ? fs.readFileSync(path.join(DIST, 'wenyan/index.html'), 'utf8') : ''
 const wyItems = (wyIndex.match(/href="\/wenyan\/wy-/g) || []).length
-if (wyItems !== 100) problems.push(`文言词语列表为 ${wyItems} 条（应为 100）`)
+if (wyItems !== 300) problems.push(`文言词语列表为 ${wyItems} 条（应为 300）`)
 const grIndex = fs.existsSync(path.join(DIST, 'grammar/index.html')) ? fs.readFileSync(path.join(DIST, 'grammar/index.html'), 'utf8') : ''
 const grItems = (grIndex.match(/href="\/grammar\/gr-/g) || []).length
-if (grItems !== 20) problems.push(`语言知识卡列表为 ${grItems} 张（应为 20）`)
+if (grItems !== 70) problems.push(`语言知识卡列表为 ${grItems} 张（应为 70）`)
 for (const [file, needle] of [['wenyan/wy-xu-01.html', '释义'], ['grammar/gr-yu-01.html', '要点']]) {
   const full = path.join(DIST, file)
   if (!fs.existsSync(full) || !fs.readFileSync(full, 'utf8').includes(needle)) problems.push(`详情页缺失或内容不对：${file}`)
 }
-if (countOf('课外') !== 487) problems.push(`目录课外名篇为 ${countOf('课外')} 篇（应为 487）`)
+if (countOf('课外') !== 887) problems.push(`目录课外名篇为 ${countOf('课外')} 篇（应为 887）`)
 if (!sitemap.includes(encodeURIComponent('课外'))) problems.push('sitemap 缺少课外名篇')
 if (home.includes('{{')) problems.push('首页仍有未替换的模板占位符')
 const rhetoricIndex = fs.existsSync(path.join(DIST, 'rhetoric/index.html')) ? fs.readFileSync(path.join(DIST, 'rhetoric/index.html'), 'utf8') : ''
 const rhetoricCards = (rhetoricIndex.match(/class="card rhetoric-card"/g) || []).length
-if (rhetoricCards !== 30) problems.push(`修辞卡片列表为 ${rhetoricCards} 张（应为 30）`)
+if (rhetoricCards !== 45) problems.push(`修辞卡片列表为 ${rhetoricCards} 张（应为 45）`)
 const shenglvIndex = fs.existsSync(path.join(DIST, 'shenglv/index.html')) ? fs.readFileSync(path.join(DIST, 'shenglv/index.html'), 'utf8') : ''
 const shenglvCards = (shenglvIndex.match(/class="card sgl-card"/g) || []).length
 if (shenglvCards !== 30) problems.push(`声律启蒙列表为 ${shenglvCards} 篇（应为 30）`)
 const mingjuHtml = fs.existsSync(path.join(DIST, 'mingju.html')) ? fs.readFileSync(path.join(DIST, 'mingju.html'), 'utf8') : ''
 const mingjuItems = (mingjuHtml.match(/class="mj-item"/g) || []).length
-if (mingjuItems !== 300) problems.push(`名句主题页为 ${mingjuItems} 句（应为 300）`)
+if (mingjuItems !== 555) problems.push(`名句主题页为 ${mingjuItems} 句（应为 555）`)
 if ((mingjuHtml.match(/href="#top"/g) || []).length && !mingjuHtml.includes('id="top"')) problems.push('名句主题页有「回到主题」链接但缺少 id="top" 锚点')
 const ztHtml = fs.existsSync(path.join(DIST, 'zitie.html')) ? fs.readFileSync(path.join(DIST, 'zitie.html'), 'utf8') : ''
 if (!ztHtml.includes('zitie-sheet') || !ztHtml.includes('zt-text')) problems.push('田字格页缺少字帖/输入控件')

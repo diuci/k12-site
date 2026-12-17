@@ -19,6 +19,7 @@ description: 词牌醉花阴：52字，别名九日、重九；经典例词李�
 ## 本站收录词作
 
 <div class="works-list">
+<a class="works-item" href="/poems/课外/宋词/醉花阴·薄雾浓云愁永"><strong>醉花阴·薄雾浓云愁永</strong><span>李清照 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/醉花阴·薄雾浓云愁永昼"><strong>醉花阴·薄雾浓云愁永昼</strong><span>李清照 · 宋 · 课外</span></a>
 </div>
 

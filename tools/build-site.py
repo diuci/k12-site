@@ -1193,18 +1193,18 @@ def _poem_link_from_path(p):
 
 
 def render_wenyan_list(items):
-    cats = ['虚词', '实词', '古今异义']
+    cats = ['虚词', '实词', '古今异义', '词类活用', '特殊句式', '断句翻译', '文化名物']
     L = ['---', 'title: 文言词语',
-         'description: 虚词、实词、古今异义共 %d 条文言词语，释义、例句、辨析齐全，例句全部出自站内古诗文。' % len(items),
+         'description: 虚词、实词、古今异义、词类活用、特殊句式、断句翻译、文化名物共 %d 条文言词语，释义、例句、辨析齐全，例句全部出自站内古诗文。' % len(items),
          '---', '']
     L.append('<div class="hero vol-hero xue-hero">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">文言词语</span></nav>')
-    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 文言字词 · 虚词 · 实词 · 古今异义</span>')
+    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 文言字词 · 虚词 · 实词 · 古今异义 · 词类活用 · 特殊句式</span>')
     L.append('    <h1>文言词语</h1>')
     counts = {c: sum(1 for x in items if x.get('category') == c) for c in cats}
-    L.append('    <p class="hero-sub">虚词 <b>%d</b> 条、实词 <b>%d</b> 条、古今异义 <b>%d</b> 条，共 <b>%d</b> 条。每条配释义、例句与辨析，例句全部取自站内篇目，点原篇可回读。</p>'
-             % (counts['虚词'], counts['实词'], counts['古今异义'], len(items)))
+    L.append('    <p class="hero-sub">虚词 <b>%d</b> 条、实词 <b>%d</b> 条、古今异义 <b>%d</b> 条、词类活用 <b>%d</b> 条、特殊句式 <b>%d</b> 条、断句翻译 <b>%d</b> 条、文化名物 <b>%d</b> 条，共 <b>%d</b> 条。每条配释义、例句与辨析，例句全部取自站内篇目，点原篇可回读。</p>'
+             % (counts['虚词'], counts['实词'], counts['古今异义'], counts['词类活用'], counts['特殊句式'], counts['断句翻译'], counts['文化名物'], len(items)))
     L.append('    <div class="mj-nav">')
     for c in cats:
         if counts[c]:

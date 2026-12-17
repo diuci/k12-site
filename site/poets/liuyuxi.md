@@ -28,10 +28,13 @@ description: 刘禹锡（唐·772—842）小传：诗豪，风格特点、代�
 <a class="works-item" href="/poems/小学/三年级上册/望洞庭"><strong>望洞庭</strong><span>刘禹锡 · 唐 · 小学</span></a>
 <a class="works-item" href="/poems/小学/六年级上册/浪淘沙"><strong>浪淘沙</strong><span>刘禹锡 · 唐 · 小学</span></a>
 <a class="works-item" href="/poems/课外/唐诗/乌衣巷"><strong>乌衣巷</strong><span>刘禹锡 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/乐天寄重和晚达冬青一篇因成再答·风云变化饶年"><strong>乐天寄重和晚达冬青一篇因成再答·风云变化饶年</strong><span>刘禹锡 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/南中书来·君书问风俗"><strong>南中书来·君书问风俗</strong><span>刘禹锡 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/和乐天春词"><strong>和乐天春词</strong><span>刘禹锡 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/竹枝词二首·其一"><strong>竹枝词二首·其一</strong><span>刘禹锡 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/蜀先主庙"><strong>蜀先主庙</strong><span>刘禹锡 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/西塞山怀古"><strong>西塞山怀古</strong><span>刘禹锡 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/阿娇怨·望见葳蕤举翠"><strong>阿娇怨·望见葳蕤举翠</strong><span>刘禹锡 · 唐 · 课外</span></a>
 </div>
 
 <div class="people-nav"><a href="/poets/">← 全部诗人小传</a> <a href="/cipai/">词牌格律 →</a></div>

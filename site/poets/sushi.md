@@ -35,6 +35,7 @@ description: 苏轼（宋·1037—1101）小传：东坡居士，风格特点、
 <a class="works-item" href="/poems/课外/宋词/临江仙·夜饮东坡醒复醉"><strong>临江仙·夜饮东坡醒复醉</strong><span>苏轼 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/定风波·莫听穿林打叶声"><strong>定风波·莫听穿林打叶声</strong><span>苏轼 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/望江南·超然台作"><strong>望江南·超然台作</strong><span>苏轼 · 宋 · 课外</span></a>
+<a class="works-item" href="/poems/课外/宋词/江神子"><strong>江神子</strong><span>苏轼 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/蝶恋花·春景"><strong>蝶恋花·春景</strong><span>苏轼 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/高中/必修上册/念奴娇·赤壁怀古"><strong>念奴娇·赤壁怀古</strong><span>苏轼 · 宋 · 高中</span></a>
 <a class="works-item" href="/poems/高中/选择性必修上册/江城子"><strong>江城子</strong><span>苏轼 · 宋 · 高中</span></a>

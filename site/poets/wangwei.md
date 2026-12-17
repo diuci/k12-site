@@ -30,8 +30,10 @@ description: 王维（唐·701—761）小传：诗佛，风格特点、代表�
 <a class="works-item" href="/poems/小学/五年级上册/山居秋暝"><strong>山居秋暝</strong><span>王维 · 唐 · 小学</span></a>
 <a class="works-item" href="/poems/小学/五年级下册/鸟鸣涧"><strong>鸟鸣涧</strong><span>王维 · 唐 · 小学</span></a>
 <a class="works-item" href="/poems/小学/六年级下册/送元二使安西"><strong>送元二使安西</strong><span>王维 · 唐 · 小学</span></a>
+<a class="works-item" href="/poems/课外/唐诗/上张令公·珥笔趋丹陛"><strong>上张令公·珥笔趋丹陛</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/和贾舍人早朝大明宫之作"><strong>和贾舍人早朝大明宫之作</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制"><strong>奉和圣制从蓬莱向兴庆阁道中留春雨中春望之作应制</strong><span>王维 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/寄崇梵僧·崇梵僧"><strong>寄崇梵僧·崇梵僧</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/少年行四首·其一"><strong>少年行四首·其一</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/归嵩山作"><strong>归嵩山作</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/杂诗三首 二"><strong>杂诗三首 二</strong><span>王维 · 唐 · 课外</span></a>
@@ -42,18 +44,23 @@ description: 王维（唐·701—761）小传：诗佛，风格特点、代表�
 <a class="works-item" href="/poems/课外/唐诗/渭城曲"><strong>渭城曲</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/渭川田家"><strong>渭川田家</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/田园乐七首·其六"><strong>田园乐七首·其六</strong><span>王维 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/登河北城楼作·井邑傅岩上"><strong>登河北城楼作·井邑傅岩上</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/积雨辋川庄作"><strong>积雨辋川庄作</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/终南别业"><strong>终南别业</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/终南山"><strong>终南山</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/老将行"><strong>老将行</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/西施咏"><strong>西施咏</strong><span>王维 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/观猎·风劲角弓鸣"><strong>观猎·风劲角弓鸣</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/辋川闲居赠裴秀才迪"><strong>辋川闲居赠裴秀才迪</strong><span>王维 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/辋川集 白石滩·清浅白石滩"><strong>辋川集 白石滩·清浅白石滩</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/过香积寺"><strong>过香积寺</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/送别"><strong>送别</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/送梓州李使君"><strong>送梓州李使君</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/送綦毋潜落第还乡"><strong>送綦毋潜落第还乡</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/酬张少府"><strong>酬张少府</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/酬郭给事"><strong>酬郭给事</strong><span>王维 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/阙题二首·其一·荆溪白石出"><strong>阙题二首·其一·荆溪白石出</strong><span>王维 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/阙题二首·其二·相看不忍发"><strong>阙题二首·其二·相看不忍发</strong><span>王维 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/青溪"><strong>青溪</strong><span>王维 · 唐 · 课外</span></a>
 </div>
 

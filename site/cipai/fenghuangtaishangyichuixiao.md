@@ -18,7 +18,9 @@ description: 词牌凤凰台上忆吹箫：95字，别名忆吹箫；经典例�
 
 ## 本站收录词作
 
-<p class="muted">本站暂未收录与该条直接对应的篇目，可从诗文总目录按主题检索。</p>
+<div class="works-list">
+<a class="works-item" href="/poems/课外/宋词/凤凰台上忆吹箫·香冷金猊"><strong>凤凰台上忆吹箫·香冷金猊</strong><span>李清照 · 宋 · 课外</span></a>
+</div>
 
 <div class="people-nav"><a href="/cipai/">← 全部词牌</a> <a href="/poets/">诗人小传 →</a></div>
 

@@ -18,7 +18,9 @@ description: 词牌眼儿媚：48字，别名秋波媚、小阑干；经典例�
 
 ## 本站收录词作
 
-<p class="muted">本站暂未收录与该条直接对应的篇目，可从诗文总目录按主题检索。</p>
+<div class="works-list">
+<a class="works-item" href="/poems/课外/宋词/眼儿媚·酣酣日脚紫烟"><strong>眼儿媚·酣酣日脚紫烟</strong><span>范成大 · 宋 · 课外</span></a>
+</div>
 
 <div class="people-nav"><a href="/cipai/">← 全部词牌</a> <a href="/poets/">诗人小传 →</a></div>
 

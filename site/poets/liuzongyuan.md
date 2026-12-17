@@ -28,6 +28,17 @@ description: 柳宗元（唐·773—819）小传：河东先生，风格特点�
 <a class="works-item" href="/poems/课外/唐诗/渔翁"><strong>渔翁</strong><span>柳宗元 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/溪居"><strong>溪居</strong><span>柳宗元 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/登柳州城楼寄漳汀封连四州"><strong>登柳州城楼寄漳汀封连四州</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其一·皇耆其武"><strong>皇武·其一·皇耆其武</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其七·进次于郾"><strong>皇武·其七·进次于郾</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其三·度拜稽首"><strong>皇武·其三·度拜稽首</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其九·载辟载袚"><strong>皇武·其九·载辟载袚</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其二·皇咨于度"><strong>皇武·其二·皇咨于度</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其五·既涉于浐"><strong>皇武·其五·既涉于浐</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其八·王旅浑浑"><strong>皇武·其八·王旅浑浑</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其六·我斾我旗"><strong>皇武·其六·我斾我旗</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其十·皇曰来归"><strong>皇武·其十·皇曰来归</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其十一·淮夷既平"><strong>皇武·其十一·淮夷既平</strong><span>柳宗元 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/皇武·其四·度拜稽首"><strong>皇武·其四·度拜稽首</strong><span>柳宗元 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/高中/选择性必修下册/种树郭橐驼传"><strong>种树郭橐驼传</strong><span>柳宗元 · 唐 · 高中</span></a>
 </div>
 

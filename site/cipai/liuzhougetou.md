@@ -18,7 +18,9 @@ description: 词牌六州歌头：143字，别名六州；经典例词贺铸《�
 
 ## 本站收录词作
 
-<p class="muted">本站暂未收录与该条直接对应的篇目，可从诗文总目录按主题检索。</p>
+<div class="works-list">
+<a class="works-item" href="/poems/课外/宋词/六州歌头·长怀望断"><strong>六州歌头·长怀望断</strong><span>张孝祥 · 宋 · 课外</span></a>
+</div>
 
 <div class="people-nav"><a href="/cipai/">← 全部词牌</a> <a href="/poets/">诗人小传 →</a></div>
 

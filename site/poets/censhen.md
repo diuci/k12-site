@@ -29,9 +29,11 @@ description: 岑参（唐·715—770）小传：边塞诗人，风格特点、�
 <a class="works-item" href="/poems/课外/唐诗/奉和中书舍人贾至早朝大明宫"><strong>奉和中书舍人贾至早朝大明宫</strong><span>岑参 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/寄左省杜拾遗"><strong>寄左省杜拾遗</strong><span>岑参 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/山房春事二首·其二"><strong>山房春事二首·其二</strong><span>岑参 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/戏题关门·来亦一布衣"><strong>戏题关门·来亦一布衣</strong><span>岑参 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/碛中作"><strong>碛中作</strong><span>岑参 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/走马川行奉送出师西征"><strong>走马川行奉送出师西征</strong><span>岑参 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/轮台歌奉送封大夫出师西征"><strong>轮台歌奉送封大夫出师西征</strong><span>岑参 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/题三会寺苍颉造字台·野寺荒台晚"><strong>题三会寺苍颉造字台·野寺荒台晚</strong><span>岑参 · 唐 · 课外</span></a>
 </div>
 
 <div class="people-nav"><a href="/poets/">← 全部诗人小传</a> <a href="/cipai/">词牌格律 →</a></div>

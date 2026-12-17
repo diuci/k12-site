@@ -25,9 +25,11 @@ description: 欧阳修（宋·1007—1072）小传：醉翁，风格特点、代
 <a class="works-item" href="/poems/初中/七年级下册/卖油翁"><strong>卖油翁</strong><span>欧阳修 · 宋 · 初中</span></a>
 <a class="works-item" href="/poems/初中/八年级上册课外诵读/采桑子"><strong>采桑子</strong><span>欧阳修 · 宋 · 初中</span></a>
 <a class="works-item" href="/poems/初中/九年级上册/醉翁亭记"><strong>醉翁亭记</strong><span>欧阳修 · 宋 · 初中</span></a>
+<a class="works-item" href="/poems/课外/宋词/忆汉月·红艳几枝轻袅"><strong>忆汉月·红艳几枝轻袅</strong><span>欧阳修 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/玉楼春·尊前拟把归期说"><strong>玉楼春·尊前拟把归期说</strong><span>欧阳修 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/生查子·元夕"><strong>生查子·元夕</strong><span>欧阳修 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/课外/宋词/蝶恋花·庭院深深深几许"><strong>蝶恋花·庭院深深深几许</strong><span>欧阳修 · 宋 · 课外</span></a>
+<a class="works-item" href="/poems/课外/宋词/诉衷情·清晨帘幕卷轻"><strong>诉衷情·清晨帘幕卷轻</strong><span>欧阳修 · 宋 · 课外</span></a>
 <a class="works-item" href="/poems/高中/选择性必修中册/五代史伶官传序"><strong>五代史伶官传序</strong><span>欧阳修 · 宋 · 高中</span></a>
 </div>
 
