@@ -31,6 +31,7 @@ description: 王昌龄（唐·698—757）小传：七绝圣手，风格特点�
 <a class="works-item" href="/poems/课外/唐诗/塞下曲四首 一"><strong>塞下曲四首 一</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/春宫曲"><strong>春宫曲</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/芙蓉楼送辛渐二首 一"><strong>芙蓉楼送辛渐二首 一</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/送柴侍御"><strong>送柴侍御</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/长信怨 二"><strong>长信怨 二</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/闺怨"><strong>闺怨</strong><span>王昌龄 · 唐 · 课外</span></a>
 </div>

@@ -47,6 +47,7 @@ description: 李白（唐·701—762）小传：诗仙，风格特点、代表�
 <a class="works-item" href="/poems/课外/唐诗/子夜吴歌·秋歌"><strong>子夜吴歌·秋歌</strong><span>李白 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/子夜四时歌四首 夏歌"><strong>子夜四时歌四首 夏歌</strong><span>李白 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/宣州谢朓楼饯别校书叔云"><strong>宣州谢朓楼饯别校书叔云</strong><span>李白 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/山中问答"><strong>山中问答</strong><span>李白 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/庐山谣寄卢侍御虚舟"><strong>庐山谣寄卢侍御虚舟</strong><span>李白 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/怨情"><strong>怨情</strong><span>李白 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/春思"><strong>春思</strong><span>李白 · 唐 · 课外</span></a>

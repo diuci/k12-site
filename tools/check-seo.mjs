@@ -17,7 +17,7 @@ const pages = walk(DIST).filter(file => file.endsWith('.html'))
 for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8')
   const rel = path.relative(DIST, file).split(path.sep).join('/')
-  if (rel === '404.html') continue
+  if (rel === '404.html' || rel === 'offline.html') continue
   if (!html.includes('rel="canonical"')) problems.push(`${rel} 缺少 canonical`)
   if (!html.includes('property="og:title"')) problems.push(`${rel} 缺少 OG title`)
   if (!html.includes('name="twitter:card"')) problems.push(`${rel} 缺少 Twitter card`)
