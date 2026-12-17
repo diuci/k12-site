@@ -84,7 +84,7 @@ description: 李白（唐·701—762）小传：诗仙，风格特点、代表�
 <a class="works-item" href="/poems/课外/唐诗/留别龚处士·龚子栖闲地"><strong>留别龚处士·龚子栖闲地</strong><span>李白 · 唐 · 课外</span></a>
 </div>
 
-<p class="muted">另有 16 篇，见 <a href="/poems/">诗文总目录</a>。</p>
+<p class="muted">另有 16 篇，见 <a href="/#all">诗文总目录</a>。</p>
 
 <div class="people-nav"><a href="/poets/">← 全部诗人小传</a> <a href="/cipai/">词牌格律 →</a></div>
 

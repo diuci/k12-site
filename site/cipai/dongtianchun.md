@@ -18,7 +18,7 @@ description: 词牌洞天春：48字，别名洞天春；经典例词欧阳修�
 
 ## 本站收录词作
 
-<p class="muted">本站暂未收录与该条直接对应的篇目，可从诗文总目录按主题检索。</p>
+<p class="muted">本站暂未收录与该条直接对应的篇目，可回<a href="/#all">诗文总目录</a>按主题检索。</p>
 
 <div class="people-nav"><a href="/cipai/">← 全部词牌</a> <a href="/poets/">诗人小传 →</a></div>
 

@@ -49,7 +49,7 @@ def poem_url(p):
 
 def work_rows(items, limit=60):
     if not items:
-        return ["<p class=\"muted\">本站暂未收录与该条直接对应的篇目，可从诗文总目录按主题检索。</p>\n"]
+        return ["<p class=\"muted\">本站暂未收录与该条直接对应的篇目，可回<a href=\"/#all\">诗文总目录</a>按主题检索。</p>\n"]
     L = ["<div class=\"works-list\">"]
     for p in items[:limit]:
         stage = p.get("stage") or ""
@@ -57,7 +57,7 @@ def work_rows(items, limit=60):
             esc(poem_url(p)), esc(p.get("title")), esc(p.get("author")), (" · " + esc(p.get("dynasty"))) if p.get("dynasty") else "", stage))
     L.append("</div>\n")
     if len(items) > limit:
-        L.append("<p class=\"muted\">另有 %d 篇，见 <a href=\"/poems/\">诗文总目录</a>。</p>\n" % (len(items) - limit))
+        L.append("<p class=\"muted\">另有 %d 篇，见 <a href=\"/#all\">诗文总目录</a>。</p>\n" % (len(items) - limit))
     return L
 
 
