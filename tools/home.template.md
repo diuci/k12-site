@@ -63,7 +63,7 @@ aside: false
       <span class="xt-d">比喻、拟人、通感、互文……{{RHETORIC_COUNT}} 张卡片，配公版诗文例句</span>
       <span class="xt-c">{{RHETORIC_COUNT}} 张 →</span>
     </a>
-    <a class="xue-tool" href="/mingju/">
+    <a class="xue-tool" href="/mingju">
       <span class="xt-n">名句主题</span>
       <span class="xt-d">思乡、送别、家国、哲理……十二个主题，点一句回到原诗</span>
       <span class="xt-c">{{MINGJU_COUNT}} 句 →</span>
@@ -142,6 +142,13 @@ const loadError = ref('')
 const fStage = ref('')
 const fTheme = ref('')
 const fForm = ref('')
+
+try {
+  const q = new URLSearchParams(location.search)
+  if (q.get('stage')) fStage.value = q.get('stage')
+  if (q.get('theme')) fTheme.value = q.get('theme')
+  if (q.get('form')) fForm.value = q.get('form')
+} catch (e) {}
 
 const STAGES = ['小学', '初中', '高中', '课外']
 

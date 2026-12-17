@@ -96,7 +96,7 @@ for (const [file, needle] of [['wenyan/wy-xu-01.html', '释义'], ['grammar/gr-y
   const full = path.join(DIST, file)
   if (!fs.existsSync(full) || !fs.readFileSync(full, 'utf8').includes(needle)) problems.push(`详情页缺失或内容不对：${file}`)
 }
-if (countOf('课外') !== 187) problems.push(`目录课外名篇为 ${countOf('课外')} 篇（应为 187）`)
+if (countOf('课外') !== 487) problems.push(`目录课外名篇为 ${countOf('课外')} 篇（应为 487）`)
 if (!sitemap.includes(encodeURIComponent('课外'))) problems.push('sitemap 缺少课外名篇')
 if (home.includes('{{')) problems.push('首页仍有未替换的模板占位符')
 const rhetoricIndex = fs.existsSync(path.join(DIST, 'rhetoric/index.html')) ? fs.readFileSync(path.join(DIST, 'rhetoric/index.html'), 'utf8') : ''
@@ -112,7 +112,7 @@ if ((mingjuHtml.match(/href="#top"/g) || []).length && !mingjuHtml.includes('id=
 const ztHtml = fs.existsSync(path.join(DIST, 'zitie.html')) ? fs.readFileSync(path.join(DIST, 'zitie.html'), 'utf8') : ''
 if (!ztHtml.includes('zitie-sheet') || !ztHtml.includes('zt-text')) problems.push('田字格页缺少字帖/输入控件')
 // 指南声明排除的篇目（秋瑾《满江红》，保护期未结束）不能进 sitemap；岳飞《满江红》属课外扩展库公版篇目，不受此限
-if (sitemap.includes(encodeURIComponent('初中/九年级下册/满江红'))) problems.push('sitemap 仍包含指南声明排除的秋瑾《满江红》')
+if (!sitemap.includes('初中/九年级下册/满江红'.split('/').map(encodeURIComponent).join('/'))) problems.push('sitemap 缺少已进入公有领域的秋瑾《满江红》')
 const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8')
 if (!robots.includes('Sitemap: https://k12.diuci.com/sitemap.xml')) problems.push('robots 缺少 sitemap')
 if (problems.length) {

@@ -635,7 +635,7 @@ body::after {
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--cinnabar) 22%, transparent);
   background: var(--vp-c-brand-soft);
-  color: var(--cinnabar);
+  color: var(--cinnabar-deep);
   white-space: nowrap;
 }
 
@@ -794,6 +794,37 @@ body::after {
   color: var(--ink-faint);
 }
 
+/* 阅读工具条：字号 / 行距 / 注释 / 朗读 / 收藏 */
+.poem-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+.poem-tools .dc-btn-soft {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.86rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.poem-tools .dc-btn-soft:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+.poem-tools .dc-btn-soft[aria-pressed="true"],
+.poem-tools .dc-btn-soft.is-on {
+  border-color: var(--cinnabar);
+  background: color-mix(in srgb, var(--cinnabar) 12%, var(--surface));
+  color: var(--cinnabar-deep);
+}
+.poem-tools .dc-btn-soft:disabled { opacity: 0.5; cursor: not-allowed; }
+.vp-doc.poem-hide-notes .poem-notes { display: none; }
+@media print { .poem-tools { display: none !important; } }
+
 /* 正文：诗词本体 —— 宣纸卡 */
 .poem-body {
   margin: 18px 0;
@@ -817,9 +848,9 @@ body::after {
 .poem-body p {
   margin: 0.55em 0;
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: calc(1.3rem * var(--poem-scale, 1));
   font-weight: 600;
-  line-height: 2.05;
+  line-height: var(--poem-leading, 2.05);
   letter-spacing: 0.14em;
   color: var(--ink);
 }
@@ -908,8 +939,8 @@ body::after {
 .full-body p {
   margin: 0.5em 0;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
-  line-height: 2.1;
+  font-size: calc(1.15rem * var(--poem-scale, 1));
+  line-height: var(--poem-leading, 2.1);
   letter-spacing: 0.06em;
   color: var(--ink);
 }
@@ -2157,7 +2188,7 @@ body::after {
 /* 名句主题 */
 .mj-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .mj-chip { display: inline-flex; align-items: center; gap: 6px; text-decoration: none !important; }
-.mj-chip em { font-style: normal; font-size: 0.7rem; opacity: 0.72; }
+.mj-chip em { font-style: normal; font-size: 0.7rem; opacity: 1; }
 .mj-page { padding-top: 14px; }
 .mj-section { padding: 22px 0 8px; border-bottom: 1px dashed var(--line); scroll-margin-top: 76px; }
 .mj-section:last-of-type { border-bottom: 0; }
@@ -2276,3 +2307,35 @@ body::after {
   }
   .zitie-sheet:last-child { break-after: auto; page-break-after: auto; }
 }
+
+/* 诗人小传 / 词牌格律 */
+.people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; margin: 18px 0 20px; }
+.person-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--dc-radius); background: var(--card); text-decoration: none !important; transition: border-color .18s, transform .18s, box-shadow .18s; }
+.person-card:hover { border-color: var(--cinnabar); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.person-card strong { font-family: var(--font-round); font-size: 1.08rem; color: var(--ink); }
+.person-card span { font-size: .8rem; color: var(--ink-soft); line-height: 1.55; }
+.person-card em { font-style: normal; font-size: .74rem; color: var(--cinnabar); margin-top: 2px; }
+.poet-meta { color: var(--ink-soft); font-size: .9rem; margin-top: -6px; }
+.poet-bio { font-size: 1rem; line-height: 1.95; }
+.works-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 12px 0 16px; }
+.works-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); text-decoration: none !important; }
+.works-item:hover { border-color: var(--cinnabar); }
+.works-item strong { font-size: .92rem; color: var(--ink); font-weight: 600; }
+.works-item span { font-size: .76rem; color: var(--ink-faint); }
+.people-nav { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; }
+.muted { color: var(--ink-faint); font-size: .82rem; }
+@media (max-width: 480px) { .people-grid, .works-list { grid-template-columns: 1fr; } }
+
+/* 蒙学经典 / 文化常识 */
+.meng-tools { margin: 8px 0 14px; font-size: .9rem; }
+.meng-text { margin: 10px 0 12px; padding: 14px 18px; border-left: 3px solid var(--cinnabar); background: var(--card); border-radius: 0 10px 10px 0; font-family: var(--font-kai); font-size: 1.08rem; line-height: 1.9; }
+.meng-text p { margin: 0 0 6px; }
+.meng-text p:last-child { margin-bottom: 0; }
+.meng-notes { margin: 0 0 22px; padding: 10px 14px; border: 1px dashed var(--line); border-radius: 10px; font-size: .88rem; color: var(--ink-soft); }
+.meng-notes strong { color: var(--cinnabar); }
+.meng-notes ul { margin: 6px 0 0; padding-left: 1.1rem; }
+.meng-notes li { margin: 3px 0; line-height: 1.75; }
+.meng-quote { margin: 12px 0; padding: 14px 18px; border-left: 3px solid var(--cinnabar); background: var(--card); border-radius: 0 10px 10px 0; font-family: var(--font-kai); }
+.meng-quote p { margin: 0 0 6px; font-size: 1.08rem; }
+.meng-quote footer { font-size: .82rem; color: var(--ink-soft); font-family: var(--font-serif); }
+@media (max-width: 480px) { .meng-text { padding: 10px 12px; font-size: 1rem; } }

@@ -7,7 +7,7 @@ const origin = 'https://k12.diuci.com'
 const SEAL = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8442e'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23f7f1e3' font-family='serif'%3E%E8%AF%97%3C/text%3E%3C/svg%3E"
 
 const nav = sites.sites.map(site => site.id === 'k12'
-  ? { text: site.label, link: '/', activeMatch: '^/$|^/vol/|^/poems/|^/rhetoric/|^/shenglv/|^/mingju/|^/zitie|^/wenyan/|^/grammar/|^/zibian/|^/jieqi/' }
+  ? { text: site.label, link: '/', activeMatch: '^/$|^/vol/|^/poems/|^/rhetoric/|^/shenglv/|^/mingju/|^/zitie|^/wenyan/|^/grammar/|^/zibian/|^/jieqi/|^/poets/|^/cipai/|^/mengxue/|^/wenhua/' }
   : { text: site.label, link: site.href })
 
 function routePath(page: string) {
@@ -37,6 +37,12 @@ export default defineConfig({
     ['script', {}, THEME_BOOTSTRAP]
   ],
   sitemap: { hostname: origin },
+  transformHtml(code) {
+    return code
+      .replace(/<a href="#VPContent"[^>]*class="VPSkipLink[^>]*>.*?<\/a>/g, '')
+      .replace(/<div class="caret" role="button" aria-label="toggle section" tabindex="0"/g, '<div class="caret" aria-hidden="true"')
+      .replace(/<div class="VPContent([^"]*)" id="VPContent"/, '<div class="VPContent$1" id="main-content" tabindex="-1"')
+  },
   transformHead(context) {
     if (context.pageData.isNotFound) return
     const pathname = routePath(context.page)
@@ -108,7 +114,11 @@ export default defineConfig({
           { text: '文言词语', link: '/wenyan/' },
           { text: '语言知识卡', link: '/grammar/' },
           { text: '字词辨析', link: '/zibian/' },
-          { text: '二十四节气', link: '/jieqi/' }
+          { text: '二十四节气', link: '/jieqi/' },
+          { text: '诗人小传', link: '/poets/' },
+          { text: '词牌格律', link: '/cipai/' },
+          { text: '蒙学经典', link: '/mengxue/' },
+          { text: '文化常识', link: '/wenhua/' }
         ]
       },
       {

@@ -22,6 +22,10 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import quote
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from people_data import poet_slug, cipai_slug
 
 ROOT = Path(os.environ.get('CONTENT_ROOT') or Path(__file__).resolve().parent.parent)
 POEMS = ROOT / 'poems'
@@ -43,7 +47,7 @@ SITE_VOL = SITE / 'vol'
 # 但我们不在没有证据的情况下替它改许可，也不改内容仓——只在站点构建层剔除：
 # 不生成篇目页，catalog.json / 背诵清单 / 打印版 / 册次页 / sitemap 自然同步。
 # id 取自 poems/初中/九年级下册/满江红.md 的 frontmatter。
-SITE_EXCLUDE_IDS = frozenset({'manjianghong-xiaozhujinghua'})
+SITE_EXCLUDE_IDS = frozenset()  # 秋瑾《满江红》1907 年卒，保护期 1957 年底届满，2026-10-06 已更正为公版收录
 
 
 def die(msg):
@@ -408,6 +412,28 @@ def render_page(fm, sections, title_line, catalog_entry, trow=None, simp_section
     L.append('</div>')
     L.append('')
 
+    # ---- 阅读工具：字号 / 行距 / 注释 / 朗读 / 收藏（由主题脚本驱动，纯本地） ----
+    fav_obj = {
+        'type': 'poem',
+        'id': sid,
+        'title': ptitle,
+        'url': catalog_entry.get('url') or '',
+        'sub': '%s · %s' % (author or '', dyn or ''),
+    }
+    fav_attr = json.dumps(fav_obj, ensure_ascii=False).replace("'", '&#39;')
+    L.append('<div class="poem-tools dc-toolbar" role="group" aria-label="阅读工具" data-poem-tools>')
+    L.append('  <button type="button" class="dc-btn-soft" data-reading-action="dec" aria-label="A- 减小字号" title="减小字号">A-</button>')
+    L.append('  <button type="button" class="dc-btn-soft" data-reading-action="inc" aria-label="A+ 增大字号" title="增大字号">A+</button>')
+    L.append('  <button type="button" class="dc-btn-soft" data-reading-action="leading" aria-pressed="false" title="切换行距">行距</button>')
+    L.append('  <button type="button" class="dc-btn-soft" data-reading-action="notes" aria-pressed="false" title="显示或隐藏注释">注释</button>')
+    if not T:
+        L.append('  <button type="button" class="dc-btn-soft" data-reading-action="speak" aria-pressed="false" title="朗读正文">朗读</button>')
+    L.append('  <button type="button" class="dc-btn-soft dc-fav-btn" data-dc-fav=\'%s\' aria-pressed="false" title="收藏这一篇">收藏</button>' % fav_attr)
+    L.append('  <button type="button" class="dc-btn-soft dc-fav-btn" data-dc-review=\'%s\' data-dc-review-text aria-pressed="false" title="加入复习队列">要复习</button>' % fav_attr)
+    L.append('  <span class="dc-sr-only" role="status" aria-live="polite" data-reading-status></span>')
+    L.append('</div>')
+    L.append('')
+
     # ---- 繁简切换：每一篇都双向可达，切换不换内容，只换字形 ----
     other = catalog_entry.get('url') if T else catalog_entry.get('urlTrad')
     if other:
@@ -496,7 +522,7 @@ def render_page(fm, sections, title_line, catalog_entry, trow=None, simp_section
             L.append('  <p class="pending-note">%s 正在编写中</p>' % sec)
             L.append('</div>')
             continue
-        L.append('<div class="poem-%s">' % css)
+        L.append('<div class="poem-%s%s">' % (css, ' poem-notes' if css == 'note' else ''))
         L.append('<h2>%s</h2>' % u(sec))
         L.append('')
 
@@ -576,7 +602,7 @@ def render_page(fm, sections, title_line, catalog_entry, trow=None, simp_section
         L.append('')
 
     # ---- 学语文互链：相关修辞卡片 + 本诗进名句索引的句子
-    rel_html = poem_related_html(sid, title, tech_show, '\n'.join(sections.values()))
+    rel_html = poem_related_html(sid, title, tech_show, '\n'.join(sections.values()), (catalog_entry or {}).get('author') or '', (catalog_entry or {}).get('theme') or [])
     if rel_html:
         L.append(rel_html.rstrip())
         L.append('')
@@ -774,12 +800,6 @@ def render_volume_page(stage, volume, entries, trad=False):
     L.append('    <p class="hero-sub">%s</p>'
              % (u('这一类的 {n} 篇课外名篇都在下面，供课外拓展阅读，不按教材册次。').format(n=len(entries))
                 if is_ext else u('这一册的{n} 篇都在下面，按教材顺序排。').format(n=len(entries))))
-    if not is_ext:
-        L.append('    <p class="hero-sub"><a class="ss-link" href="%s">%s</a> '
-                 '<span class="ss-note">%s</span></p>'
-                 % ('/vol/' + stage + '/' + volume if T else '/trad/vol/' + stage + '/' + volume,
-                    u('简体版') if T else u('繁體版'),
-                    u('同一份內容，另一種字形') if T else u('同一份内容，另一种字形')))
     L.append('  </div>')
     L.append('</div>')
     L.append('')
@@ -1617,7 +1637,7 @@ aside: false
 DAILY_CHARS = ('花', '月', '风', '春', '山', '水', '云', '雪', '江', '酒')
 
 
-def poem_related_html(sid, title, tech, poem_text=''):
+def poem_related_html(sid, title, tech, poem_text='', author='', themes=None):
     cards = []
     for c in _RHET_CARDS:
         ctitle = c.get('title') or ''
@@ -1641,7 +1661,7 @@ def poem_related_html(sid, title, tech, poem_text=''):
             if key in seen:
                 continue
             seen.add(key)
-            L.append('    <a class="pr-link pr-quote" href="/mingju/#%s">%s<em>%s</em></a>'
+            L.append('    <a class="pr-link pr-quote" href="/mingju#%s">%s<em>%s</em></a>'
                      % (esc(e.get('themeId')), esc(e.get('quote')), esc(e.get('theme'))))
         L.append('  </span></div>')
     if words:
@@ -1655,6 +1675,15 @@ def poem_related_html(sid, title, tech, poem_text=''):
             L.append('    <a class="pr-link" href="/wenyan/%s">%s<em>%s</em></a>'
                      % (esc(wid), esc(w.get('word')), esc(w.get('category') or '')))
         L.append('  </span></div>')
+    ps = poet_slug(author)
+    if ps:
+        L.append('  <div class="pr-row"><span class="pr-k">同作者</span><span class="pr-links"><a class="pr-link" href="/poets/%s">%s<em>诗人小传与作品</em></a></span></div>' % (esc(ps), esc(author)))
+    cn, cs = cipai_slug(title)
+    if cs:
+        L.append('  <div class="pr-row"><span class="pr-k">同词牌</span><span class="pr-links"><a class="pr-link" href="/cipai/%s">%s<em>词牌格律</em></a></span></div>' % (esc(cs), esc(cn)))
+    for th in (themes or [])[:2]:
+        if th:
+            L.append('  <div class="pr-row"><span class="pr-k">同主题</span><span class="pr-links"><a class="pr-link" href="/?theme=%s">%s<em>目录筛选</em></a></span></div>' % (quote(str(th)), esc(str(th))))
     L.append('  <div class="pr-row"><span class="pr-k">飞花令</span><span class="pr-links">')
     if feihua:
         for ch in feihua:
