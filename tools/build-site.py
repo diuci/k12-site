@@ -1021,7 +1021,7 @@ def render_rhetoric_list(cards):
     L.append('')
     L.append('<div class="wrap-alt xue-list">')
     L.append('  <div class="filters xue-filter">')
-    L.append('    <h3>按学段筛选</h3>')
+    L.append('    <h2>按学段筛选</h2>')
     L.append('    <div class="chips" id="rhetoric-chips" role="group" aria-label="按学段筛选修辞卡片">')
     L.append('      <button type="button" class="chip on" data-stage="" aria-pressed="true">全部</button>')
     for st in stages:

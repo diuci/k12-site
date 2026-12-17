@@ -84,9 +84,9 @@ function printSheet() {
         </select>
       </div>
       <div class="zt-row">
-        <label class="zt-check"><input v-model="usePinyin" type="checkbox"> 带拼音</label>
-        <label class="zt-inline">每行格数
-          <select v-model.number="cols">
+        <label class="zt-check" for="zt-pinyin"><input id="zt-pinyin" v-model="usePinyin" type="checkbox"> 带拼音</label>
+        <label class="zt-inline" for="zt-cols">每行格数
+          <select id="zt-cols" v-model.number="cols">
             <option :value="8">8 格</option>
             <option :value="10">10 格</option>
             <option :value="12">12 格</option>
