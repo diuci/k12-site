@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 总览
-description: 小学到高中必背古诗文 {{TOTAL}} 篇，按学段、主题、体裁筛选。
+description: 课内必背古诗文与课外名篇共 {{TOTAL}} 篇，按学段、主题、体裁筛选。
 sidebar: false
 aside: false
 ---
@@ -9,20 +9,21 @@ aside: false
 <div class="hero">
   <div class="hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span>小学到高中 · 按学段与册次整理</span>
-      <h1>读古诗<br>记古诗<span class="accent">也玩古诗</span></h1>
-      <p class="hero-sub">原文、注释、译文、赏析，<b>{{TOTAL}} 篇一篇都不少</b>。</p>
-      <p class="hero-p">这里的每一篇都对着人教社统编教材来的——逐句拼音、背诵范围、考点标注都清清楚楚。读完背不动了，去<a class="hl" href="https://lian.diuci.com/">连词</a> 把这段课文连出来、排回顺序；也可以去<a class="hl" href="https://ciju.diuci.com/">好词好句</a> 找一句此刻能用的话。</p>
+      <span class="eyebrow"><span class="dot"></span>学语文 · 读诗词 · 课内与课外</span>
+      <h1>读诗<br>背诗<span class="accent">也用诗</span></h1>
+      <p class="hero-sub">学语文：原文、注释、译文、赏析，<b>{{TOTAL}} 篇一篇都不少</b>。</p>
+      <p class="hero-p">其中课内 {{INCLASS}} 篇对着人教社统编教材，逐句拼音、背诵范围、考点标注都清清楚楚；另有 {{EXTRA}} 篇课外名篇扩展阅读，原文据公版合集、逐篇注明来源，不冒充教材篇目。读完背不动了，去<a class="hl" href="https://lian.diuci.com/">连词成句</a> 把这段课文连出来、排回顺序；也可以去<a class="hl" href="https://ciju.diuci.com/">积累馆</a> 找一句此刻能用的话。</p>
       <div class="hero-btns">
         <a class="btn btn-p" href="#all">开始阅读 <span>→</span></a>
         <a class="btn btn-s" href="/recite">背诵清单</a>
         <a class="btn btn-s" href="/print">A4 打印</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><b>{{TOTAL}}</b><span>课文篇目</span></div>
+        <div class="stat"><b>{{TOTAL}}</b><span>总篇目</span></div>
         <div class="stat"><b>{{PRIMARY}}</b><span>小学</span></div>
         <div class="stat"><b>{{JUNIOR}}</b><span>初中</span></div>
         <div class="stat"><b>{{HIGH}}</b><span>高中</span></div>
+        <div class="stat"><b>{{EXTRA}}</b><span>课外</span></div>
       </div>
     </div>
     <div class="hero-art">
@@ -47,6 +48,56 @@ aside: false
         <div class="card-g">小学 二年级上册</div>
       </article>
     </div>
+  </div>
+</div>
+
+<div class="wrap-alt xue-tools-wrap">
+  <div class="sec-head">
+    <span class="sec-k">读 诗 词 · 写 汉 字 · 说 好 句</span>
+    <h2>背完诗，还能接着学</h2>
+    <p class="sec-p">修辞卡片讲清手法，名句主题按题材找句子，声律启蒙练对仗语感，田字格字帖把好句子写成字，文言词语打通字词，语言知识卡补上语法与写作，字词辨析分清形近、多音与易错字，二十四节气按四季看三候、习俗与诗词。</p>
+  </div>
+  <div class="xue-tools">
+    <a class="xue-tool" href="/rhetoric/">
+      <span class="xt-n">修辞卡片</span>
+      <span class="xt-d">比喻、拟人、通感、互文……{{RHETORIC_COUNT}} 张卡片，配公版诗文例句</span>
+      <span class="xt-c">{{RHETORIC_COUNT}} 张 →</span>
+    </a>
+    <a class="xue-tool" href="/mingju">
+      <span class="xt-n">名句主题</span>
+      <span class="xt-d">思乡、送别、家国、哲理……十二个主题，点一句回到原诗</span>
+      <span class="xt-c">{{MINGJU_COUNT}} 句 →</span>
+    </a>
+    <a class="xue-tool" href="/shenglv/">
+      <span class="xt-n">声律启蒙</span>
+      <span class="xt-d">从「一东」到「十五咸」，三十韵原文注音与读一读</span>
+      <span class="xt-c">{{SHENGLV_COUNT}} 篇 →</span>
+    </a>
+    <a class="xue-tool" href="/zitie">
+      <span class="xt-n">田字格字帖</span>
+      <span class="xt-d">选一句诗或自定义文字，生成 A4 田字格，可带拼音直接打印</span>
+      <span class="xt-c">在线生成 →</span>
+    </a>
+    <a class="xue-tool" href="/wenyan/">
+      <span class="xt-n">文言词语</span>
+      <span class="xt-d">虚词、实词、古今异义 {{WENYAN_COUNT}} 条，例句全出库内篇目</span>
+      <span class="xt-c">{{WENYAN_COUNT}} 条 →</span>
+    </a>
+    <a class="xue-tool" href="/grammar/">
+      <span class="xt-n">语言知识卡</span>
+      <span class="xt-d">语法与写作 {{GRAMMAR_COUNT}} 张卡片，要点、例句、小窍门一次看懂</span>
+      <span class="xt-c">{{GRAMMAR_COUNT}} 张 →</span>
+    </a>
+    <a class="xue-tool" href="/zibian/">
+      <span class="xt-n">字词辨析</span>
+      <span class="xt-d">形近字、多音字、易错字 {{ZIBIAN_COUNT}} 组，配读音、例句与口诀</span>
+      <span class="xt-c">{{ZIBIAN_COUNT}} 组 →</span>
+    </a>
+    <a class="xue-tool" href="/jieqi/">
+      <span class="xt-n">二十四节气</span>
+      <span class="xt-d">春、夏、秋、冬 {{JIEQI_COUNT}} 个节气，三候、习俗、库内诗词与一句话记忆</span>
+      <span class="xt-c">{{JIEQI_COUNT}} 个 →</span>
+    </a>
   </div>
 </div>
 
@@ -92,7 +143,14 @@ const fStage = ref('')
 const fTheme = ref('')
 const fForm = ref('')
 
-const STAGES = ['小学', '初中', '高中']
+try {
+  const q = new URLSearchParams(location.search)
+  if (q.get('stage')) fStage.value = q.get('stage')
+  if (q.get('theme')) fTheme.value = q.get('theme')
+  if (q.get('form')) fForm.value = q.get('form')
+} catch (e) {}
+
+const STAGES = ['小学', '初中', '高中', '课外']
 
 onMounted(loadCatalog)
 

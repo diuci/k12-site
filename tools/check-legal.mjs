@@ -122,15 +122,40 @@ export function checkExcludedPoems(files, cfg) {
     else if (!decl.includes(item.declarationPhrase))
       problems.push(item.declarationFile + '：找不到声明「' + item.declarationPhrase + '」，'
         + name + ' 的排除口径不能只停在配置里')
-    const needles = [item.id, item.title, item.title ? encodeURIComponent(item.title) : ''].filter(Boolean)
+    const needles = [item.id, item.title ? encodeURIComponent(item.title) : ''].filter(Boolean)
     for (const rel of item.artifacts || []) {
       const text = texts.get(rel)
       if (text === undefined) continue
-      if (needles.some(n => text.includes(n)))
+      let leaked = false
+      if (rel.endsWith('.json')) {
+        // JSON 产物按字段精确比对：岳飞《满江红·怒发冲冠》是公版课外名篇，
+        // 不能因为标题里也含「满江红」就被秋瑾《满江红》的排除规则误伤。
+        try {
+          const walk = v => {
+            if (Array.isArray(v)) return v.some(walk)
+            if (v && typeof v === 'object') {
+              if (v.id === item.id) return true
+              if (item.title && v.title === item.title && (!item.author || v.author === item.author)) return true
+              return Object.values(v).some(walk)
+            }
+            return false
+          }
+          leaked = walk(JSON.parse(text))
+        } catch {
+          leaked = needles.some(n => text.includes(n))
+        }
+      } else {
+        // 非 JSON（首页、清单、册次页、sitemap）用 id / 路径定位，标题可能与其他公版篇目重名
+        leaked = (item.path ? [item.id, item.path, encodeURIComponent(item.path)] : needles).some(n => text.includes(n))
+      }
+      if (leaked)
         problems.push(rel + '：仍包含指南声明排除的「' + name + '」——构建层没有把它剔干净')
     }
     for (const [rel] of files) {
-      if (item.title && rel.startsWith('site/poems/') && rel.endsWith('/' + item.title + '.md'))
+      const excludedPage = item.path
+        ? rel === 'site/poems/' + item.path + '.md'
+        : item.title && rel.startsWith('site/poems/') && rel.endsWith('/' + item.title + '.md')
+      if (excludedPage)
         problems.push(rel + '：指南声明排除的篇目页不该生成')
     }
   }
@@ -285,6 +310,7 @@ function selftest() {
   const excludeCfg = {
     excludedPoems: [{
       id: 'manjianghong-xiaozhujinghua', title: '满江红', author: '秋瑾',
+      path: '初中/九年级下册/满江红',
       declarationFile: 'site/guide.md', declarationPhrase: '不收录保护期内的作品全文',
       artifacts: ['site/public/catalog.json', 'site/.vitepress/dist/sitemap.xml']
     }]
@@ -304,6 +330,14 @@ function selftest() {
     problems.push('目录里出现排除篇目应当报错，却放行了')
   if (checkExcludedPoems([...cleanGuide, ['site/poems/初中/九年级下册/满江红.md', '正文']], excludeCfg).length === 0)
     problems.push('排除篇目页漏出来应当报错，却放行了')
+  const yuefeiCatalog = cleanGuide.map(([rel, t]) =>
+    rel === 'site/public/catalog.json'
+      ? [rel, '{"poems":[{"id":"ext-songci-xxx","title":"满江红·怒发冲冠","author":"岳飞"}]}']
+      : rel === 'site/.vitepress/dist/sitemap.xml'
+        ? [rel, '<urlset><url><loc>https://k12.diuci.com/poems/' + encodeURIComponent('课外/宋词/满江红·怒发冲冠') + '</loc></url></urlset>']
+        : [rel, t])
+  if (checkExcludedPoems(yuefeiCatalog, excludeCfg).length !== 0)
+    problems.push('公版岳飞《满江红》被秋瑾《满江红》排除规则误伤')
   // 11) 全好的样本必须零问题——否则这条检查就是摆设
   if (checkLicense(goodLicense, { upstreamCopyrights: [] }).length !== 0)
     problems.push('正常 LICENSE 不该报错，却误报')
