@@ -32,7 +32,7 @@ const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'public', 'ca
 const countOf = stage => catalog.filter(item => item.stage === stage).length
 for (const needle of [
   String(catalog.length), String(countOf('小学')), String(countOf('初中')), String(countOf('高中')), String(countOf('课外')),
-  'https://ciju.diuci.com/', '>攒</span>', '积累馆', '<title>总览 | 学语文</title>', '课外名篇', '课外'
+  'https://ciju.diuci.com/', '好句', '<title>总览 | 学语文</title>', '课外名篇', '课外', '中文游乐园', '很好玩'
 ]) if (!home.includes(needle)) problems.push(`首页缺少 ${needle}`)
 for (const forbidden of ['253 篇', '>110</span>', '>71</span>', '>72</span>']) if (home.includes(forbidden)) problems.push(`首页仍包含旧数字 ${forbidden}`)
 const tabs = [...home.matchAll(/class="([^"]*)"/g)].filter(match => match[1].split(/\s+/).includes('dc-tab')).length

@@ -9,13 +9,13 @@ aside: false
 <div class="hero">
   <div class="hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span>学语文 · 读诗词 · 课内与课外</span>
-      <h1>读诗<br>背诗<span class="accent">也用诗</span></h1>
-      <p class="hero-sub">学语文：原文、注释、译文、赏析，<b>{{TOTAL}} 篇一篇都不少</b>。</p>
-      <p class="hero-p">其中课内 {{INCLASS}} 篇对着人教社统编教材，逐句拼音、背诵范围、考点标注都清清楚楚；另有 {{EXTRA}} 篇课外名篇扩展阅读，原文据公版合集、逐篇注明来源，不冒充教材篇目。读完背不动了，去<a class="hl" href="https://lian.diuci.com/">连词成句</a> 把这段课文连出来、排回顺序；也可以去<a class="hl" href="https://ciju.diuci.com/">积累馆</a> 找一句此刻能用的话。</p>
+      <span class="eyebrow"><span class="dot"></span>学语文 · 读诗 · 也玩诗</span>
+      <h1>读诗<br>也可以<span class="accent">很好玩</span></h1>
+      <p class="hero-sub">课本里的古诗文，按册次排好：原文、注音、白话译文和小故事，<b>{{TOTAL}} 篇一篇都不少</b>。</p>
+      <p class="hero-p">其中课内 {{INCLASS}} 篇按人教社统编教材的册次整理，配注音、译文、赏析与口袋背诵卡；另有 {{EXTRA}} 篇课外名篇，原文据公版合集、逐篇注明来源。读完诗，去<a class="hl" href="https://lian.diuci.com/">连词成句</a> 把这首诗排回原样，或者去<a class="hl" href="https://ciju.diuci.com/">积累馆</a> 找一句此刻能用的好句。</p>
       <div class="hero-btns">
-        <a class="btn btn-p" href="#all">开始阅读 <span>→</span></a>
-        <a class="btn btn-s" href="/recite">背诵清单</a>
+        <a class="btn btn-p" href="#all">挑一首读 <span>→</span></a>
+        <a class="btn btn-s" href="/recite">口袋背诵卡</a>
         <a class="btn btn-s" href="/print">A4 打印</a>
       </div>
       <div class="hero-stats">
@@ -54,8 +54,8 @@ aside: false
 <div class="wrap-alt xue-tools-wrap">
   <div class="sec-head">
     <span class="sec-k">读 诗 词 · 写 汉 字 · 说 好 句</span>
-    <h2>背完诗，还能接着学</h2>
-    <p class="sec-p">修辞卡片讲清手法，名句主题按题材找句子，声律启蒙练对仗语感，田字格字帖把好句子写成字，文言词语打通字词，语言知识卡补上语法与写作，字词辨析分清形近、多音与易错字，二十四节气按四季看三候、习俗与诗词。</p>
+    <h2>读完诗，还有这些好玩的</h2>
+    <p class="sec-p">修辞卡片讲清手法，名句主题按题材找句子，声律启蒙练对仗语感，田字格字帖把好句子写成字，文言词语打通字词，语言知识卡补语法和写作，字词辨析分清形近、多音与易错字，二十四节气按四季看三候、习俗与小诗。</p>
   </div>
   <div class="xue-tools">
     <a class="xue-tool" href="/rhetoric/">
