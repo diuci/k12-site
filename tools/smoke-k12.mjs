@@ -66,7 +66,10 @@ try {
     await page.click('.dc-theme-btn')
     const after = await page.$eval('html', el => el.dataset.theme)
     if (before === after) problems.push(`${viewport.width}px 主题无法切换`)
-    await page.screenshot({ path: path.join(ROOT, '_shots', `k12-${viewport.width}.png`), fullPage: true })
+    // 首页列出全部篇目，移动端整页高约 15 万 px，超过 Chrome 截图上限（16384，报 Page is too large）；
+    // 只截视口内首屏作留档，断言不受影响。
+    const docH = await page.evaluate(() => document.documentElement.scrollHeight)
+    await page.screenshot({ path: path.join(ROOT, '_shots', `k12-${viewport.width}.png`), fullPage: docH <= 12000 })
     await page.close()
   }
   const page = await browser.newPage()

@@ -2346,3 +2346,84 @@ body::after {
 .meng-quote p { margin: 0 0 6px; font-size: 1.08rem; }
 .meng-quote footer { font-size: .82rem; color: var(--ink-soft); font-family: var(--font-serif); }
 @media (max-width: 480px) { .meng-text { padding: 10px 12px; font-size: 1rem; } }
+
+/* ================================================================
+   v2.2 修复（2026-12-25，第三轮 UI 归一）
+   核心 ui.css 的全局 !important 排版压过了诗篇专用字号：
+   - .poem-body p 被压成 17px 无衬线 → ruby 拼音与字重叠；
+   - .poem-note h2 被撑成 36px；
+   - 背诵卡整卡带下划线、打印按钮文字与底色同色不可见。
+   这里用 .vp-doc 前缀（0,2,1）收回，别删。
+   ================================================================ */
+.vp-doc .poem-body p {
+  margin: 0.55em 0;
+  font-family: var(--font-serif) !important;
+  font-size: calc(1.3rem * var(--poem-scale, 1)) !important;
+  font-weight: 600;
+  line-height: var(--poem-leading, 2.05) !important;
+  letter-spacing: 0.14em;
+  color: var(--ink) !important;
+}
+.vp-doc .poem-body rt {
+  font-size: 0.46em !important;
+  font-family: ui-monospace, "Cascadia Code", Consolas, sans-serif !important;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.vp-doc .full-body p {
+  font-family: var(--font-serif) !important;
+  font-size: calc(1.15rem * var(--poem-scale, 1)) !important;
+  line-height: var(--poem-leading, 2.1) !important;
+  letter-spacing: 0.06em;
+}
+.vp-doc .poem-note h2,
+.vp-doc .poem-trans h2,
+.vp-doc .poem-appr h2,
+.vp-doc .poem-game h2,
+.vp-doc .full-h {
+  margin: 0 0 8px !important;
+  font-size: 1.1rem !important;
+  color: var(--cinnabar) !important;
+}
+.vp-doc .poem-game h2,
+.vp-doc .poem-game .full-h { color: var(--gold) !important; }
+.vp-doc .poem-note h2::before,
+.vp-doc .poem-trans h2::before,
+.vp-doc .poem-appr h2::before,
+.vp-doc .poem-game h2::before,
+.vp-doc .full-h::before { content: none !important; }
+.vp-doc .poem-note p, .vp-doc .poem-note li,
+.vp-doc .poem-trans p, .vp-doc .poem-trans li,
+.vp-doc .poem-appr p, .vp-doc .poem-appr li {
+  font-family: var(--font-kai) !important;
+  font-size: 1.02rem !important;
+  line-height: 1.95 !important;
+  color: var(--ink-soft);
+}
+.vp-doc .fq {
+  font-family: var(--font-kai) !important;
+  font-size: 0.9rem !important;
+}
+/* 阅读工具条：圆钮统一 44px，字号 15px（原 36px / 13.8px 太小） */
+.vp-doc .poem-tools .dc-btn-soft { min-height: 44px !important; padding: 8px 15px; font-size: 15px; }
+/* 诗篇标签：从 12.5px 提到 14px */
+.poem-tags .tag { padding: 4px 12px; font-size: 0.86rem; }
+/* 背诵卡：整卡不再带下划线；打印按钮的文字要看得见 */
+.vp-doc a.recite-print-link { color: var(--on-accent) !important; text-decoration: none !important; }
+.vp-doc a.recite-item { color: var(--ink) !important; text-decoration: none !important; }
+.recite-item b { font-size: 18px; }
+.recite-item span { font-size: 14px; }
+.recite-item em { font-size: 15px; }
+
+/* v2.2 补：窄屏诗行不折成「霜。」孤字——缩小到 1.1rem、收紧字距与拼音 */
+@media (max-width: 640px) {
+  .vp-doc .poem-body p {
+    font-size: calc(1.1rem * var(--poem-scale, 1)) !important;
+    letter-spacing: 0.05em !important;
+  }
+  .vp-doc .poem-body rt { font-size: 0.44em !important; }
+  .vp-doc .full-body p {
+    font-size: calc(1.02rem * var(--poem-scale, 1)) !important;
+    letter-spacing: 0.04em !important;
+  }
+}

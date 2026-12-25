@@ -76,6 +76,8 @@ export default defineConfig({
   themeConfig: {
     logo: { src: SEAL, alt: '学语文' },
     sidebarMenuLabel: '目录',
+    returnToTopLabel: '回到顶部',
+    outlineTitle: '本页目录',
     nav,
     // 首页承诺 Ctrl/⌘+K 可搜篇名、作者、诗句，这里把承诺落实为本地搜索。
     // 不依赖英文分词：tokenizeZh 让中文逐字入索引，AND 组合避免单字泛命中刷屏。
