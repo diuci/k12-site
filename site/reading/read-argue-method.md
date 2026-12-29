@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">论证方法及其作用</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 议论文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 议论文阅读 · 初中</span>
     <h1>论证方法及其作用</h1>
     <p class="hero-sub">常见论证方法有举例、道理、对比、比喻论证，分析时要结合论点说明效果。</p>
   </div>

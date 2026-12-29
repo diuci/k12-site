@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">诗歌意象与意境</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 古诗词鉴赏 · 高中</span>
+    <span class="dc-kicker">阅读方法 · 古诗词鉴赏 · 高中</span>
     <h1>诗歌意象与意境</h1>
     <p class="hero-sub">意象是注入情感的具体物象，意境是意象组合形成的整体氛围与艺术境界。</p>
   </div>

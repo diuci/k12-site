@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">论证思路</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 议论文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 议论文阅读 · 初中</span>
     <h1>论证思路</h1>
     <p class="hero-sub">论证思路是作者围绕论点组织论据、展开论证的过程，常按「首先—然后—最后」梳理。</p>
   </div>

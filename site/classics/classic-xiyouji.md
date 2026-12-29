@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/classics/">名著导读</a><span class="sep">/</span><span class="cur">西游记</span></nav>
-    <span class="eyebrow"><span class="dot"></span>名著导读 · 明 · 长篇神魔小说</span>
+    <span class="dc-kicker">名著导读 · 明 · 长篇神魔小说</span>
     <h1>西游记</h1>
     <p class="hero-sub">吴承恩 · 长篇神魔小说 · 明</p>
   </div>

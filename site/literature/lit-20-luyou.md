@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/literature/">文学史</a><span class="sep">/</span><span class="cur">陆游与杨万里</span></nav>
-    <span class="eyebrow"><span class="dot"></span>文学史 · 南宋 · 1125—1210</span>
+    <span class="dc-kicker">文学史 · 南宋 · 1125—1210</span>
     <h1>陆游与杨万里</h1>
     <p class="hero-sub">南宋 · 1125—1210</p>
   </div>

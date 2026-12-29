@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">文学史</span></nav>
-    <span class="eyebrow"><span class="dot"></span>学语文 · 文学史 · 24 个节点</span>
+    <span class="dc-kicker">学语文 · 文学史 · 24 个节点</span>
     <h1>文学史时间线</h1>
     <p class="hero-sub">用 <b>24</b> 个节点串起中国文学从先秦到近代的脉络：每个节点讲清时代背景、文体流变、代表作家与必知名篇，适合建立整体文学史框架后再回到原典细读。</p>
   </div>

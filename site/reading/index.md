@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">阅读方法</span></nav>
-    <span class="eyebrow"><span class="dot"></span>学语文 · 阅读方法 · 24 讲</span>
+    <span class="dc-kicker">学语文 · 阅读方法 · 24 讲</span>
     <h1>阅读方法</h1>
     <p class="hero-sub">按文体梳理 <b>24</b> 个阅读方法专题：先给步骤，再配例题，最后点出易错处。遇到阅读题不会答，可先按文体找到对应方法，再回到原文练习。</p>
   </div>

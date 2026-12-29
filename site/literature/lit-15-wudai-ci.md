@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/literature/">文学史</a><span class="sep">/</span><span class="cur">唐五代词与花间词派</span></nav>
-    <span class="eyebrow"><span class="dot"></span>文学史 · 唐—五代 · 约710—978</span>
+    <span class="dc-kicker">文学史 · 唐—五代 · 约710—978</span>
     <h1>唐五代词与花间词派</h1>
     <p class="hero-sub">唐—五代 · 约710—978</p>
   </div>

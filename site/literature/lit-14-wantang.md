@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/literature/">文学史</a><span class="sep">/</span><span class="cur">晚唐诗歌与李商隐、杜牧</span></nav>
-    <span class="eyebrow"><span class="dot"></span>文学史 · 晚唐 · 约836—907</span>
+    <span class="dc-kicker">文学史 · 晚唐 · 约836—907</span>
     <h1>晚唐诗歌与李商隐、杜牧</h1>
     <p class="hero-sub">晚唐 · 约836—907</p>
   </div>

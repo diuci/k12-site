@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">诗歌炼字赏析</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 古诗词鉴赏 · 高中</span>
+    <span class="dc-kicker">阅读方法 · 古诗词鉴赏 · 高中</span>
     <h1>诗歌炼字赏析</h1>
     <p class="hero-sub">赏析炼字要解释字义、分析手法、描绘画面并说明表达效果。</p>
   </div>

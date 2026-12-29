@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/literature/">文学史</a><span class="sep">/</span><span class="cur">楚辞与屈原</span></nav>
-    <span class="eyebrow"><span class="dot"></span>文学史 · 战国 · 约前340—前278</span>
+    <span class="dc-kicker">文学史 · 战国 · 约前340—前278</span>
     <h1>楚辞与屈原</h1>
     <p class="hero-sub">战国 · 约前340—前278</p>
   </div>

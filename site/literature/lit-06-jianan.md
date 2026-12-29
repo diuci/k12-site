@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/literature/">文学史</a><span class="sep">/</span><span class="cur">建安文学与魏晋风度</span></nav>
-    <span class="eyebrow"><span class="dot"></span>文学史 · 东汉末—魏晋 · 约196—420</span>
+    <span class="dc-kicker">文学史 · 东汉末—魏晋 · 约196—420</span>
     <h1>建安文学与魏晋风度</h1>
     <p class="hero-sub">东汉末—魏晋 · 约196—420</p>
   </div>

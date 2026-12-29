@@ -23,8 +23,6 @@
 /* VitePress 自带跳过链接保留在 DOM 中参与 hydration（删除会造成水合不匹配），
    视觉与 Tab 焦点统一由 diuci-core SiteHeader 的 .dc-skip-link 承担 */
 .VPSkipLink{display:none!important}
-.dc-vitepress-tool:nth-child(2){display:none}
-@media (max-width:1080px){.dc-vitepress-tool:nth-child(2){display:grid}}
 
 /* 本站别名：文件里已有的叫法保留，值一律从正本指过来（规范 §1） */
 :root {
@@ -288,7 +286,7 @@ body::after {
 .VPNavBarTitle .title::after {
   content: 'DIUCI';
   font-family: var(--font-round);
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 0.24em;
   line-height: 1.8;
   color: var(--ink-faint);
@@ -461,7 +459,7 @@ body::after {
 .VPDocFooter .pager-link {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--dc-radius);
+  border-radius: var(--dc-card-radius);
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 .VPDocFooter .pager-link:hover {
@@ -472,6 +470,7 @@ body::after {
 .VPDocFooter .pager-link .desc {
   color: var(--cinnabar);
   font-family: var(--font-round);
+  font-size: 13px;
 }
 
 /* ---------------------------------------------------------------- 搜索 */
@@ -544,7 +543,7 @@ body::after {
   font-size: 16px;
 }
 .VPModal .search {
-  border-radius: var(--dc-radius);
+  border-radius: var(--dc-card-radius);
   border: 1px solid var(--line);
   background: var(--vp-c-bg-elv);
 }
@@ -633,7 +632,7 @@ body::after {
 .tag {
   display: inline-block;
   padding: 2px 10px;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--cinnabar) 22%, transparent);
@@ -685,7 +684,7 @@ body::after {
 
 .full-sub {
   margin-left: 10px;
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--ink-faint);
 }
@@ -704,7 +703,7 @@ body::after {
   margin: 14px 0 0;
   padding: 0 0 0 12px;
   border-left: 2px solid color-mix(in srgb, var(--cinnabar) 30%, transparent);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--ink-faint);
 }
 
@@ -728,7 +727,7 @@ body::after {
 
 .gk-h { margin: 26px 0 12px; font-size: 1.05rem; }
 
-.gk-sub { margin-left: 10px; font-size: 0.76rem; font-weight: 400; color: var(--ink-faint); }
+.gk-sub { margin-left: 10px; font-size: 0.8125rem; font-weight: 400; color: var(--ink-faint); }
 
 .gk-list { margin: 0; padding: 0; list-style: none; }
 
@@ -749,9 +748,9 @@ body::after {
 }
 
 .gk-t { font-weight: 600; }
-.gk-a, .gk-v { font-size: 0.8rem; color: var(--ink-faint); }
+.gk-a, .gk-v { font-size: 0.8125rem; color: var(--ink-faint); }
 .gk-since {
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--cinnabar) 45%, transparent);
@@ -793,7 +792,7 @@ body::after {
 
 .gk-cross {
   flex-basis: 100%;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--ink-faint);
 }
 
@@ -834,7 +833,7 @@ body::after {
   padding: 22px 20px;
   background: var(--card-grad);
   border: 1px solid var(--line);
-  border-radius: var(--dc-radius);
+  border-radius: var(--dc-card-radius);
   box-shadow: var(--shadow);
   text-align: center;
   position: relative;
@@ -1051,31 +1050,8 @@ body::after {
   align-items: center;
 }
 
-/* 眉标：朱砂描边胶囊 + 呼吸小点 */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 12.5px;
-  letter-spacing: 0.16em;
-  color: var(--cinnabar);
-  background: color-mix(in srgb, var(--cinnabar) 9%, transparent);
-  border: 1px solid color-mix(in srgb, var(--cinnabar) 26%, transparent);
-  padding: 6px 15px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-}
-.eyebrow .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--cinnabar);
-  animation: dc-pulse 2.2s infinite;
-}
-@keyframes dc-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.7); }
-}
+/* v2.3：眉标统一用核心 .dc-kicker（朱砂淡底胶囊 + 圆点由核心 ::before 画），不再本地造一套。 */
+.hero .dc-kicker { margin-bottom: 16px; }
 
 .hero h1 {
   font-family: var(--font-round);
@@ -1196,7 +1172,7 @@ body::after {
   color: var(--cinnabar);
 }
 .stat span {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--ink-faint);
   letter-spacing: 0.1em;
 }
@@ -1224,7 +1200,7 @@ body::after {
   padding: 20px 20px var(--safe);
   background: var(--card-grad);
   border: 1px solid var(--line);
-  border-radius: var(--dc-radius);
+  border-radius: var(--dc-card-radius);
   box-shadow: var(--shadow);
   cursor: default;
   animation: dc-card-float 5.4s ease-in-out infinite;
@@ -1255,7 +1231,7 @@ body::after {
   white-space: normal;
 }
 .hcard .card-a {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.35;
   letter-spacing: 0.14em;
   margin-bottom: 10px;
@@ -1273,7 +1249,7 @@ body::after {
 }
 .hcard .card-g {
   font-family: var(--font-round);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.35;
   letter-spacing: 0.08em;
   color: var(--cinnabar);
@@ -1346,7 +1322,7 @@ body::after {
 
 /* ---------------------------------------------------------- 册次列表页
    侧栏分类点进来落在这里：面包屑 + 标题 + 该册全部篇目网格。
-   视觉沿用首页首屏语言（.hero / .eyebrow / .hero-sub / .grid）。 */
+   视觉沿用首页首屏语言（.hero / .dc-kicker / .hero-sub / .grid）。 */
 .vol-hero {
   padding: 36px 0 28px;
 }
@@ -1362,7 +1338,7 @@ body::after {
   margin: 14px 0 0;
   font-size: clamp(17px, 2vw, 21px);
 }
-.vol-hero .eyebrow {
+.vol-hero .dc-kicker {
   margin-bottom: 18px;
 }
 
@@ -1439,7 +1415,7 @@ body::after {
   padding: 20px 22px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--dc-radius);
+  border-radius: var(--dc-card-radius);
 }
 .filters h2,
 .filters h3 {
@@ -1463,6 +1439,10 @@ body::after {
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
   padding: 3px 12px;
   font-size: 0.85rem;
   font-family: var(--font-serif);
@@ -1548,7 +1528,7 @@ body::after {
   color: var(--ink-soft);
 }
 .card-l {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--ink-faint);
   margin-top: 6px;
   font-family: var(--font-serif);
@@ -1561,7 +1541,7 @@ body::after {
   margin-top: 8px;
   padding-top: 7px;
   border-top: 1px dashed var(--line);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
   color: var(--cinnabar);
   font-family: var(--font-round);
@@ -1569,7 +1549,7 @@ body::after {
 
 .badge {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   padding: 0 6px;
   border-radius: 999px;
   margin-left: 6px;
@@ -1616,7 +1596,7 @@ body::after {
 .print-stage>h3{margin:18px 0 10px;font-family:var(--round);color:var(--cinnabar)}
 .print-poem{padding:12px 0;border-bottom:1px dotted var(--line);break-inside:avoid;page-break-inside:avoid}
 .print-poem h4{display:flex;align-items:baseline;gap:10px;font-family:var(--round);font-size:17px;font-weight:400}
-.print-poem h4 span{font-size:12px;color:var(--ink-faint)}
+.print-poem h4 span{font-size: 13px;color:var(--ink-faint)}
 .print-poem p{margin-top:5px;font-family:var(--serif);font-size:15px;line-height:1.9;color:var(--ink)}
 
 /* ---------------------------------------------------------------- 打印 */
@@ -1752,9 +1732,9 @@ body::after {
     padding: 18px 18px var(--safe);
   }
   .hcard .card-t { font-size: 18.5px; }
-  .hcard .card-a { font-size: 10.5px; margin-bottom: 9px; }
+  .hcard .card-a { font-size: 13px; margin-bottom: 9px; }
   .hcard .card-l { font-size: 16px; line-height: 1.72; }
-  .hcard .card-g { font-size: 9.5px; margin-top: 10px; }
+  .hcard .card-g { font-size: 13px; margin-top: 10px; }
 
   .hero-stats {
     gap: 26px;
@@ -1788,9 +1768,9 @@ body::after {
     padding: 15px 15px var(--safe);
   }
   .hcard .card-t { font-size: 16px; }
-  .hcard .card-a { font-size: 9.5px; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .hcard .card-a { font-size: 13px; letter-spacing: 0.06em; margin-bottom: 8px; }
   .hcard .card-l { font-size: 13.5px; line-height: 1.68; }
-  .hcard .card-g { font-size: 8.5px; margin-top: 8px; letter-spacing: 0.04em; }
+  .hcard .card-g { font-size: 13px; margin-top: 8px; letter-spacing: 0.04em; }
 
   .hero-stats {
     gap: 22px;
@@ -1856,7 +1836,7 @@ body::after {
   .VPFooter .message,
   .VPFooter .copyright {
     text-align: center;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.8;
   }
 
@@ -1896,7 +1876,7 @@ body::after {
   }
   .grid .card .card-a,
   .vol-grid .card .card-a {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--ink-faint);
     width: 100%;
     order: 3;
@@ -1912,7 +1892,7 @@ body::after {
     margin-top: 5px;
     padding-top: 0;
     border-top: 0;
-    font-size: 11px;
+    font-size: 13px;
     color: var(--ink-faint);
   }
 
@@ -1926,7 +1906,7 @@ body::after {
   }
   .filters h2,
   .filters h3 {
-    font-size: 12px;
+    font-size: 13px;
     margin-bottom: 8px !important;
   }
   .chips {
@@ -1988,7 +1968,7 @@ body::after {
     font-size: 20px;
   }
   .VPNavBarTitle .title::after {
-    font-size: 9px;
+    font-size: 13px;
     letter-spacing: 0.2em;
   }
   /* 窄屏仍保留搜索入口：首页教 ⌘K，手机端不能只靠键盘。
@@ -2090,9 +2070,6 @@ body::after {
   .hcard:hover {
     scale: 1;
   }
-  .eyebrow .dot {
-    animation: none;
-  }
   .ink-splat {
     display: none;
   }
@@ -2103,8 +2080,7 @@ body::after {
   }
 }
 
-.dc-nav-actions { display: flex; align-items: center; gap: 10px; }
-/* 提示块与全站卡片圆角对齐（--dc-card-radius = 20px），避免 VitePress 默认 8px 破坏圆角体系 */
+/* 提示块与全站卡片圆角对齐（--dc-card-radius = 24px），避免 VitePress 默认 8px 破坏圆角体系 */
 .vp-doc .custom-block{border-radius:var(--dc-card-radius)}
 
 /* ============================================================
@@ -2135,7 +2111,7 @@ body::after {
 .xue-tool:hover { border-color: var(--cinnabar); transform: translateY(-2px); box-shadow: var(--shadow); }
 .xt-n { font-family: var(--font-round); font-size: 1.16rem; color: var(--ink); }
 .xt-d { font-size: 0.86rem; line-height: 1.65; color: var(--ink-soft); flex: 1; }
-.xt-c { font-size: 0.76rem; color: var(--cinnabar); font-family: var(--font-round); letter-spacing: 0.04em; padding-top: 8px; border-top: 1px dashed var(--line); }
+.xt-c { font-size: 0.8125rem; color: var(--cinnabar); font-family: var(--font-round); letter-spacing: 0.04em; padding-top: 8px; border-top: 1px dashed var(--line); }
 @media (max-width: 980px) { .xue-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .xue-tools { grid-template-columns: 1fr; } }
 
@@ -2169,7 +2145,7 @@ body::after {
 /* 声律启蒙 */
 .sgl-volume { margin-bottom: 26px; }
 .sgl-vh { font-family: var(--font-round); font-size: 1.3rem; margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; }
-.sgl-vh span { font-size: 0.8rem; color: var(--ink-faint); font-weight: 400; }
+.sgl-vh span { font-size: 0.8125rem; color: var(--ink-faint); font-weight: 400; }
 .sgl-card .card-t .badge { margin-left: 8px; }
 .sgl-origin {
   padding: 22px 20px;
@@ -2189,19 +2165,19 @@ body::after {
 .sgl-p:last-child { margin-bottom: 0; }
 .sgl-p ruby { ruby-position: over; }
 .sgl-p rt { font-family: var(--font-serif); font-size: 0.52em; color: var(--ink-faint); letter-spacing: 0; }
-.sgl-source { margin-top: 20px; font-size: 0.8rem; color: var(--ink-faint); }
+.sgl-source { margin-top: 20px; font-size: 0.8125rem; color: var(--ink-faint); }
 .sgl-article h2 { margin-top: 26px; }
 
 /* 名句主题 */
 .mj-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .mj-chip { display: inline-flex; align-items: center; gap: 6px; text-decoration: none !important; }
-.mj-chip em { font-style: normal; font-size: 0.7rem; opacity: 1; }
+.mj-chip em { font-style: normal; font-size: 0.8125rem; opacity: 1; }
 .mj-page { padding-top: 14px; }
 .mj-section { padding: 22px 0 8px; border-bottom: 1px dashed var(--line); scroll-margin-top: 76px; }
 .mj-section:last-of-type { border-bottom: 0; }
 .mj-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
 .mj-head h2 { font-family: var(--font-round); font-size: 1.45rem; margin: 0; }
-.mj-head h2 span { font-size: 0.78rem; color: var(--cinnabar); margin-left: 8px; font-weight: 400; }
+.mj-head h2 span { font-size: 0.8125rem; color: var(--cinnabar); margin-left: 8px; font-weight: 400; }
 .mj-head p { flex-basis: 100%; margin: 0; font-size: 0.86rem; color: var(--ink-faint); }
 .mj-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .mj-item {
@@ -2212,8 +2188,8 @@ body::after {
 }
 .mj-item:hover { border-color: var(--cinnabar); transform: translateY(-1px); background: var(--card-hi); }
 .mj-quote { font-family: var(--font-serif); font-size: 0.98rem; line-height: 1.65; }
-.mj-from { font-size: 0.76rem; color: var(--ink-faint); font-family: var(--font-round); }
-.mj-top { margin: 10px 0 0; text-align: right; font-size: 0.78rem; }
+.mj-from { font-size: 0.8125rem; color: var(--ink-faint); font-family: var(--font-round); }
+.mj-top { margin: 10px 0 0; text-align: right; font-size: 0.8125rem; }
 .mj-top a { color: var(--ink-faint) !important; text-decoration: none !important; }
 .mj-top a:hover { color: var(--cinnabar) !important; }
 @media (max-width: 720px) { .mj-list { grid-template-columns: 1fr; } }
@@ -2226,7 +2202,7 @@ body::after {
 }
 .pr-row { display: flex; gap: 10px; align-items: flex-start; padding: 4px 0; }
 .pr-row + .pr-row { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 10px; }
-.pr-k { flex: 0 0 4.6em; font-family: var(--font-round); font-size: 0.8rem; color: var(--cinnabar); letter-spacing: 0.04em; padding-top: 2px; }
+.pr-k { flex: 0 0 4.6em; font-family: var(--font-round); font-size: 0.8125rem; color: var(--cinnabar); letter-spacing: 0.04em; padding-top: 2px; }
 .pr-links { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .pr-link {
   display: inline-flex; align-items: baseline; gap: 6px;
@@ -2236,7 +2212,7 @@ body::after {
 }
 .pr-link:hover { border-color: var(--cinnabar); color: var(--cinnabar) !important; }
 .pr-quote { border-radius: 10px; }
-.pr-quote em { font-style: normal; font-size: 0.7rem; color: var(--ink-faint); }
+.pr-quote em { font-style: normal; font-size: 0.8125rem; color: var(--ink-faint); }
 
 /* 田字格字帖 */
 .zitie-wrap { padding-top: 10px; padding-bottom: 46px; }
@@ -2256,7 +2232,8 @@ body::after {
 .zt-field textarea:focus, .zt-field select:focus, .zt-inline select:focus { border-color: var(--cinnabar); }
 .zt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .zt-check { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-round); font-size: 0.9rem; color: var(--ink); cursor: pointer; }
-.zt-check input { width: 17px; height: 17px; accent-color: var(--cinnabar); }
+.zt-check { min-height: 44px; }
+.zt-check input { width: 20px; height: 20px; accent-color: var(--cinnabar); }
 .zt-inline { display: inline-flex; align-items: center; gap: 8px; }
 .zt-inline select { width: auto; padding: 5px 26px 5px 10px; font-size: 0.88rem; }
 .zt-styles { display: inline-flex; gap: 6px; flex-wrap: wrap; }
@@ -2275,10 +2252,10 @@ body::after {
 }
 .tz-sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid #cfcfcf; padding-bottom: 2mm; margin-bottom: 4mm; }
 .tz-sheet-head h2 { font-family: var(--font-serif); font-size: 15pt; margin: 0; letter-spacing: 0.12em; color: #1b1b1b; }
-.tz-sheet-head span { font-size: 8pt; color: #666; font-family: var(--font-serif); }
+.tz-sheet-head span { font-size: 10pt; color: var(--ink-soft); font-family: var(--font-serif); }
 .tz-grid { display: grid; grid-template-columns: repeat(var(--tz-cols), 16mm); justify-content: center; align-content: start; gap: 3mm 2mm; flex: 1; }
 .tz-col { display: flex; flex-direction: column; align-items: center; }
-.tz-py { height: 5mm; width: 16mm; display: flex; align-items: center; justify-content: center; font-family: "Times New Roman", serif; font-size: 9pt; color: #444; line-height: 1; position: relative; }
+.tz-py { height: 5mm; width: 16mm; display: flex; align-items: center; justify-content: center; font-family: "Times New Roman", serif; font-size: 10pt; color: #444; line-height: 1; position: relative; }
 .tz-py::before, .tz-py::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: #b9b9b9; }
 .tz-py::before { top: 1.2mm; }
 .tz-py::after { bottom: 1.2mm; }
@@ -2290,7 +2267,7 @@ body::after {
 .tz-char { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: "KaiTi", "STKaiti", "Kaiti SC", var(--font-kai); font-size: 30pt; line-height: 1; z-index: 1; }
 .tz-trace { color: #bdbdbd; }
 .tz-solid { color: #1b1b1b; }
-.tz-sheet-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 4mm; padding-top: 2mm; border-top: 1px dashed #bdbdbd; font-family: var(--font-serif); font-size: 9pt; color: #555; }
+.tz-sheet-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 4mm; padding-top: 2mm; border-top: 1px dashed #bdbdbd; font-family: var(--font-serif); font-size: 10pt; color: #555; }
 .zitie-tips { font-size: 0.82rem; color: var(--ink-faint); line-height: 1.7; margin: 0; }
 
 @media (max-width: 1100px) {
@@ -2305,8 +2282,7 @@ body::after {
   @page { size: A4; margin: 0; }
   html, body { background: #fff !important; }
   .dc-header, .dc-footer, .dc-tabbar, .VPNav, .VPFooter, .VPSidebar, .VPLocalNav,
-  .xue-hero, .zitie-controls, .zitie-tips, .poem-check, .poem-foot, .dc-vitepress-tool,
-  header, footer { display: none !important; }
+  .xue-hero, .zitie-controls, .zitie-tips, .poem-check, .poem-foot,   header, footer { display: none !important; }
   .VPContent, .VPPage, .wrap-alt, .zitie-wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
   .zitie-sheet {
     width: 210mm; min-height: 297mm; margin: 0; border: 0 !important; border-radius: 0;
@@ -2317,32 +2293,32 @@ body::after {
 
 /* 诗人小传 / 词牌格律 */
 .people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; margin: 18px 0 20px; }
-.person-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--dc-radius); background: var(--card); text-decoration: none !important; transition: border-color .18s, transform .18s, box-shadow .18s; }
+.person-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--dc-card-radius); background: var(--card-grad); text-decoration: none !important; transition: border-color .18s, transform .18s, box-shadow .18s; }
 .person-card:hover { border-color: var(--cinnabar); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
 .person-card strong { font-family: var(--font-round); font-size: 1.08rem; color: var(--ink); }
-.person-card span { font-size: .8rem; color: var(--ink-soft); line-height: 1.55; }
-.person-card em { font-style: normal; font-size: .74rem; color: var(--cinnabar); margin-top: 2px; }
+.person-card span { font-size: 0.8125rem; color: var(--ink-soft); line-height: 1.55; }
+.person-card em { font-style: normal; font-size: 0.8125rem; color: var(--cinnabar); margin-top: 2px; }
 .poet-meta { color: var(--ink-soft); font-size: .9rem; margin-top: -6px; }
 .poet-bio { font-size: 1rem; line-height: 1.95; }
 .works-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 12px 0 16px; }
-.works-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); text-decoration: none !important; }
+.works-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-grad); text-decoration: none !important; }
 .works-item:hover { border-color: var(--cinnabar); }
 .works-item strong { font-size: .92rem; color: var(--ink); font-weight: 600; }
-.works-item span { font-size: .76rem; color: var(--ink-faint); }
+.works-item span { font-size: 0.8125rem; color: var(--ink-faint); }
 .people-nav { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; }
 .muted { color: var(--ink-faint); font-size: .82rem; }
 @media (max-width: 480px) { .people-grid, .works-list { grid-template-columns: 1fr; } }
 
 /* 蒙学经典 / 文化常识 */
 .meng-tools { margin: 8px 0 14px; font-size: .9rem; }
-.meng-text { margin: 10px 0 12px; padding: 14px 18px; border-left: 3px solid var(--cinnabar); background: var(--card); border-radius: 0 10px 10px 0; font-family: var(--font-kai); font-size: 1.08rem; line-height: 1.9; }
+.meng-text { margin: 10px 0 12px; padding: 14px 18px; border-left: 3px solid var(--cinnabar); background: var(--card-grad); border-radius: 0 10px 10px 0; font-family: var(--font-kai); font-size: 1.08rem; line-height: 1.9; }
 .meng-text p { margin: 0 0 6px; }
 .meng-text p:last-child { margin-bottom: 0; }
 .meng-notes { margin: 0 0 22px; padding: 10px 14px; border: 1px dashed var(--line); border-radius: 10px; font-size: .88rem; color: var(--ink-soft); }
 .meng-notes strong { color: var(--cinnabar); }
 .meng-notes ul { margin: 6px 0 0; padding-left: 1.1rem; }
 .meng-notes li { margin: 3px 0; line-height: 1.75; }
-.meng-quote { margin: 12px 0; padding: 14px 18px; border-left: 3px solid var(--cinnabar); background: var(--card); border-radius: 0 10px 10px 0; font-family: var(--font-kai); }
+.meng-quote { margin: 12px 0; padding: 14px 18px; border-left: 3px solid var(--cinnabar); background: var(--card-grad); border-radius: 0 10px 10px 0; font-family: var(--font-kai); }
 .meng-quote p { margin: 0 0 6px; font-size: 1.08rem; }
 .meng-quote footer { font-size: .82rem; color: var(--ink-soft); font-family: var(--font-serif); }
 @media (max-width: 480px) { .meng-text { padding: 10px 12px; font-size: 1rem; } }

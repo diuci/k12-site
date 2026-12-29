@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">概括故事情节</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 记叙文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 记叙文阅读 · 初中</span>
     <h1>概括故事情节</h1>
     <p class="hero-sub">用「谁+在什么情况下+做了什么+结果如何」的句式概括事件，先分层次再提炼。</p>
   </div>

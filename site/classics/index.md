@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">名著导读</span></nav>
-    <span class="eyebrow"><span class="dot"></span>学语文 · 名著导读 · 12 部</span>
+    <span class="dc-kicker">学语文 · 名著导读 · 12 部</span>
     <h1>名著导读</h1>
     <p class="hero-sub">精选 <b>12</b> 部中学阶段常读经典：每部讲清作者与成书、内容概要、推荐理由、阅读方法与代表章节，帮助你从「知道书名」走到「真正读进去」。</p>
   </div>

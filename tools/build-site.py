@@ -794,7 +794,7 @@ def render_volume_page(stage, volume, entries, trad=False):
     L.append('      <span class="sep">/</span>')
     L.append('      <span class="cur">%s</span>' % lab(entries[0]['id'], 'volume', volume))
     L.append('    </nav>')
-    L.append('    <span class="eyebrow"><span class="dot"></span>%s · %s %d %s</span>'
+    L.append('    <span class="dc-kicker">%s · %s %d %s</span>'
              % (lab(entries[0]['id'], 'stage', stage), u('全部'), len(entries), u('篇')))
     L.append('    <h1>%s</h1>' % lab(entries[0]['id'], 'volume', volume))
     L.append('    <p class="hero-sub">%s</p>'
@@ -850,7 +850,7 @@ def render_gaokao_page(catalog):
     L.append('    <nav class="crumbs" aria-label="面包屑">')
     L.append('      <a href="/">总览</a><span class="sep">/</span><span class="cur">高考默写范围</span>')
     L.append('    </nav>')
-    L.append('    <span class="eyebrow"><span class="dot"></span>课标 2017 · 默写篇目</span>')
+    L.append('    <span class="dc-kicker">课标 2017 · 默写篇目</span>')
     L.append('    <h1>高考默写范围</h1>')
     L.append('    <p class="hero-sub">文言文 <b>32</b> 篇 + 诗词曲 <b>40</b> 首，共 <b>72</b> 篇。</p>')
     L.append('  </div>')
@@ -1014,7 +1014,7 @@ def render_rhetoric_list(cards):
     L.append('<div class="hero vol-hero xue-hero">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">修辞卡片</span></nav>')
-    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 修辞格 · %s</span>' % esc(stage_names))
+    L.append('    <span class="dc-kicker">学语文 · 修辞格 · %s</span>' % esc(stage_names))
     L.append('    <h1>修辞卡片</h1>')
     L.append('    <p class="hero-sub">把比喻、拟人、互文这些名字讲明白：是什么、诗文里怎么用、哪里容易错。共 <b>%d</b> 张。</p>' % len(cards))
     L.append('  </div>')
@@ -1082,7 +1082,7 @@ def render_rhetoric_detail(card, idx, cards):
     L.append('<div class="hero vol-hero xue-hero xue-hero-sm">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/rhetoric/">修辞卡片</a><span class="sep">/</span><span class="cur">%s</span></nav>' % esc(title))
-    L.append('    <span class="eyebrow"><span class="dot"></span>%s</span>' % esc(meta))
+    L.append('    <span class="dc-kicker">%s</span>' % esc(meta))
     L.append('    <h1>%s</h1>' % esc(title))
     if blurb:
         L.append('    <p class="hero-sub">%s</p>' % esc(blurb))
@@ -1115,7 +1115,7 @@ def render_shenglv_list(items):
     L.append('<div class="hero vol-hero xue-hero">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">声律启蒙</span></nav>')
-    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 对韵 · 上卷十五韵 · 下卷十五韵</span>')
+    L.append('    <span class="dc-kicker">学语文 · 对韵 · 上卷十五韵 · 下卷十五韵</span>')
     L.append('    <h1>声律启蒙</h1>')
     L.append('    <p class="hero-sub">清·车万育《声律启蒙》，按韵分编，从「一东」到「十五咸」共 <b>%d</b> 篇。原文属公有领域，每篇附「读一读」。</p>' % len(items))
     L.append('  </div>')
@@ -1154,7 +1154,7 @@ def render_shenglv_detail(item, idx, items):
     L.append('<div class="hero vol-hero xue-hero xue-hero-sm">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/shenglv/">声律启蒙</a><span class="sep">/</span><span class="cur">%s</span></nav>' % esc(item.get('title') or ''))
-    L.append('    <span class="eyebrow"><span class="dot"></span>声律启蒙 · %s · %s韵</span>' % (esc(vol), esc(rhyme)))
+    L.append('    <span class="dc-kicker">声律启蒙 · %s · %s韵</span>' % (esc(vol), esc(rhyme)))
     L.append('    <h1>%s</h1>' % esc(item.get('title') or ''))
     L.append('    <p class="hero-sub">清·车万育《声律启蒙》%s · 第 %d 韵 · 原文大字注音，适合朗读与对句练习。</p>' % (esc(vol), int(item.get('order') or 0)))
     L.append('  </div>')
@@ -1201,7 +1201,7 @@ def render_wenyan_list(items):
     L.append('<div class="hero vol-hero xue-hero">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">文言词语</span></nav>')
-    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 文言字词 · 虚词 · 实词 · 古今异义 · 词类活用 · 特殊句式</span>')
+    L.append('    <span class="dc-kicker">学语文 · 文言字词 · 虚词 · 实词 · 古今异义 · 词类活用 · 特殊句式</span>')
     L.append('    <h1>文言词语</h1>')
     counts = {c: sum(1 for x in items if x.get('category') == c) for c in cats}
     L.append('    <p class="hero-sub">虚词 <b>%d</b> 条、实词 <b>%d</b> 条、古今异义 <b>%d</b> 条、词类活用 <b>%d</b> 条、特殊句式 <b>%d</b> 条、断句翻译 <b>%d</b> 条、文化名物 <b>%d</b> 条，共 <b>%d</b> 条。每条配释义、例句与辨析，例句全部取自站内篇目，点原篇可回读。</p>'
@@ -1246,7 +1246,7 @@ def render_wenyan_detail(item, idx, items):
     L.append('<div class="hero vol-hero xue-hero xue-hero-sm">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/wenyan/">文言词语</a><span class="sep">/</span><span class="cur">%s</span></nav>' % esc(word))
-    L.append('    <span class="eyebrow"><span class="dot"></span>文言词语 · %s</span>' % esc(cat))
+    L.append('    <span class="dc-kicker">文言词语 · %s</span>' % esc(cat))
     L.append('    <h1>%s</h1>' % esc(word))
     L.append('    <p class="hero-sub">%s · %s</p>' % (esc(py), esc(cat)))
     L.append('  </div>')
@@ -1300,7 +1300,7 @@ def render_grammar_list(items):
     L.append('<div class="hero vol-hero xue-hero">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">语言知识卡</span></nav>')
-    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 语法 · 写作</span>')
+    L.append('    <span class="dc-kicker">学语文 · 语法 · 写作</span>')
     L.append('    <h1>语言知识卡</h1>')
     L.append('    <p class="hero-sub">语法 <b>%d</b> 张、写作 <b>%d</b> 张，共 <b>%d</b> 张卡片。每张把要点、例句、小窍门讲清楚，读完就能用。</p>'
              % (sum(1 for x in items if x.get('category') == '语法'), sum(1 for x in items if x.get('category') == '写作'), len(items)))
@@ -1339,7 +1339,7 @@ def render_grammar_detail(item, idx, items):
     L.append('<div class="hero vol-hero xue-hero xue-hero-sm">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/grammar/">语言知识卡</a><span class="sep">/</span><span class="cur">%s</span></nav>' % esc(title))
-    L.append('    <span class="eyebrow"><span class="dot"></span>%s%s</span>' % (esc(cat), (' · ' + esc(item.get('stage'))) if item.get('stage') else ''))
+    L.append('    <span class="dc-kicker">%s%s</span>' % (esc(cat), (' · ' + esc(item.get('stage'))) if item.get('stage') else ''))
     L.append('    <h1>%s</h1>' % esc(title))
     if item.get('summary'):
         L.append('    <p class="hero-sub">%s</p>' % esc(item.get('summary')))
@@ -1388,7 +1388,7 @@ def render_zibian_list(items):
     L.append('<div class="hero vol-hero xue-hero">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">字词辨析</span></nav>')
-    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 字词 · 形近 · 多音 · 易错</span>')
+    L.append('    <span class="dc-kicker">学语文 · 字词 · 形近 · 多音 · 易错</span>')
     L.append('    <h1>字词辨析</h1>')
     L.append('    <p class="hero-sub">形近字 <b>%d</b> 组、多音字 <b>%d</b> 组、易错字 <b>%d</b> 组，共 <b>%d</b> 组。先看区别，再读例句，最后背口诀。</p>'
              % (sum(1 for x in items if x.get('category') == '形近字'), sum(1 for x in items if x.get('category') == '多音字'),
@@ -1426,7 +1426,7 @@ def render_zibian_detail(item, idx, items):
     L.append('<div class="hero vol-hero xue-hero xue-hero-sm">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/zibian/">字词辨析</a><span class="sep">/</span><span class="cur">%s</span></nav>' % esc(title))
-    L.append('    <span class="eyebrow"><span class="dot"></span>字词辨析 · %s · %s</span>' % (esc(cat), esc(item.get('pinyin') or '')))
+    L.append('    <span class="dc-kicker">字词辨析 · %s · %s</span>' % (esc(cat), esc(item.get('pinyin') or '')))
     L.append('    <h1>%s</h1>' % esc(title))
     L.append('    <p class="hero-sub">%s</p>' % esc(item.get('distinction') or ''))
     L.append('  </div>')
@@ -1473,7 +1473,7 @@ def render_jieqi_list(items):
     L.append('<div class="hero vol-hero xue-hero">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">二十四节气</span></nav>')
-    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 节气 · 三候 · 习俗 · 诗词</span>')
+    L.append('    <span class="dc-kicker">学语文 · 节气 · 三候 · 习俗 · 诗词</span>')
     L.append('    <h1>二十四节气</h1>')
     L.append('    <p class="hero-sub">春雨惊春清谷天，夏满芒夏暑相连。按春、夏、秋、冬排开 <b>%d</b> 个节气：每个节气看<b>三候</b>、记<b>习俗</b>、读一首库内诗词，再用一句话记住它。</p>' % len(items))
     L.append('    <div class="mj-nav">')
@@ -1517,7 +1517,7 @@ def render_jieqi_detail(item, idx, items):
     L.append('<div class="hero vol-hero xue-hero xue-hero-sm">')
     L.append('  <div class="wrap-alt">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/jieqi/">二十四节气</a><span class="sep">/</span><span class="cur">%s</span></nav>' % esc(name))
-    L.append('    <span class="eyebrow"><span class="dot"></span>二十四节气 · %s · 第 %d 个节气 · %s</span>' % (esc(season), int(item.get('order') or 0), esc(item.get('pinyin') or '')))
+    L.append('    <span class="dc-kicker">二十四节气 · %s · 第 %d 个节气 · %s</span>' % (esc(season), int(item.get('order') or 0), esc(item.get('pinyin') or '')))
     L.append('    <h1>%s</h1>' % esc(name))
     L.append('    <p class="hero-sub">%s</p>' % esc(item.get('summary') or ''))
     L.append('  </div>')
@@ -1577,7 +1577,7 @@ def render_mingju_page(model, poem_total):
     L.append('<div class="hero vol-hero xue-hero">')
     L.append('  <div class="wrap-alt" id="top">')
     L.append('    <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">名句主题</span></nav>')
-    L.append('    <span class="eyebrow"><span class="dot"></span>学语文 · 名句索引 · 十二主题</span>')
+    L.append('    <span class="dc-kicker">学语文 · 名句索引 · 十二主题</span>')
     L.append('    <h1>名句主题</h1>')
     L.append('    <p class="hero-sub">写作文想引一句？先按主题找。<b>%d</b> 个主题、<b>%d</b> 句名句，全部摘自库内古诗文，点一句回到原诗。</p>' % (len(themes), len(entries)))
     L.append('    <div class="mj-nav">')
@@ -1623,7 +1623,7 @@ aside: false
 <div class="hero vol-hero xue-hero xue-hero-sm">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><span class="cur">田字格字帖</span></nav>
-    <span class="eyebrow"><span class="dot"></span>学语文 · 写汉字 · A4 田字格</span>
+    <span class="dc-kicker">学语文 · 写汉字 · A4 田字格</span>
     <h1>田字格字帖</h1>
     <p class="hero-sub">从名句里选一句，或自己输入想练的字。自动生成 <b>A4 田字格</b>，可带拼音，预览满意直接打印。</p>
   </div>

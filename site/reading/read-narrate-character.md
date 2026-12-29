@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">分析人物形象</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 记叙文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 记叙文阅读 · 初中</span>
     <h1>分析人物形象</h1>
     <p class="hero-sub">从人物的言行神态、心理活动及他人评价中提炼人物性格与品质，并结合内容说明。</p>
   </div>

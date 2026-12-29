@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">赏析动作描写</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 记叙文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 记叙文阅读 · 初中</span>
     <h1>赏析动作描写</h1>
     <p class="hero-sub">抓住连续动词，分析其表现的人物心理、性格或情节作用。</p>
   </div>

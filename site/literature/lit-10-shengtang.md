@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/literature/">文学史</a><span class="sep">/</span><span class="cur">盛唐山水田园与边塞诗派</span></nav>
-    <span class="eyebrow"><span class="dot"></span>文学史 · 盛唐 · 713—766</span>
+    <span class="dc-kicker">文学史 · 盛唐 · 713—766</span>
     <h1>盛唐山水田园与边塞诗派</h1>
     <p class="hero-sub">盛唐 · 713—766</p>
   </div>

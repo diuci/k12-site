@@ -68,7 +68,7 @@ def hero(crumbs, eyebrow, h1, sub):
     c = ('<a href="/">总览</a><span class="sep">/</span>' + crumbs) if crumbs else '总览'
     return ['<div class="hero vol-hero xue-hero">', '  <div class="wrap-alt">',
             '    <nav class="crumbs" aria-label="面包屑">%s</nav>' % c,
-            '    <span class="eyebrow"><span class="dot"></span>%s</span>' % esc(eyebrow),
+            '    <span class="dc-kicker">%s</span>' % esc(eyebrow),
             '    <h1>%s</h1>' % esc(h1),
             '    <p class="hero-sub">%s</p>' % sub,
             '  </div>', '</div>', '']

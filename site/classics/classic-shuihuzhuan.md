@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/classics/">名著导读</a><span class="sep">/</span><span class="cur">水浒传</span></nav>
-    <span class="eyebrow"><span class="dot"></span>名著导读 · 元末明初 · 长篇章回小说</span>
+    <span class="dc-kicker">名著导读 · 元末明初 · 长篇章回小说</span>
     <h1>水浒传</h1>
     <p class="hero-sub">施耐庵 · 长篇章回小说 · 元末明初</p>
   </div>

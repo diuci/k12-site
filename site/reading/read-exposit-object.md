@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">说明对象与特征</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 说明文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 说明文阅读 · 初中</span>
     <h1>说明对象与特征</h1>
     <p class="hero-sub">先明确说明对象，再从中心句、关键段中提取其主要特征。</p>
   </div>

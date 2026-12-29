@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/classics/">名著导读</a><span class="sep">/</span><span class="cur">世说新语</span></nav>
-    <span class="eyebrow"><span class="dot"></span>名著导读 · 南北朝 · 笔记小说集</span>
+    <span class="dc-kicker">名著导读 · 南北朝 · 笔记小说集</span>
     <h1>世说新语</h1>
     <p class="hero-sub">刘义庆组织编写 · 笔记小说集 · 南北朝</p>
   </div>

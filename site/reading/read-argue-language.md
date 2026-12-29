@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">议论文语言的严密性</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 议论文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 议论文阅读 · 初中</span>
     <h1>议论文语言的严密性</h1>
     <p class="hero-sub">议论文语言要求准确严密，也讲究鲜明有力，分析时关注限定词与逻辑词。</p>
   </div>

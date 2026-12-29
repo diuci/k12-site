@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/literature/">文学史</a><span class="sep">/</span><span class="cur">初唐四杰与陈子昂</span></nav>
-    <span class="eyebrow"><span class="dot"></span>文学史 · 初唐 · 约650—700</span>
+    <span class="dc-kicker">文学史 · 初唐 · 约650—700</span>
     <h1>初唐四杰与陈子昂</h1>
     <p class="hero-sub">初唐 · 约650—700</p>
   </div>

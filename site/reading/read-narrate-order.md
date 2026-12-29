@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">记叙顺序及其作用</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 记叙文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 记叙文阅读 · 初中</span>
     <h1>记叙顺序及其作用</h1>
     <p class="hero-sub">顺叙、倒叙、插叙、补叙各有表达效果，判断顺序后要说明作用。</p>
   </div>

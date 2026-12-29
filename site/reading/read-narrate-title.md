@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">标题的含义与作用</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 记叙文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 记叙文阅读 · 初中</span>
     <h1>标题的含义与作用</h1>
     <p class="hero-sub">标题常含字面义与深层义，作用可从线索、悬念、人物、主旨等角度分析。</p>
   </div>

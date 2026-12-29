@@ -9,7 +9,7 @@ aside: false
 <div class="hero">
   <div class="hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span>学语文 · 读诗 · 也玩诗</span>
+      <span class="dc-kicker">学语文 · 读诗 · 也玩诗</span>
       <h1>读诗<br>也可以<span class="accent">很好玩</span></h1>
       <p class="hero-sub">课本里的古诗文，按册次排好：原文、注音、白话译文和小故事，<b>{{TOTAL}} 篇一篇都不少</b>。</p>
       <p class="hero-p">其中课内 {{INCLASS}} 篇按人教社统编教材的册次整理，配注音、译文、赏析与口袋背诵卡；另有 {{EXTRA}} 篇课外名篇，原文据公版合集、逐篇注明来源。读完诗，去<a class="hl" href="https://lian.diuci.com/">连词成句</a> 把这首诗排回原样，或者去<a class="hl" href="https://ciju.diuci.com/">积累馆</a> 找一句此刻能用的好句。</p>

@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">论据类型与作用</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 议论文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 议论文阅读 · 初中</span>
     <h1>论据类型与作用</h1>
     <p class="hero-sub">论据分事实论据和道理论据，用来证明论点，使论证有说服力。</p>
   </div>

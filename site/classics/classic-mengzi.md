@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/classics/">名著导读</a><span class="sep">/</span><span class="cur">孟子</span></nav>
-    <span class="eyebrow"><span class="dot"></span>名著导读 · 战国 · 对话体论辩散文</span>
+    <span class="dc-kicker">名著导读 · 战国 · 对话体论辩散文</span>
     <h1>孟子</h1>
     <p class="hero-sub">孟子及其弟子 · 对话体论辩散文 · 战国</p>
   </div>

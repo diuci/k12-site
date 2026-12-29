@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">文言内容理解</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 文言文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 文言文阅读 · 初中</span>
     <h1>文言内容理解</h1>
     <p class="hero-sub">理解文言文内容需整体把握事件脉络、人物形象与主旨，再结合选项逐项比对。</p>
   </div>

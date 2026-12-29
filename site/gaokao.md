@@ -9,7 +9,7 @@ description: 课标要求的 72 篇默写范围，按四组排列
     <nav class="crumbs" aria-label="面包屑">
       <a href="/">总览</a><span class="sep">/</span><span class="cur">高考默写范围</span>
     </nav>
-    <span class="eyebrow"><span class="dot"></span>课标 2017 · 默写篇目</span>
+    <span class="dc-kicker">课标 2017 · 默写篇目</span>
     <h1>高考默写范围</h1>
     <p class="hero-sub">文言文 <b>32</b> 篇 + 诗词曲 <b>40</b> 首，共 <b>72</b> 篇。</p>
   </div>

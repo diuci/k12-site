@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/reading/">阅读方法</a><span class="sep">/</span><span class="cur">文言实词推断</span></nav>
-    <span class="eyebrow"><span class="dot"></span>阅读方法 · 文言文阅读 · 初中</span>
+    <span class="dc-kicker">阅读方法 · 文言文阅读 · 初中</span>
     <h1>文言实词推断</h1>
     <p class="hero-sub">推断文言实词含义可结合字形、语境、成语、对称结构和语法位置。</p>
   </div>

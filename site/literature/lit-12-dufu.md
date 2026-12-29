@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/literature/">文学史</a><span class="sep">/</span><span class="cur">杜甫与现实主义诗歌</span></nav>
-    <span class="eyebrow"><span class="dot"></span>文学史 · 盛唐—中唐 · 712—770</span>
+    <span class="dc-kicker">文学史 · 盛唐—中唐 · 712—770</span>
     <h1>杜甫与现实主义诗歌</h1>
     <p class="hero-sub">盛唐—中唐 · 712—770</p>
   </div>

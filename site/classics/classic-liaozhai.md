@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/classics/">名著导读</a><span class="sep">/</span><span class="cur">聊斋志异</span></nav>
-    <span class="eyebrow"><span class="dot"></span>名著导读 · 清 · 文言短篇小说集</span>
+    <span class="dc-kicker">名著导读 · 清 · 文言短篇小说集</span>
     <h1>聊斋志异</h1>
     <p class="hero-sub">蒲松龄 · 文言短篇小说集 · 清</p>
   </div>

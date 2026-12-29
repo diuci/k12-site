@@ -7,7 +7,7 @@ outline: [2, 3]
 <div class="hero vol-hero xue-hero">
   <div class="wrap-alt">
     <nav class="crumbs" aria-label="面包屑"><a href="/">总览</a><span class="sep">/</span><a href="/literature/">文学史</a><span class="sep">/</span><span class="cur">近代文学与龚自珍</span></nav>
-    <span class="eyebrow"><span class="dot"></span>文学史 · 清后期—近代 · 1792—1919</span>
+    <span class="dc-kicker">文学史 · 清后期—近代 · 1792—1919</span>
     <h1>近代文学与龚自珍</h1>
     <p class="hero-sub">清后期—近代 · 1792—1919</p>
   </div>
