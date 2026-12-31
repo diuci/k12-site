@@ -90,8 +90,8 @@ aside: false
     </a>
     <a class="xue-tool" href="/zibian/">
       <span class="xt-n">字词辨析</span>
-      <span class="xt-d">形近字、多音字、易错字 60 组，配读音、例句与口诀</span>
-      <span class="xt-c">60 组 →</span>
+      <span class="xt-d">形近字、多音字、易错字 71 组，配读音、例句与口诀</span>
+      <span class="xt-c">71 组 →</span>
     </a>
     <a class="xue-tool" href="/jieqi/">
       <span class="xt-n">二十四节气</span>

@@ -39,7 +39,7 @@ outline: [2, 3]
 
 读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
 
-- [草船借箭](https://ciju.diuci.com/gushi/cao-chuan-jie-jian/)：三天造出十万支箭，诸葛亮却只准备了二十只船和一千多个草把——他要向谁“借”箭？
+- [草船借箭](https://ciju.diuci.com/gushi/cao-chuan-jie-jian/)：三天造出十万支箭，诸葛亮却只准备了二十只船和一千多个草把——他要向谁“借”箭？（核心成语：草船借箭）
 
 [去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
 

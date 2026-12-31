@@ -24,8 +24,8 @@ description: 王勃（唐·650—676）小传：初唐四杰，风格特点、�
 <div class="works-list">
 <a class="works-item" href="/poems/初中/八年级下册课外诵读/送杜少府之任蜀州"><strong>送杜少府之任蜀州</strong><span>王勃 · 唐 · 初中</span></a>
 <a class="works-item" href="/poems/课外/唐诗/山中"><strong>山中</strong><span>王勃 · 唐 · 课外</span></a>
-<a class="works-item" href="/poems/课外/唐诗/杜少府之任蜀州"><strong>杜少府之任蜀州</strong><span>王勃 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/滕王阁诗"><strong>滕王阁诗</strong><span>王勃 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/送杜少府之任蜀州"><strong>送杜少府之任蜀州</strong><span>王勃 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/高中/选修（2026起默写）/滕王阁序"><strong>滕王阁序</strong><span>王勃 · 唐 · 高中</span></a>
 </div>
 

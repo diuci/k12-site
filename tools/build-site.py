@@ -287,7 +287,7 @@ TS_NOTE = {
     '统编教材收了一部分（课标要求更多）': '统编教材收了这篇的一部分，课标要求的比教材收的多——缺的那部分照课标补，不许拿教材目录当「不用背」。',
     '统编教材收了（只有一条来源）': '统编教材的语文园地页里有这一篇，可我们只核到一条来源（第三方镜像目录）——「教材收了」这句话还没有第二条独立来源撑着，所以这里只登记、不当成已确认。',
     '统编教材里没找到这一课': '统编教材的课文目录、以及我们抽到的语文园地页里，都没找到这一篇；它也不在课标 135 篇里。这一句说的是「我们没找到」，不是「教材没有」——查过什么记在内容仓 data/absence-checks.json。',
-    '课外名篇（扩展库）': '课外名篇，不属于统编教材课文，也不计入课标篇目；原文据维基文库公版合集，简注与简析为本站自产，作为课外拓展阅读。',
+    '课外名篇（扩展库）': '课外名篇，不属于统编教材课文，也不计入课标篇目；原文据维基文库公版合集。精修篇目附本站译文、简注与简析；其余按整理程度附简析，或只陈列原文与出处，不用套话填充。',
 }
 
 
@@ -674,7 +674,7 @@ def check_note(pid, trad=False, fm=None):
     """页底那一句：本篇核对到什么程度。诚实优先——没核到就说没核到。"""
     u = lambda s: s  # noqa: E731  v4 起仅简体，trad 参数保留签名兼容
     if fm and (fm.get('textbookStatus') == '课外名篇（扩展库）' or fm.get('collection') == 'extension'):
-        return u('本篇属课外名篇扩展库：原文据维基文库公版合集录入，简注与简析为本站自产；不作为统编教材篇目，也不计入课标统计。')
+        return u('本篇属课外名篇扩展库：原文据维基文库公版合集录入，译文、简注与简析为本站整理自撰；未精修篇目只陈列原文与出处。不作为统编教材篇目，也不计入课标统计。')
     kind, hit, lines = check_status(pid)
     if kind == 'full':
         head = u('正文 {l} 句逐句对上了独立来源页').format(l=lines)
@@ -1799,8 +1799,8 @@ def main():
     jieqi_items = json.loads(JIEQI_JSON.read_text(encoding='utf-8')).get('items') or []
     if not rhetoric_cards or not shenglv_items or not mingju_model.get('entries') or not wenyan_items or not grammar_items:
         die('修辞/声律/名句/文言词语/语言知识卡数据为空：先跑内容仓构建（npm run build）')
-    if len(jieqi_items) != 24 or len(zibian_items) != 60:
-        die('二十四节气或字词辨析数据不足：节气 %d（应 24）、字词辨析 %d（应 60）' % (len(jieqi_items), len(zibian_items)))
+    if len(jieqi_items) != 24 or len(zibian_items) < 60:
+        die('二十四节气或字词辨析数据不足：节气 %d（应 24）、字词辨析 %d（应至少 60）' % (len(jieqi_items), len(zibian_items)))
     _RHET_CARDS[:] = rhetoric_cards
     _SHENGLV_N = len(shenglv_items)
     _WENYAN[:] = wenyan_items

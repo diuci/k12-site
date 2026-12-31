@@ -40,7 +40,7 @@ outline: [2, 3]
 
 - [精卫填海](https://ciju.diuci.com/gushi/jing-wei-tian-hai/)：一只小小的鸟，为什么每天衔来小树枝和小石头，要把大海填平？（核心成语：精卫填海）
 - [夸父逐日](https://ciju.diuci.com/gushi/kua-fu-zhu-ri/)：一个巨人迈开大步去追太阳，他追上了吗？他的手杖后来变成了什么？（核心成语：夸父逐日）
-- [盘古开天](https://ciju.diuci.com/gushi/pan-gu-kai-tian/)：天和地最初像一个合起来的大鸡蛋？古人这样想象世界的开始。
+- [盘古开天](https://ciju.diuci.com/gushi/pan-gu-kai-tian/)：天和地最初像一个合起来的大鸡蛋？古人这样想象世界的开始。（核心成语：盘古开天）
 
 [《山海经》典籍档案](https://ciju.diuci.com/gushi/shu/work-shanhaijing/) · [去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
 

@@ -42,8 +42,9 @@ outline: [2, 3]
 读完上面的内容，可以到故事馆读相关故事的白话版，配出处原文、真假提示和小问答：
 
 - [井底之蛙](https://ciju.diuci.com/gushi/jing-di-zhi-wa/)：一口浅井里的青蛙，觉得自己拥有整个世界。直到一只大海龟来到这里……（核心成语：井底之蛙）
+- [邯郸学步](https://ciju.diuci.com/gushi/han-dan-xue-bu/)：他嫌自己走路不好看，跑去赵国学步。结果新走法学不会，旧走法也忘了，只好爬回家。（核心成语：邯郸学步）
 
-[去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
+[《庄子》典籍档案](https://ciju.diuci.com/gushi/shu/work-zhuangzi/) · [去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
 
 <div class="xue-pager">
   <a class="pager-link" href="/classics/">← 返回名著导读</a>

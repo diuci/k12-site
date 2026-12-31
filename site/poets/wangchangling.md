@@ -37,7 +37,7 @@ description: 王昌龄（唐·698—757）小传：七绝圣手，风格特点�
 <a class="works-item" href="/poems/课外/唐诗/朝来曲·月昃鸣珂动"><strong>朝来曲·月昃鸣珂动</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/琴·孤桐秘虚鸣"><strong>琴·孤桐秘虚鸣</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/答武陵田太守·仗劒行千里"><strong>答武陵田太守·仗劒行千里</strong><span>王昌龄 · 唐 · 课外</span></a>
-<a class="works-item" href="/poems/课外/唐诗/芙蓉楼送辛渐二首 一"><strong>芙蓉楼送辛渐二首 一</strong><span>王昌龄 · 唐 · 课外</span></a>
+<a class="works-item" href="/poems/课外/唐诗/芙蓉楼送辛渐（其一）"><strong>芙蓉楼送辛渐（其一）</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/赠宇文中丞·仆本濩落人"><strong>赠宇文中丞·仆本濩落人</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/送胡大·荆门不堪别"><strong>送胡大·荆门不堪别</strong><span>王昌龄 · 唐 · 课外</span></a>
 <a class="works-item" href="/poems/课外/唐诗/途中作·游人愁岁晏"><strong>途中作·游人愁岁晏</strong><span>王昌龄 · 唐 · 课外</span></a>

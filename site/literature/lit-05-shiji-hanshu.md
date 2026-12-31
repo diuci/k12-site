@@ -44,7 +44,7 @@ outline: [2, 3]
 - [负荆请罪](https://ciju.diuci.com/gushi/fu-jing-qing-zui/)：一位战功赫赫的大将，为什么背着荆条来到比自己年轻的大臣门前认错？（核心成语：负荆请罪）
 - [纸上谈兵](https://ciju.diuci.com/gushi/zhi-shang-tan-bing/)：从小把兵书背得滚瓜烂熟的人，为什么第一次真正带兵就打了大败仗？（核心成语：纸上谈兵）
 - [破釜沉舟](https://ciju.diuci.com/gushi/po-fu-chen-zhou/)：把船沉掉、把锅砸破，只带三天干粮——项羽为什么让士兵没有退路？（核心成语：破釜沉舟）
-- 还有 5 篇相关故事，点下方链接接着读。
+- 还有 9 篇相关故事，点下方链接接着读。
 
 [《史记》典籍档案](https://ciju.diuci.com/gushi/shu/work-shiji/) · [去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
 

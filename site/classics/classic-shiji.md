@@ -48,7 +48,7 @@ outline: [2, 3]
 - [破釜沉舟](https://ciju.diuci.com/gushi/po-fu-chen-zhou/)：把船沉掉、把锅砸破，只带三天干粮——项羽为什么让士兵没有退路？（核心成语：破釜沉舟）
 - [约法三章](https://ciju.diuci.com/gushi/yue-fa-san-zhang/)：刘邦进入关中后，只和百姓约定了三条法律，为什么百姓却高兴得送来酒肉？（核心成语：约法三章）
 - [鸿门宴](https://ciju.diuci.com/gushi/hong-men-yan/)：一顶帐篷、一场酒宴，项庄拔剑起舞，张良和樊哙怎样才能护住刘邦？
-- 还有 3 篇相关故事，点下方链接接着读。
+- 还有 7 篇相关故事，点下方链接接着读。
 
 [《史记》典籍档案](https://ciju.diuci.com/gushi/shu/work-shiji/) · [去故事馆看全部故事 →](https://ciju.diuci.com/gushi/)
 
